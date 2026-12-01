@@ -10,7 +10,7 @@
   "prices": [
     {
       "ticker": "ZW",
-      "contract": "Chicago SRW (Dec)",
+      "contract": "Chicago SRW (Dec) · Fri",
       "open": "5.82¾",
       "high": "6.00",
       "low": "5.82",
@@ -19,7 +19,7 @@
     },
     {
       "ticker": "KE",
-      "contract": "Kansas City HRW (Dec)",
+      "contract": "Kansas City HRW (Dec) · Fri",
       "open": "6.20¾",
       "high": "6.39",
       "low": "6.18¼",

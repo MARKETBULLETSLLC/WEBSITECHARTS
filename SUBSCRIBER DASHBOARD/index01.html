@@ -738,7 +738,7 @@ footer{
     <div class="bor-updated" id="bor-updated"></div>
   </div>
   <div class="prices-wrap">
-    <div class="prices-heading">Latest Closing Prices</div>
+    <div class="prices-heading" id="prices-heading">Latest Closing Prices</div>
     <table class="prices-table" id="prices-table"></table>
   </div>
 </div>
@@ -986,9 +986,9 @@ const MB_CONFIG = {
      FWH: €/tonne (e.g. '211.00')
      chgDir: 'up', 'dn', or 'flat'                   */
   prices: [
-    { contract:'Chicago SRW (Dec)', exchange:'CBOT', ticker:'ZW', unit:'$/bu',
+    { contract:'Chicago SRW (Dec) · Fri', exchange:'CBOT', ticker:'ZW', unit:'$/bu',
       open:'5.82¾',  high:'6.00',  low:'5.82',  close:'5.93½',  chg:'+0.11',  chgDir:'up' },
-    { contract:'Kansas City HRW (Dec)', exchange:'KCBT', ticker:'KE', unit:'$/bu',
+    { contract:'Kansas City HRW (Dec) · Fri', exchange:'KCBT', ticker:'KE', unit:'$/bu',
       open:'6.20¾',  high:'6.39',  low:'6.18¼',  close:'6.28¾',  chg:'+0.09¾',  chgDir:'up' },
     { contract:'Minneapolis HRS (Dec) · Thu', exchange:'MGEX', ticker:'MWE', unit:'$/bu',
       open:'6.35',  high:'6.36',  low:'6.22',  close:'6.22',  chg:'-0.13½',  chgDir:'dn' },
@@ -1353,6 +1353,17 @@ function renderCommandBar(){
 
   document.getElementById('bor-updated').textContent = 'At last close · ' + cfg.borDate;
 
+  // Prices heading — close date from borDate ('Nov 13, 2026' → 'Fri · Nov 13, 2026')
+  var ph = document.getElementById('prices-heading');
+  if(ph){
+    var dm = /^([A-Za-z]{3})[A-Za-z]*\.?\s+(\d{1,2}),\s*(\d{4})$/.exec((cfg.borDate || '').trim());
+    var mi = dm ? 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(dm[1].toLowerCase()) / 3 : -1;
+    var closeDay = (mi >= 0 && mi % 1 === 0)
+      ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(+dm[3], mi, +dm[2]).getDay()] + ' · ' + cfg.borDate
+      : (cfg.borDate || '');
+    ph.textContent = 'Latest Closing Prices' + (closeDay ? ' · ' + closeDay : '');
+  }
+
   // Prices table
   var tbl = document.getElementById('prices-table');
   var thead = '<thead><tr>'
@@ -1585,7 +1596,7 @@ function loadLiveConfig(){
       var live = (new Function('return ' + m[1]))();
       if(!live || !live.dateline || !live.body) throw new Error('MB_CONFIG incomplete');
       if(live.dateline === MB_CONFIG.dateline && live.body === MB_CONFIG.body
-         && live.borStatus === MB_CONFIG.borStatus
+         && live.borStatus === MB_CONFIG.borStatus && live.borDate === MB_CONFIG.borDate
          && JSON.stringify(live.prices) === JSON.stringify(MB_CONFIG.prices)) return;
       Object.keys(live).forEach(function(k){ MB_CONFIG[k] = live[k]; });
       renderCommandBar();
