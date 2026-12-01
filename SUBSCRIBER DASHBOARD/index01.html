@@ -979,36 +979,33 @@ const MB_CONFIG = {
      'execute-60d'  Condition 2 — price below the Suspend/Execute line
      'execute-20d'  Condition 3 — Tripwire signal active   */
   borStatus: 'execute-60d',                    // ← 'suspend' | 'execute-60d' | 'execute-20d'
-  borDate:   'Nov 13, 2026',                   // ← Update each session
+  borDate:   'Nov 30, 2026',                   // ← Update each session
 
   /* ── CLOSING PRICES ─────────────────────────────────
      SRW/HRW/HRS: $/bu with fractions (e.g. '5.44¾')
      FWH: €/tonne (e.g. '211.00')
      chgDir: 'up', 'dn', or 'flat'                   */
   prices: [
-    { contract:'Chicago SRW (Dec) · Fri', exchange:'CBOT', ticker:'ZW', unit:'$/bu',
-      open:'5.82¾',  high:'6.00',  low:'5.82',  close:'5.93½',  chg:'+0.11',  chgDir:'up' },
-    { contract:'Kansas City HRW (Dec) · Fri', exchange:'KCBT', ticker:'KE', unit:'$/bu',
-      open:'6.20¾',  high:'6.39',  low:'6.18¼',  close:'6.28¾',  chg:'+0.09¾',  chgDir:'up' },
-    { contract:'Minneapolis HRS (Dec) · Thu', exchange:'MGEX', ticker:'MWE', unit:'$/bu',
-      open:'6.35',  high:'6.36',  low:'6.22',  close:'6.22',  chg:'-0.13½',  chgDir:'dn' },
-    { contract:'Paris Milling FWH (Dec) · Thu', exchange:'Euronext', ticker:'EBM', unit:'€/t',
-      open:'235.00',  high:'235.75',  low:'231.75',  close:'231.75',  chg:'-4.25',  chgDir:'dn' },
+    { contract:'Chicago SRW (Mar) · Mon', exchange:'CBOT', ticker:'ZW', unit:'$/bu',
+      open:'—',  high:'—',  low:'—',  close:'5.89',  chg:'-0.02',  chgDir:'dn' },
+    { contract:'Kansas City HRW (Mar) · Mon', exchange:'KCBT', ticker:'KE', unit:'$/bu',
+      open:'—',  high:'—',  low:'—',  close:'6.26¾',  chg:'-0.09¼',  chgDir:'dn' },
+    { contract:'Minneapolis HRS (Mar) · Mon', exchange:'MGEX', ticker:'MWE', unit:'$/bu',
+      open:'—',  high:'—',  low:'—',  close:'6.48¾',  chg:'-0.04¾',  chgDir:'dn' },
+    { contract:'Paris Milling FWH (Mar) · Mon', exchange:'Euronext', ticker:'EBM', unit:'€/t',
+      open:'—',  high:'—',  low:'—',  close:'240.75',  chg:'—',  chgDir:'flat' },
   ],
-  /* NOTE 2026-11-09 (Mon pre-dawn): price rows stay at Fri 11/6 closes. Sunday-night Dec SRW
-     (TN 30-min, as of 00:55 PT): O 591, H 594, L 587, last 588^2. Body paragraph 1 has a hand-added
-     full-width annotated chart (commentary/img/2026-11-06_SRW_bullets.png); re-publishing the json drops it.
-     SRW Fri O/H/L 600/602^2/585 confirmed by TN 30-min data.
-     NOTE 2026-11-06 (Fri 11/6 closes, post-close weekly review):
-     - All rows are Trade Navigator Friday CLOSE chart values (TN first, per editor's rule).
-     - TN vs settlement: SRW 5.90½ -8¾ vs settle 5.91¼ -8 (Brownfield); KC 6.31¾ vs 6.32½,
-       MPLS 6.15¼ vs 6.16 (The Grain Ledger).
-     - SRW/HRS/FWH open/high/low measured off TN candle pixels (about ±½¢ / ±€0.25).
-       KC O/H/L not measured.
-     - BoR lines on TN charts: SRW 686^6, HRW 743^6, FWH 236.50. */
+  /* NOTE 2026-12-01 (Tue pre-dawn): rows are Mon 11/30 MARCH '27 closes (Dec is in delivery).
+     - SRW/HRW/HRS close + change: ADM Investor Services "Ag Market View for Nov 30.2026";
+       matches UkrAgroConsult (Dec 1). Paris March 240.75: UkrAgroConsult ("edged up",
+       change not given, so chg shows a dash).
+     - Open/high/low left as dashes: no verified source. tools/eod_reports/eod_20261130.txt
+       (yfinance) shows SRW 588.00 -3.00, KC 626.25 -9.75 -- differs from ADMIS by 3/4-1c, not used.
+     - BoR EXECUTE per charts/WHEAT_SRW_BOR_D.png (Dec 1 pre-dawn): "CURRENT STATUS: EXECUTE
+       SALES ON SCHEDULE"; MA60 648^2, MA20 584^4. */
 
   /* ── COMMENTARY DATELINE ────────────────────────── */
-  dateline: 'FRIDAY, NOVEMBER 13, 2026 · Post-Close: The Streak Ends on a Weak Report',
+  dateline: 'TUESDAY, DECEMBER 1, 2026 · Pre-Dawn: The Market Is Paying You to Wait',
 
   /* ── BULLET POINTS ───────────────────────────────────
      Each bullet has a color and text.
@@ -1021,53 +1018,41 @@ const MB_CONFIG = {
        Neutral/Macro:     '#B0C0D0'
        Default:           '#F5E6C0'                   */
   bullets: [
-    { color: '#8FCB8A', text: 'Dec Chicago settled Friday at $5.93½, up 11¢, inside a $5.82 to $6.00 range. That is 3¢ above last Friday\'s $5.90½ settle, so the ten-week losing streak ends. Kansas City settled at $6.28¾, up 9¾¢ on the day and 3¢ lower on the week.' },
-    { color: '#7BBFDE', text: 'USDA\'s weekly export sales, out at 5:30 a.m. Pacific: net wheat sales of 182,844 tonnes for the week ended Nov. 5, down from 538,028 the week before and 462,478 a year ago. The trade expected 350,000 to 650,000. Shipments were 239,467 tonnes (USDA FAS Export Sales).' },
-    { color: '#E8B820', text: 'The number behind the number: total wheat commitments are 12.24 million tonnes, 29% behind last year. Hard red winter is 61% behind. White wheat is flat, up 0.3%. Soft red winter is 26% behind and hard red spring 12% behind.' },
-    { color: '#E08050', text: 'Chicago slid to $5.90¼ around the 5:30 report, which itself moved it only about 1¢, ran to $6.00 in the 7 a.m. hour Pacific, and gave back 6½¢ by the close. It was the third session in a row that the $6.00 to $6.03¾ zone capped the market.' },
-    { color: '#B0C0D0', text: 'The dollar index closed near 103.4, another high for the move, and wheat still held. Reuters credits continued Black Sea export disruption, which it says this week\'s peace talks did not resolve, ahead of the dollar and big Argentine and Australian crops.' },
-    { color: '#7BBFDE', text: 'Kansas City gained 9¾¢ to $6.28¾, a little less than Chicago, so its premium over Chicago narrowed to 35¼¢ from 36½¢ Thursday. Paris and Minneapolis settle after 5 p.m. Pacific, so both rows show Thursday\'s closes.' },
-    { color: '#E8B820', text: 'KC minus Paris stood at -$1.08 a bushel at Thursday\'s close, meaning Paris was $1.08 over KC, down $0.32 on the week. In mid-summer KC was about 80¢ over Paris. Hard red winter is cheap against the world\'s milling wheat and the buyers have not come.' },
-    { color: '#F5E6C0', text: '<a href="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_BOR_D.png" class="inline-chart-link lb-trigger" data-src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_BOR_D.png" data-title="Box-o-Rox daily — EXECUTE" target="_blank" rel="noopener" style="float:right;margin:2px 0 8px 14px"><img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_BOR_D.png" class="inline-chart-thumb" alt="Box-o-Rox daily — EXECUTE"><\/a><strong>Box-o-Rox: EXECUTE.<\/strong> Friday was the 28th straight close below the Suspend/Execute line, still more than 85¢ above the market. Box-o-Rox informs; the marketing plan decides. <strong><a href="https://www.marketbulletsllc.com/box-o-rox" target="_blank" rel="noopener">See the chart and the rules →<\/a><\/strong>' },
-    { color: '#8FCB8A', text: 'Ahead: Sunday night\'s session, the COT report on Monday (held back by the holiday), and next Thursday\'s export sales. Our weekend map sets out the levels.' },
+    { color: '#E08050', text: 'All three U.S. wheat classes closed lower Monday. March Chicago SRW fell 2¢ to $5.89, March Kansas City HRW fell 9¼¢ to $6.26¾ and March Minneapolis HRS fell 4¾¢ to $6.48¾ (ADM Investor Services).' },
+    { color: '#7BBFDE', text: 'USDA weekly export inspections: 129,218 metric tons of wheat for the week ending Nov. 26, down from 350,266 the week before and 385,800 a year ago. The marketing-year total is 8.73 million tons against 13.24 million at this point last year.' },
+    { color: '#8FCB8A', text: 'USDA\'s final weekly Crop Progress report of 2026 rates winter wheat in the 18 major states 57% good-to-excellent, up from 54% last week and 48% a year ago. Washington is at 34%.' },
+    { color: '#B0C0D0', text: 'Wheat is being delivered against December futures: 1,000 contracts against December Kansas City and 523 against December Chicago (ADM Investor Services).' },
+    { color: '#E8B820', text: 'The futures curve is paying to store wheat. December-to-March spreads at Monday\'s close were 28½¢ in Chicago, 27¼¢ in Kansas City and 16¢ in Minneapolis.' },
+    { color: '#7BBFDE', text: 'Overseas: Pakistan reportedly nearly doubled its wheat tender to 1.5 million tons, with offers due Dec. 5. Russian wheat offers are $242–243 a ton, down $2–3 on the week, per IKAR and SovEcon as reported by ADM Investor Services.' },
+    { color: '#F5E6C0', text: '<a href="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_BOR_D.png" class="inline-chart-link lb-trigger" data-src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_BOR_D.png" data-title="Box-o-Rox daily — EXECUTE" target="_blank" rel="noopener" style="float:right;margin:2px 0 8px 14px"><img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_BOR_D.png" class="inline-chart-thumb" alt="Box-o-Rox daily — EXECUTE"><\/a><strong>Box-o-Rox: EXECUTE.<\/strong> Under the Standard Calendar the 2026 harvest is fully sold; the next standard sale is Jan. 1. Box-o-Rox informs; the marketing plan decides. <strong><a href="https://www.marketbulletsllc.com/box-o-rox" target="_blank" rel="noopener">See the chart and the rules →<\/a><\/strong>' },
   ],
 
   /* ── COMMENTARY BODY ─────────────────────────────────
-     Friday 2026-11-13. Published from commentary/2026-11-13.json
+     Tuesday 2026-12-01. Published from commentary/2026-12-01.json
      (tools/word_commentary.py — edit that file, not this block)
      ─────────────────────────────────────────────────── */
   body: `
-    <p style="font-size:1.15em;color:#E8B820"><strong>THE STREAK ENDS ON A WEAK REPORT.<\/strong><\/p>
+    <p style="font-size:1.15em;color:#E8B820"><strong>THE MARKET IS PAYING YOU TO WAIT.<\/strong><\/p>
 
-    <p>For three weeks Chicago wheat sold a peace that hadn't happened. This week the talks ended with a prisoner exchange and nothing on shipping, and the market spent four sessions working out what that meant. Dec Chicago settled Friday at $5.93½. The week's high was $6.03¾ on Wednesday and its low was $5.82 at the turn of the session Thursday evening, a range of 21¾¢. Chicago finished the week 3¢ above last Friday's $5.90½ settle. By our count that ends a ten-week losing streak. That's a draw, not a rally. The market traded 18¢ up off that low and then sat under $6.00 for the rest of the session. A draw after ten losses is worth marking on a chart. It doesn't tell us the low is in. [chart:WHEAT_SRW_W.png] [chart:WHEAT_SRW_D.png]<\/p>
+    <p>Wheat slipped across the board Monday. <a href="https://www.admis.com/ag-market-view-for-nov-30-2026/" target="_blank" rel="noopener">ADM Investor Services<\/a> had prices 2 to 9 cents lower: March Chicago closed at $5.89, March Kansas City at $6.26¾ and March Minneapolis at $6.48¾. The expiring December contracts fell further. <a href="https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-november-30-2026/" target="_blank" rel="noopener">Brownfield<\/a> had December Chicago at $5.60½, down 6¢, and <a href="https://ukragroconsult.com/en/news/wheat-corn-and-soybeans-fell-in-chicago-on-monday/" target="_blank" rel="noopener">UkrAgroConsult<\/a> had December Kansas City at $5.99½, down 8½¢, and December Minneapolis at $6.32¾, down 14¢. Paris was mixed: Euronext December eased to €245 a ton while March edged up to €240.75. The selling was heaviest in the U.S. classes. [chart:WHEAT_SRW_D.png]<\/p>
 
-    <p>Here's how Friday traded. Dec Chicago was up 12¾¢ overnight, $5.95¼ at 1:58 a.m. Pacific, on the bounce that began Thursday night. It slid about 4¢ in the half hour before the export sales report posted at 5:30 a.m., and the report itself moved it only about 1¢, to a low of $5.90¼. A low number that barely registers is information too. By the 7 a.m. hour Pacific it had run to $6.00. That's the same zone that capped the market the two sessions before: Wednesday traded to $6.03¾ and settled at $6.00¾, and Thursday's high was $6.03. From $6.00 on Friday it faded for the rest of the session, and the settle was 6½¢ under the high. Kansas City Dec traded from $6.18¼ to $6.39 and settled at $6.28¾. [chart:WHEAT_SRW_30Min.png]<\/p>
+    <p>UkrAgroConsult blamed two things: weak U.S. export figures and better winter wheat ratings. Both check out against USDA's own numbers.<\/p>
 
-    <p><strong>The report itself.<\/strong> USDA put net wheat sales for the week ended Nov. 5 at 182,844 tonnes, per its Export Sales Reporting data. That's down 66% from the 538,028 of the week before and 60% under the 462,478 of the same week last year. The trade's range was 350,000 to 650,000 tonnes, so the number came in at about half the bottom of it. Gross new sales were 198,710 tonnes, and cancellations and reductions took 15,866 tonnes off, which is how it nets to 182,844. The Philippines, last week's top buyer, was a net reducer this week, down 5,951 tonnes, and so was Ecuador, down 15,700. Mexico took 52,799 tonnes, Japan 48,441, Indonesia 44,482, Thailand 35,500 and the Dominican Republic 28,600. Shipments were better, 239,467 tonnes against 149,163 the week before. Nothing in next marketing year's column.<\/p>
+    <p><strong>Exports.<\/strong> USDA's weekly inspections came in at 129,218 metric tons for the week ending Nov. 26, down from 350,266 the week before and 385,800 a year ago. Mexico and South Korea were the top destinations (<a href="https://brownfieldagnews.com/news/soybean-export-inspections-down-on-week-up-on-year/" target="_blank" rel="noopener">Brownfield<\/a>). Closing in on the halfway point of the June–May marketing year, the cumulative total is 8.73 million tons against 13.24 million a year ago, roughly a third behind. ADM Investor Services notes that USDA's annual forecast calls for a decline of only 17%. The pace is running at about twice that, and until it closes the gap, that forecast is under pressure. It also explains the shape of the curve.<\/p>
 
-    <p><strong>Now the number that matters more.<\/strong> Weekly sales are noisy. Commitments aren't. Counting shipped and unshipped wheat together, the U.S. has 12.24 million tonnes on the books against 17.27 million at this point last year, a 29% shortfall. On Tuesday we noted that USDA's forecast assumes exports fall 17%. The books are behind by almost twice that. The classes tell different stories. Hard red winter commitments are 2.53 million tonnes against 6.45 million last year, down 61%. Soft red winter is down 26%. Hard red spring is down 12%. White wheat is up 0.3%, with 3.80 million tonnes committed, and its accumulated exports are up 8.7%. This is why the Portland soft white bid has held while the Chicago board has dropped, and it's why hard red winter, cheap against the world's milling wheat, still can't find a seat at the table. White wheat had a thin week on new sales, 14,803 tonnes. It didn't have a thin year.<\/p>
+    <p><strong>The crop.<\/strong> USDA's <a href="https://esmis.nal.usda.gov/concern/publications/8336h188j" target="_blank" rel="noopener">Nov. 30 Crop Progress<\/a> is the last weekly report until early April, and it leaves the market with a stronger picture: 57% good-to-excellent across the 18 major states, up from 54% a week ago and 48% a year ago, with 91% emerged. Kansas stands at 65% good-to-excellent and Montana at 57%. Washington is the exception at 34%, with 56% rated only fair. Home-country readers should note that the national picture is stronger than ours. Futures will trade the national number until spring brings new reports.<\/p>
 
-    <p>The dollar didn't take the week off. The dollar index closed Friday near 103.4, another high for the move, after Tuesday's hot October CPI put the odds of a December rate hike near 85%. Chicago held anyway. Reuters, in its Friday market wrap, gave the reason as continued disruption to Black Sea exports, which it said outweighed the dollar and expectations of big Australian and Argentine crops. Rosario raised its 2026/27 Argentine wheat forecast by 500,000 tonnes to 24.3 million. An analyst quoted by Reuters, Rod Baker, put the setup in two sentences: "If wheat starts flowing through the Black Sea, there's likely more downside for prices." And: "If it doesn't, we're getting close to a price floor now." Both sentences depend on the same shipping lanes, and nobody at this week's talks moved them. [chart:IDX_DXY_W.png]<\/p>
+    <p><strong>The curve.<\/strong> This is today's main point. At Monday's close, December Chicago stood 28½¢ under March, Kansas City 27¼¢ under and Minneapolis 16¢ under. Meanwhile 1,000 contracts were delivered against December Kansas City and 523 against December Chicago (ADM Investor Services). Put together, the market is saying it has wheat for now and will pay to have it held into spring. [chart:SPD_SRW_Z_H2.png] [chart:SPD_HRW_Z_H2.png] [chart:SPD_HRS_Z_H2.png]<\/p>
 
-    <p><strong>Hard red winter and Paris, as of Thursday.<\/strong> Kansas City Dec settled Friday at $6.28¾, up 9¾¢ against Chicago's 11¢, and its premium over Chicago narrowed to 35¼¢ from 36½¢. The better read is against Paris, the series we track in dollars a bushel: KC minus Paris was -$1.08 at Thursday's close, which means Paris was $1.08 over Kansas City, a drop of $0.32 on the week. In mid-summer the spread stood about 80¢ the other way, with KC over Paris. The monthly average sits near -$0.75. The widest Paris premium on the weekly chart was -$1.92 in January 2025. So hard red winter went from the expensive wheat to the cheap wheat in about three months, a swing of nearly $1.90. Cheap has a way of finding buyers, and this week's report says it hasn't yet: hard red winter net sales were 62,745 tonnes, with 9,327 shipped, and commitments 61% behind. The tell to watch is the spread narrowing because KC gets bought, not because Paris gets sold. Paris and Minneapolis settle after 5 p.m. Pacific, so every Paris and Minneapolis figure here is Thursday's. Paris itself was turned back at its Box-o-Rox line near €236.75 on Wednesday and closed Thursday at €231.75. [chart:WHEAT_HRW_D.png] [chart:SPDINTER_HRW_FWH_W.png] [chart:WHEAT_FWH_D.png]<\/p>
+    <p><strong>Abroad.<\/strong> Buyers are still out there. ADM Investor Services reports Pakistan nearly doubled its wheat tender to 1.5 million tons, for shipment from mid-December to mid-January, with offers extended to Dec. 5. Russian offers drifted $2–3 lower to $242–243 a ton, per IKAR and SovEcon as reported by ADM Investor Services. Russian offers are easing, not firming, and U.S. wheat has to compete against that number for Pakistan-sized business.<\/p>
 
-    <p>The diplomacy moved but nothing reached a ship. Steve Witkoff and Jared Kushner spent about two hours with Putin at the Kremlin on Thursday, per the Associated Press, then flew to Dublin to brief Zelenskyy, who said Europe would be part of the next round, per the Irish Times. USDA's Tuesday WASDE had already priced the damage on paper: Russia's exports cut 1 million tonnes to 39 million, Ukraine's cut to 11.5 million, and still a world carryout of 280.8 million tonnes that was above every trade guess. The wheat exists. The question is whether it moves. We have no confirmed meeting on the calendar for the weekend, which means there's no warning either, and Chicago has shown how it trades a headline from Moscow, Dublin or Washington.<\/p>
+    <p><strong>Bottom line.<\/strong> Slow exports, a better-rated crop, wheat being delivered against December and a wide curve all say the same thing: the market doesn't need your bushels today, and it is paying you to hold them. That isn't a call on price direction. It's a statement about how the market is pricing time.<\/p>
 
-    <p><strong>Scout the terrain, redrawn after the close.<\/strong> These levels are for Dec Chicago.<\/p>
+    <p><strong>For your call to the elevator this morning:<\/strong> if you have storage and the cash flow allows it, ask for the deferred bid alongside the spot bid before you commit anything. The 27¢-plus gap between December and March in Chicago and Kansas City is money the market is offering for patience. If cash needs force a sale now, make it a deliberate decision. Know what you're giving up and size the sale to what the operating loan actually needs, not to the pressure of the week. Merchandisers: December deliveries and a 34% export gap mean spreads, not flat price, are where the market is speaking.<\/p>
 
-    <p><strong>Overhead:<\/strong> $6.00 to $6.03¾, the zone that capped three sessions in a row, with $6.03¾ as Wednesday's high. Beyond that, $6.10, the 20-day average, marked "Tripwire" on the Box-o-Rox chart.<\/p>
+    <p>Margins are thin enough without handing the carry back for free. The crop report has gone dark until April. Your marketing plan shouldn't.<\/p>
 
-    <p><strong>Underfoot:<\/strong> $5.82, the low from Thursday and Friday. Then the June 15 summer low at $5.70 on our continuation chart, and the April 10 low at $5.67½. Friday closed above the 55-session downtrend line that has run down from the Aug. 28 high close. A close above the line is a first step, not a confirmation. A close under $5.82 says the market is headed for the summer lows. In Kansas City the June 30 low is at $6.11. It's a map, not a forecast.<\/p>
-
-    <p><strong>Box-o-Rox: EXECUTE.<\/strong> Friday was the 28th straight close below the Suspend/Execute line, which is still more than 85¢ above Chicago and falling better than a cent a day. No discretionary hold is in effect. The line comes down to meet the market even when price does nothing. [chart:WHEAT_SRW_BOR_D.png]<\/p>
-
-    <p><strong>Marketing posture for the weekend: EXECUTE, on plan.<\/strong> The question for Monday: the report was weak and the board held. What does your plan say about a market that won't fall on bad news?<\/p>
-
-    <p>• <strong>Producers:<\/strong> If you grow soft white, you own the strongest class in the report: commitments flat on the year while the others fell, and a Portland bid that has been above the board for three weeks. Check your resting offers against the Portland bid on Monday morning, not the Chicago headline. If you grow hard red winter, the commitments number is the one to know: 61% behind. Call the elevator Monday and ask whether basis has moved with the board, and what they're bidding for spring delivery. A $6.00 to $6.03¾ zone that capped three sessions is a place to have offers resting. EXECUTE says offers at your plan's numbers are live.<br><br>• <strong>Unpriced wheat in the bin:<\/strong> The December hike was a what-if three weeks ago and is now the base case at about 85%. Run the carry with a quarter point added to the operating line. If the bin doesn't clear the interest at the higher rate, it costs you to hold it.<br><br>• <strong>Millers, feeders and end users:<\/strong> A week that ended where it started, after a $5.82 to $6.03¾ range, is the kind where a scale-in works. Don't wait for the one perfect day. Hard red winter buyers have the better opening: it's the cheap wheat against Paris, and the world hasn't bought much of it yet.<br><br>• <strong>Merchandisers:<\/strong> Sunday night into Monday, watch:<br>  – Dec Chicago against $6.00 above and $5.82 below.<br>  – The Monday COT report: it will show whether the funds covered into Wednesday's bounce.<br>  – KC premium over Chicago, 35¼¢ at Friday's close.<br>  – Paris and Minneapolis, when they settle Friday evening, and the KC–Paris spread against -$1.08.<br>  – Weekend headlines from Moscow and Dublin.<br><br>• <strong>Lenders and elevator managers:<\/strong> Mark unpriced Chicago-priced inventory at $5.93½, then run it at $5.80 and $5.70. Mark soft white at the Portland bid. Use a quarter point higher on operating lines for December as the working assumption and a half point as the stress case. With hard red winter commitments 61% behind last year, hard red winter collateral deserves its own line in the review.<\/p>
-
-    <p>Here's the part of this week that reaches the kitchen table. The same report that said the world wasn't buying much of our wheat came the same week as the inflation report that will help set the rate on next spring's operating note. The price of the crop and the cost of carrying it moved against the grower in the same days, for reasons nobody at your kitchen table caused. What you can do is what you did before any of it: know your number, know your bid, and know what the note costs at a quarter point higher. White wheat is holding its own while the other classes fall behind, and a plan that was written for a number, not a headline, still works. Somebody wrote the first marketing plan on your place long before there was a dollar index to watch. The tools have changed. The job hasn't: get this crop sold at a price that puts the next one in the ground.<\/p>
-
-    <p>This stuff is trackable. Let's track it.<br>Stay tuned.<br>—Gabe<\/p>
+    <p><em>More Sense Per Bushel™<\/em><\/p>
   `
 };
 /* ════════════════════════════════════════════════════
