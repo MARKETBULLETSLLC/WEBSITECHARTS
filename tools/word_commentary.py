@@ -18,7 +18,7 @@ refreshes its .md. Files starting with "_" (drafts, template) are ignored.
 
 Word document layout (see commentary/_TEMPLATE.docx):
     Dateline: ...                optional — default "FRIDAY, OCTOBER 23, 2026 · Pre-Dawn Update"
-    Box-o-Rox: EXECUTE           optional — SUSPEND | EXECUTE, optional "· Oct 22, 2026"
+    Box-o-Rox: EXECUTE           optional — SUSPEND | EXECUTE | TRIPWIRE, optional "· Oct 22, 2026"
     [prices table]               optional — header row starting "Contract"
     Headline                     first ordinary paragraph (Title style recommended)
     • bullet  • bullet ...       Word bulleted list; may start with a color tag: [bear] [bull] [global] [usda] [macro]
@@ -88,7 +88,11 @@ DEFAULT_COLOR = BULLET_COLORS["default"]
 BOR_STATUS = {
     "SUSPEND": "suspend",
     "EXECUTE": "execute-60d", "THRESHOLD": "execute-60d", "EXECUTE-60D": "execute-60d",
+    "TRIPWIRE": "execute-20d", "EXECUTE-20D": "execute-20d", "EXECUTE-TRIPWIRE": "execute-20d",
 }
+# The status word(s) at the start of a "Box-o-Rox:" line; matched before the line is split
+# at its date separator, so "EXECUTE-20D" isn't cut at its own dash.
+BOR_WORD = re.compile(r"^\s*(suspend|tripwire|threshold|execute(?:[\s-]*\(?\s*(?:20d|60d|tripwire)\s*\)?)?)(?![a-z0-9])\s*(.*)$", re.I)
 
 # Which existing MB_CONFIG price row an input row belongs to.
 PRICE_KEYS = [
@@ -419,12 +423,14 @@ def parse_docx(path: Path) -> Rendered:
             if key == "dateline":
                 out.dateline = val
             else:
-                parts = re.split(r"\s*[·|,–—-]\s*", val, maxsplit=1)
-                status = BOR_STATUS.get(parts[0].strip().upper().replace(" ", "-"))
+                wm = BOR_WORD.match(val)
+                word = re.sub(r"[\s()-]+", "-", wm.group(1).strip().upper()).strip("-") if wm else ""
+                status = BOR_STATUS.get(word)
                 if status:
-                    out.bor = (status, parts[1].strip() if len(parts) > 1 and parts[1].strip() else None)
+                    when = re.sub(r"^[·|,–—-]\s*", "", wm.group(2).strip()).strip()
+                    out.bor = (status, when or None)
                 else:
-                    out.warnings.append(f"Box-o-Rox value '{val}' not recognized — use SUSPEND or EXECUTE.")
+                    out.warnings.append(f"Box-o-Rox value '{val}' not recognized — use SUSPEND, EXECUTE or TRIPWIRE.")
             continue
 
         is_list = rd.is_list(p)
