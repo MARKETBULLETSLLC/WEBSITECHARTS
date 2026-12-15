@@ -917,12 +917,14 @@ const MB_CONFIG = {
     { contract:'Paris Milling FWH (Mar) · Mon', exchange:'Euronext', ticker:'EBM', unit:'€/t',
       open:'235.50',  high:'237.75',  low:'235.00',  close:'236.00',  chg:'+0.50',  chgDir:'up' },
   ],
-  /* NOTE 2026-10-21 (Tue 10/20 settles, for Wed pre-dawn):
-     - SRW: Brownfield + ADMIS ($6.43¼, -12). O/H/L from Investing.com (656.00 / 661.90 / 642.60),
-       rounded to ticks; high and low are unofficial, check against TN.
-     - KC: ADMIS + GX94 ($6.91, -8½). MPLS: ADMIS + GX94 ($6.61¾, -8¼). O/H/L not sourced.
-     - Paris: no verified Oct 20 settle found; fill from TN or leave blank.
-     - Suspend/Execute line and Tripwire: bor_update.py formula with Mon/Tue bars appended (not yet pasted to data/bor). */
+  /* NOTE 2026-12-15 (Tue pre-dawn): rows are Mon 12/14 MARCH '27 settles.
+     - SRW/HRW/HRS close + change: ADM Investor Services "Ag Market View for Dec 14.2026";
+       Pro Farmer After the Bell (Dec 14) agrees except KC last trade 6.02 vs ADMIS 6.03.
+     - Paris (FWH-202703) O/H/L/C 235.50 / 237.75 / 235.00 / 236.00, +0.50: Trade Navigator
+       data line, Mon 12/14/2026 (screenshot from Gary, Dec 15 00:52).
+     - SRW/HRW/HRS open/high/low left as dashes: no verified source.
+     - BoR EXECUTE (Condition 2) per charts/WHEAT_SRW_BOR_D.png, Mon Dec 14 close: Jul '27
+       568^2 under MA60 646^2; "CURRENT STATUS: EXECUTE SALES ON SCHEDULE" since Sep 28, 2026. */
 
   /* ── COMMENTARY DATELINE ────────────────────────── */
   dateline: 'TUESDAY, DECEMBER 15, 2026 · Pre-Dawn: The Hunter Who Wouldn\'t Shoot',
