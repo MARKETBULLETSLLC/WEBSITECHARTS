@@ -65,7 +65,7 @@
     },
     {
       "color": "#E8B820",
-      "html": "<strong>Funds are loaded short.</strong> Speculators (managed money traders, as defined by the CFTC) are short about 79,000 Chicago contracts. That's fuel for a fast bounce if the news ever turns."
+      "html": "<strong>Funds are loaded short.</strong> <a href=\"https://www.marketbulletsllc.com/glossary#speculator\">Speculators</a> (managed money traders, as defined by the CFTC) are short about 79,000 Chicago contracts. That's fuel for a fast bounce if the news ever turns."
     },
     {
       "color": "#8FCB8A",
@@ -95,7 +95,7 @@
       "html": "Second, other people's wheat. Argentina's harvest is 54% done, and the Buenos Aires Grain Exchange pegs the crop at 25 million metric tons, a million more than USDA. ADM Investor Services says Argentine exports are running at their best pace in five years. When the neighbors bring a bigger pie to the potluck, ours sits on the table a little longer. Our own export inspections are 34% behind last year, against a USDA forecast of 17% behind."
     },
     {
-      "html": "Third, the funds. Big speculators (managed money traders, as defined by the CFTC) are short about 79,000 contracts of Chicago wheat, as of the Dec. 8 government report. A short position pays when prices fall. Here's the odd part: the funds actually trimmed that short last week, and prices fell anyway. That suggests someone besides the speculators, likely the grain trade, is doing much of the selling.",
+      "html": "Third, the funds. Big <a href=\"https://www.marketbulletsllc.com/glossary#speculator\">speculators</a> (managed money traders, as defined by the CFTC) are short about 79,000 contracts of Chicago wheat, as of the Dec. 8 government report. A short position pays when prices fall. Here's the odd part: the funds actually trimmed that short last week, and prices fell anyway. That suggests someone besides the speculators, likely the grain trade, is doing much of the selling.",
       "charts": [
         "COT_SRW_W.png"
       ]
