@@ -1,0 +1,134 @@
+{
+  "format": "marketbullets-commentary",
+  "version": 1,
+  "date": "2026-12-15",
+  "dateline": "TUESDAY, DECEMBER 15, 2026 · Pre-Dawn: The Hunter Who Wouldn't Shoot",
+  "bor": {
+    "status": "execute-60d",
+    "date": "Dec 14, 2026"
+  },
+  "prices": [
+    {
+      "ticker": "ZW",
+      "contract": "Chicago SRW (Mar) · Mon",
+      "open": "—",
+      "high": "—",
+      "low": "—",
+      "close": "5.56½",
+      "chg": "-0.03¾"
+    },
+    {
+      "ticker": "KE",
+      "contract": "Kansas City HRW (Mar) · Mon",
+      "open": "—",
+      "high": "—",
+      "low": "—",
+      "close": "6.03",
+      "chg": "-0.04¼"
+    },
+    {
+      "ticker": "MWE",
+      "contract": "Minneapolis HRS (Mar) · Mon",
+      "open": "—",
+      "high": "—",
+      "low": "—",
+      "close": "6.14¼",
+      "chg": "-0.10¼"
+    },
+    {
+      "ticker": "EBM",
+      "contract": "Paris Milling FWH (Mar) · Mon",
+      "open": "235.50",
+      "high": "237.75",
+      "low": "235.00",
+      "close": "236.00",
+      "chg": "+0.50"
+    }
+  ],
+  "headline": "THE HUNTER WHO WOULDN'T SHOOT.",
+  "bullets": [
+    {
+      "color": "#B0C0D0",
+      "html": "<strong>Trend:</strong> Wheat is still walking downhill: all three U.S. classes set fresh lows Monday on a strong dollar and big southern crops, but farmers are holding their wheat and cash basis is firming."
+    },
+    {
+      "color": "#E08050",
+      "html": "<strong>New lows, no news.</strong> March Chicago settled at $5.56½ (down 3¾¢) and Minneapolis at $6.14¼ (down 10¼¢), both contract lows. Kansas City dipped under $6 for the first time in 11 months, then settled at $6.03."
+    },
+    {
+      "color": "#B0C0D0",
+      "html": "<strong>The dollar keeps climbing.</strong> Seven straight weekly gains, and Monday it hit its highest level in more than a year and a half. That makes U.S. wheat pricier for every foreign buyer."
+    },
+    {
+      "color": "#7BBFDE",
+      "html": "<strong>More wheat on the world's shelf.</strong> Argentina's harvest is 54% done, and the Buenos Aires exchange puts the crop at 25 million tons, a million above USDA."
+    },
+    {
+      "color": "#E8B820",
+      "html": "<strong>Funds are betting on lower prices.</strong> Speculators are short about 79,000 Chicago contracts. That's fuel for a fast bounce if the news ever turns."
+    },
+    {
+      "color": "#8FCB8A",
+      "html": "<strong>The bin is winning the standoff.</strong> Cash basis firmed 8¢ last week while futures fell. Farmers aren't selling at the lows, so buyers are paying up locally."
+    }
+  ],
+  "body": [
+    {
+      "html": "Monday was a quiet day for news and a loud day for lows. March Chicago wheat settled at $5.56½, down 3¾¢, a new contract low. Minneapolis spring wheat took the hardest knock, down 10¼¢ to $6.14¼, also a contract low. Kansas City slipped under $6.00 for the first time in 11 months before settling at $6.03, down 4¼¢.",
+      "charts": [
+        "WHEAT_SRW_D.png"
+      ]
+    },
+    {
+      "html": "Nobody fired a starting pistol. There was no surprise report and no crop scare. Pro Farmer called it technical selling: the trend pointed down, so traders leaned on it. A market in a downtrend is like a cow on a hillside. It doesn't need a reason to walk downhill. It needs a reason to stop."
+    },
+    {
+      "html": "<strong>Who's doing the pushing.</strong> Three things, and none of them is new."
+    },
+    {
+      "html": "First, the dollar. It has climbed seven weeks running, and on Monday it touched its highest level in more than a year and a half. A stronger dollar makes a bushel of U.S. wheat cost more in every other currency on earth. It's like raising the price at the farm stand without touching the sign.",
+      "charts": [
+        "IDX_DXY_W.png"
+      ]
+    },
+    {
+      "html": "Second, other people's wheat. Argentina's harvest is 54% done, and the Buenos Aires Grain Exchange pegs the crop at 25 million metric tons, a million more than USDA. ADM Investor Services says Argentine exports are running at their best pace in five years. When the neighbors bring a bigger pie to the potluck, ours sits on the table a little longer. Our own export inspections are 34% behind last year, against a USDA forecast of 17% behind."
+    },
+    {
+      "html": "Third, the funds. Big speculators are short about 79,000 contracts of Chicago wheat, as of the Dec. 8 government report. Being short is a bet that prices fall. Here's the odd part: the funds actually trimmed that bet last week, and prices fell anyway. That suggests someone besides the speculators, likely the grain trade, is doing much of the selling.",
+      "charts": [
+        "COT_SRW_W.png"
+      ]
+    },
+    {
+      "html": "<strong>The standoff in the bin.</strong> This is the part of the story the screen doesn't show. Chicago futures fell more than 20¢ last week. In that same week, the national average soft red winter basis firmed 8¢, according to Wright on the Market. Basis is the gap between the futures price and what the elevator actually pays you. When basis firms while futures fall, buyers are raising their local bid to pry wheat out of the bin."
+    },
+    {
+      "html": "Farmers looked at contract lows and said, \"No thanks, we'll keep it.\" So the elevators came courting."
+    },
+    {
+      "html": "Call it the hunter who wouldn't shoot. The game walked past at a poor price, and the patient ones kept a finger off the trigger. Their cash price fell less than the board did. Patience isn't always right. Last week it got paid."
+    },
+    {
+      "html": "<strong>The other side of the fence.</strong> Not every track points downhill. Funds that are heavily short have to buy back someday, and when news turns they tend to do it all at once. ADM Investor Services also reports Saudi Arabia bought about 795,000 tons of wheat Monday, well over the roughly 595,000 it asked for, from Australia, the Black Sea, Europe and North America. Buyers are out there. They just want a bargain, and right now bargains are coming from every direction."
+    },
+    {
+      "html": "<strong>What we're tracking this week.</strong> Thursday's export sales show whether cheaper wheat is pulling in U.S. customers. Friday's fund report, taken as of today's close, shows whether Monday's lows drew new selling or started the buyback. On the Box-o-Rox chart, Chicago is still well below its 60-day line.",
+      "charts": [
+        "WHEAT_SRW_BOR_D.png"
+      ]
+    },
+    {
+      "html": "<strong>For your call to the elevator this morning.</strong> Contract lows are rarely a happy place to sell futures. Basis is a separate deal, though. If your elevator is bidding up basis to find wheat, ask what it pays today against two weeks ago. A basis contract can lock that strong local bid now and leave the futures price open for later. Lenders and merchandisers: a big fund short is a coiled spring under this market, so decide now what a sharp bounce would mean for your hedges. Box-o-Rox informs; the marketing plan decides."
+    },
+    {
+      "html": "The market is walking downhill with its head low. We don't chase it. We sit in the blind, read the tracks, and let the bin do some of the talking."
+    },
+    {
+      "html": "<strong>Charts in this report:</strong> <a href=\"https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_D.png\" target=\"_blank\" rel=\"noopener\">Chicago SRW Daily</a> · <a href=\"https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_HRW_D.png\" target=\"_blank\" rel=\"noopener\">Kansas City HRW Daily</a> · <a href=\"https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_HRS_D.png\" target=\"_blank\" rel=\"noopener\">Minneapolis HRS Daily</a> · <a href=\"https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/IDX_DXY_W.png\" target=\"_blank\" rel=\"noopener\">US Dollar Index Weekly</a> · <a href=\"https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/COT_SRW_W.png\" target=\"_blank\" rel=\"noopener\">Chicago SRW Fund Positions Weekly</a> · <a href=\"https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_BOR_D.png\" target=\"_blank\" rel=\"noopener\">Box-o-Rox Daily</a>"
+    },
+    {
+      "html": "<em>More Sense Per Bushel™</em>"
+    }
+  ]
+}
