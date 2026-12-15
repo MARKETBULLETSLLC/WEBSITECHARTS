@@ -1,0 +1,1083 @@
+<!-- MarketBullets · Input Cost Watch · one Squarespace Code Block. Paste this whole file into a single Code Block (HTML mode).
+     Page address: /icw
+     HOW IT WORKS
+     - Hub and spoke: the hub shows one tile per input. Each tile opens that input's own view in place, with its own link
+       (/icw#input=fertilizer, #input=fuel, #input=interest, #input=freight, #input=equipment, #input=land).
+       Every view has a back button at the top and bottom, and the phone or browser back button returns to the hub.
+     - CHARTS: a card shows its chart as soon as charts/<ID>.png exists in github.com/MARKETBULLETSLLC/WEBSITECHARTS.
+       Until then it shows a "chart in preparation" placeholder. Add ?icw-admin to the page address to see each file name.
+     - MONTHLY UPDATE: everything you edit is in the EDITABLE TEXT section at the top of the script below:
+       AS_OF, INTRO, LATEST, NEWS, OUTLOOK and the INPUTS descriptions. To keep a news item another month, add
+       carried: "December 2026" to it; to replace it, overwrite its fields.
+     - TRUE COST PER BUSHEL: the calculator below the hub takes its starting numbers from CALC in the same section
+       (value, note, source, link, estimate tag). Update them when the PNW fertilizer report, rents or USDA budgets change. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:wght@400;500&display=swap');
+.icw{--bg:#F7F3EA;--card:#FFFFFF;--ink:#1F180F;--ink2:#3F3424;--mute:#7A6A50;--wheat:#8A6400;--wheat2:#C8960A;--line:rgba(138,100,0,.22);--line2:rgba(138,100,0,.12);--pale:#F0E8D0;--green:#2F7A45;--red:#B4321E;--shadow:0 1px 3px rgba(60,40,10,.08);--shadow2:0 8px 22px rgba(60,40,10,.16);--serif:'DM Serif Display',Georgia,serif;--body:'Lora',Georgia,serif;--mono:'IBM Plex Mono','Courier New',monospace;--pad:clamp(12px,3vw,36px);
+  background:var(--bg);color:var(--ink2);font-family:var(--body);padding:28px var(--pad) 36px;border:1px solid var(--line2);box-sizing:border-box;text-align:left;line-height:1.5;scroll-margin-top:var(--icw-top,0px)}
+.icw *,.icw *::before,.icw *::after{box-sizing:border-box}
+.icw button{font:inherit;color:inherit;margin:0}
+.icw h2,.icw h3,.icw h4,.icw h5,.icw p{margin:0;padding:0;letter-spacing:normal;text-transform:none}
+.icw a{color:var(--wheat)}
+.icw-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--wheat);margin:0 0 4px}
+.icw .icw-title{font-family:var(--serif);font-size:clamp(30px,4.4vw,46px);line-height:1.08;color:var(--ink);font-weight:400}
+.icw .icw-sub{font-size:15.5px;color:var(--ink2);margin-top:10px;max-width:60em}
+.icw-meta{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.icw-meta b{color:var(--ink);font-weight:600}
+.icw-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+/* cost panel */
+.icw-cost{margin:18px 0 0;background:var(--card);border:1px solid var(--line);padding:14px 16px 12px;max-width:62em}
+.icw-cost-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.icw-cost-h .icw-lbl{width:100%}
+.icw-cost-tot{font-family:var(--serif);font-size:32px;line-height:1;color:var(--ink)}
+.icw-cost-h small{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.icw-costbar{display:flex;height:14px;margin:10px 0 8px;border-radius:2px;overflow:hidden;background:var(--pale)}
+.icw-costbar span{display:block;height:100%}
+.icw-c1{background:#C9BC9C}.icw-c2{background:var(--wheat)}.icw-c3{background:var(--wheat2)}
+.icw-costleg{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.icw-costleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.icw-costleg b{color:var(--ink);font-weight:600;margin-left:4px}
+.icw .icw-cost-note{font-size:13.5px;color:var(--ink2);margin-top:8px}
+/* hub */
+.icw-hubh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:30px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.icw .icw-hubh h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,30px);color:var(--ink)}
+.icw-tiles{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+@media (max-width:1000px){.icw-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.icw-tiles{grid-template-columns:minmax(0,1fr)}}
+.icw-tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:3px;box-shadow:var(--shadow);overflow:hidden;text-decoration:none!important;color:inherit!important;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;min-width:0}
+.icw-tile:hover,.icw-tile:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow2);border-color:var(--wheat);outline:none}
+.icw-tile:focus-visible{box-shadow:0 0 0 3px rgba(200,150,10,.5),var(--shadow2)}
+.icw-tile-th{position:relative;aspect-ratio:1876/732;background:var(--pale);overflow:hidden}
+.icw-tile-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.icw-tile-body{padding:12px 14px 13px;display:flex;flex-direction:column;gap:4px;flex:1 1 auto}
+.icw-tile-pill{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--wheat)}
+.icw .icw-tile-t{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.1;color:var(--ink)}
+.icw-tile-move{font-family:var(--mono);font-size:12px;color:var(--ink)}
+.icw-tile-move.up b{color:var(--red)}.icw-tile-move.down b{color:var(--green)}
+.icw-tile-move b{font-weight:600}
+.icw-tile-note{font-size:13.5px;color:var(--ink2);line-height:1.4}
+.icw-tile-go{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:12px;color:var(--wheat);font-weight:600}
+@media (hover:hover) and (min-width:641px){
+  .icw-tile-note{max-height:0;opacity:0;overflow:hidden;transition:max-height .25s,opacity .2s}
+  .icw-tile:hover .icw-tile-note,.icw-tile:focus-visible .icw-tile-note{max-height:12em;opacity:1}
+}
+.icw-hubann{margin-top:22px;background:#EFE7D2;border:1px solid var(--line);border-radius:3px;padding:14px}
+.icw-hubann .icw-tiles{margin-top:8px}
+.icw .icw-hubann p{font-size:14px;color:var(--ink2);max-width:60em}
+/* view */
+.icw-viewnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.icw .icw-back{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#FBF7EE;border:0;border-radius:3px;padding:10px 16px;font-family:var(--mono);font-size:13.5px;cursor:pointer;text-decoration:none;min-height:44px}
+.icw .icw-back:hover,.icw .icw-back:focus-visible{background:var(--wheat);outline:none}
+.icw-sib{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.icw .icw-chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-family:var(--mono);font-size:12.5px;cursor:pointer;white-space:nowrap;color:var(--ink2);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.icw .icw-chip:hover{border-color:var(--wheat)}
+.icw .icw-chip[aria-current="page"]{background:var(--wheat);border-color:var(--wheat);color:#fff}
+@media (max-width:700px){.icw-sib{margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:4px}.icw .icw-chip{font-size:14px}}
+.icw-vhead{margin-top:20px;padding-top:12px;border-top:2px solid var(--ink)}
+.icw .icw-vt{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.04;color:var(--ink);outline:none}
+.icw-desc{display:grid;gap:14px 26px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+@media (max-width:900px){.icw-desc{grid-template-columns:minmax(0,1fr)}}
+.icw .icw-desc h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--wheat);font-weight:600;margin-bottom:4px}
+.icw .icw-desc p{font-size:14.5px;color:var(--ink2)}
+.icw-s{font-family:var(--mono);font-size:10.5px;white-space:nowrap}
+.icw .icw-s a{color:var(--wheat);text-decoration:underline}
+.icw-sec{margin-top:28px}
+.icw .icw-sec-t{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,30px);color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.icw-sec-t small{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.icw-subcat{margin-top:16px}
+.icw .icw-sub-t{font-family:var(--body);font-weight:500;font-size:18px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.icw-sub-t small{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--mute)}
+.icw-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.icw-grid.icw-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.icw-grid.icw-g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.icw-grid,.icw-grid.icw-g3{grid-template-columns:minmax(0,1fr)}}
+/* drill-down */
+.icw-drill{margin-top:18px;border:1px solid var(--line);border-left:5px solid var(--wheat2);background:#FBF7EC;border-radius:3px}
+.icw-drill>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--wheat);font-weight:600;min-height:44px}
+.icw-drill>summary::-webkit-details-marker{display:none}
+.icw-drill>summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--wheat);border-radius:50%;font-size:15px;line-height:1;flex:0 0 auto}
+.icw-drill[open]>summary::before{content:"\2212"}
+.icw-drill>summary span{font-family:var(--body);font-weight:400;letter-spacing:0;color:var(--ink2);font-size:13.5px}
+.icw-drill-body{padding:0 16px 16px}
+.icw-drill-body .icw-subcat:first-child{margin-top:4px}
+@media (max-width:700px){.icw-drill>summary{padding:12px;flex-wrap:wrap}.icw-drill>summary span{flex:1 0 100%;padding-left:32px}.icw-drill-body{padding:0 10px 12px}}
+/* cards */
+.icw-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:3px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.icw-card.live{transition:transform .15s,box-shadow .15s,border-color .15s}
+.icw-card.live:hover,.icw-card.live:focus-within{transform:translateY(-2px);box-shadow:var(--shadow2);border-color:var(--wheat)}
+.icw-th{position:relative;aspect-ratio:1876/732;background:var(--pale);overflow:hidden;width:100%;border:0;padding:0;display:block;text-align:left}
+button.icw-th{cursor:zoom-in}
+button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset:-3px}
+.icw-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .25s;background:#fff}
+.icw-th img.ok{opacity:1}
+.icw-ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px;text-align:center}
+.icw-ph svg{position:absolute;inset:0;width:100%;height:100%}
+.icw-ph b{position:relative;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--wheat);background:rgba(247,243,234,.92);padding:3px 9px;border-radius:2px}
+.icw-ph em{position:relative;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mute);background:rgba(247,243,234,.92);padding:2px 8px;border-radius:2px}
+.icw-ph code{position:relative;font-family:var(--mono);font-size:11px;color:#fff;background:var(--ink);padding:2px 7px;border-radius:2px;display:none}
+.icw.admin .icw-ph code{display:inline-block}
+.icw-th.live .icw-ph{display:none}
+.icw-cap{padding:10px 12px 11px;display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line2);flex:1 1 auto}
+.icw-ct{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.icw-name{font-weight:500;font-size:16px;color:var(--ink);line-height:1.25}
+.icw-tf{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--pale);color:var(--wheat);padding:2px 7px;border-radius:2px;white-space:nowrap;flex:0 0 auto}
+.icw-why{font-size:13.5px;color:var(--ink2);line-height:1.35}
+.icw-src{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:2px}
+.icw-src .icw-upd{color:var(--green)}
+/* news */
+.icw-news-list{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+@media (max-width:800px){.icw-news-list{grid-template-columns:minmax(0,1fr)}}
+.icw-ni{background:var(--card);border:1px solid var(--line2);border-left:3px solid var(--wheat2);border-radius:3px;padding:12px 14px}
+.icw-ni-d{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--wheat)}
+.icw-ni-c{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--pale);color:var(--mute);padding:1px 6px;border-radius:2px;margin-left:8px}
+.icw .icw-ni-h{font-family:var(--body);font-weight:500;font-size:16px;color:var(--ink);line-height:1.3;margin-top:3px}
+.icw .icw-ni-s{font-size:14px;color:var(--ink2);margin-top:5px}
+.icw .icw-ni-w{font-size:14px;color:var(--ink2);margin-top:6px}
+.icw-ni-w b{font-weight:500;color:var(--ink)}
+.icw .icw-ni-src{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:6px}
+.icw .icw-ni-src a{color:var(--wheat);text-decoration:underline}
+/* outlook */
+.icw-out{margin-top:12px;background:var(--ink);color:#EFE6CF;border-radius:3px;padding:16px 18px}
+.icw .icw-out p{font-size:15px;color:#EFE6CF;max-width:62em}
+.icw .icw-out p+p{margin-top:8px}
+.icw-out b{color:#E8B820;font-weight:500}
+.icw-out .icw-out-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#C8B88E;margin-bottom:6px}
+.icw-out .icw-out-f{font-family:var(--mono);font-size:10.5px;color:#9A8870;margin-top:10px}
+.icw-vfoot{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.icw .icw-next{font-family:var(--mono);font-size:13px;color:var(--wheat);text-decoration:none;cursor:pointer;background:none;border:1px solid var(--line);border-radius:3px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
+.icw .icw-next:hover{border-color:var(--wheat)}
+.icw-foot{margin-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;border-top:1px solid var(--line2);padding-top:12px;line-height:1.7}
+.icw-adminbox{display:none;margin-top:14px;font-family:var(--mono);font-size:12px;background:var(--ink);color:#FBF7EE;padding:10px 14px;border-radius:3px}
+.icw.admin .icw-adminbox{display:block}
+.icw [hidden]{display:none!important}
+/* viewer */
+.icw-lb{position:fixed;inset:0;z-index:2147483000;background:rgba(14,10,5,.975);display:none;flex-direction:column;color:#F0E8D0;font-family:'Lora',Georgia,serif}
+.icw-lb.open{display:flex}
+.icw-lb *{box-sizing:border-box}
+.icw-lb button{font:inherit;color:inherit;cursor:pointer;margin:0}
+.icw-lb-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(200,150,10,.25)}
+.icw-lb-titles{flex:1 1 auto;min-width:0}
+.icw-lb-t{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(18px,2.4vw,26px);line-height:1.15;color:#FBF7EE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icw-lb-s{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#C8B88E;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icw-lb-n{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#C8B88E;white-space:nowrap}
+.icw-lb-x{background:none;border:1px solid rgba(240,232,208,.3);border-radius:3px;width:44px;height:44px;font-size:22px;line-height:1;flex:0 0 auto}
+.icw-lb-x:hover{border-color:#E8B820;color:#E8B820}
+.icw-lb-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 64px}
+.icw-lb-scroll{width:100%;height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
+.icw-lb-img{max-width:100%;max-height:100%;object-fit:contain;display:block;background:#fff;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.icw-lb.zoom .icw-lb-scroll{display:block}
+.icw-lb.zoom .icw-lb-img{max-width:none;max-height:none;cursor:zoom-out;margin:auto}
+.icw-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:72px;background:rgba(31,24,15,.7);border:1px solid rgba(200,150,10,.35);border-radius:3px;font-size:30px;line-height:1;color:#FBF7EE;z-index:2}
+.icw-lb-nav:hover{background:#8A6400}
+.icw-lb-prev{left:8px}.icw-lb-next{right:8px}
+.icw-lb-bot{border-top:1px solid rgba(200,150,10,.25);padding:10px 16px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.icw-lb-why{flex:1 1 auto;font-size:14px;color:#E4D9BA;margin:0}
+.icw-lb-help{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9A8870}
+@media (hover:none){.icw-lb-help{display:none}}
+@media (max-width:700px){.icw-lb-stage{padding:6px 0}.icw-lb-nav{width:44px;height:56px;font-size:24px;top:auto;bottom:8px;transform:none}.icw-lb-n{display:none}}
+.icw-lb-rot{display:none;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9A8870;text-align:center;padding:4px 0 0}
+@media (orientation:portrait) and (max-width:700px){.icw-lb-rot{display:block}}
+/* cost per bushel calculator */
+.icw-k{margin-top:34px;padding-top:12px;border-top:2px solid var(--ink);scroll-margin-top:var(--icw-top,0px)}
+.icw .icw-k-t{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.1;color:var(--ink)}
+.icw .icw-k-intro{font-size:15px;color:var(--ink2);margin-top:8px;max-width:62em}
+.icw-k-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.icw .icw-k-btn{border:1px solid var(--line);background:var(--card);border-radius:3px;padding:9px 14px;font-family:var(--mono);font-size:12.5px;cursor:pointer;color:var(--ink2);min-height:42px}
+.icw .icw-k-btn:hover,.icw .icw-k-btn:focus-visible{border-color:var(--wheat);outline:none}
+.icw .icw-k-btn.pri{background:var(--ink);border-color:var(--ink);color:#FBF7EE}
+.icw .icw-k-btn.pri:hover,.icw .icw-k-btn.pri:focus-visible{background:var(--wheat);border-color:var(--wheat)}
+.icw-k-msg{font-family:var(--mono);font-size:11.5px;color:var(--green);align-self:center}
+.icw-k-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start;margin-top:14px}
+@media (max-width:960px){.icw-k-grid{grid-template-columns:minmax(0,1fr)}}
+.icw-k-g{background:var(--card);border:1px solid var(--line2);border-radius:3px;padding:12px 14px 4px;margin:0 0 14px;box-shadow:var(--shadow)}
+.icw-k-gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-bottom:8px}
+.icw .icw-k-gt{font-family:var(--body);font-weight:500;font-size:17px;color:var(--ink)}
+.icw-k-gn{font-family:var(--mono);font-size:10.5px;color:var(--wheat);letter-spacing:.12em}
+.icw-k-gs{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink);font-weight:600}
+.icw .icw-k-go{font-family:var(--mono);font-size:11.5px;color:var(--wheat);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}
+.icw-k-row{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:2px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line2)}
+.icw-k-row label,.icw-k-lab{font-size:14.5px;color:var(--ink);line-height:1.3}
+.icw-k-n{grid-column:1 / -1;font-size:12.5px;color:var(--mute);line-height:1.4}
+.icw .icw-k-n a{color:var(--wheat);text-decoration:underline;font-family:var(--mono);font-size:11px;white-space:nowrap}
+.icw-k-est{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--pale);color:var(--wheat);padding:1px 6px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.icw-k-in{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:3px;background:#FFFDF7;overflow:hidden;min-height:40px}
+.icw-k-in:focus-within{border-color:var(--wheat);box-shadow:0 0 0 2px rgba(200,150,10,.25)}
+.icw-k-in span{display:flex;align-items:center;padding:0 8px;font-family:var(--mono);font-size:12px;color:var(--mute);background:var(--pale);white-space:nowrap}
+.icw .icw-k-in input,.icw .icw-k-in select{flex:1 1 auto;min-width:0;width:100%;border:0;background:transparent;font-family:var(--mono);font-size:15px;color:var(--ink);padding:6px 8px;text-align:right;-moz-appearance:textfield;appearance:none;border-radius:0;margin:0;box-shadow:none;height:auto;line-height:1.2}
+.icw .icw-k-in select{text-align:left;cursor:pointer;font-size:14px;padding-right:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238A6400' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}
+.icw .icw-k-in input:focus,.icw .icw-k-in select:focus{outline:none}
+.icw .icw-k-in input::-webkit-outer-spin-button,.icw .icw-k-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.icw-k-row.wide{grid-template-columns:minmax(0,1fr) 250px}
+@media (max-width:640px){.icw-k-row,.icw-k-row.wide{grid-template-columns:minmax(0,1fr) 140px}.icw .icw-k-in input,.icw .icw-k-in select{font-size:16px}.icw-k-row.wide{grid-template-columns:minmax(0,1fr)}}
+.icw-k-tot{display:flex;justify-content:space-between;gap:10px;border-top:2px solid var(--ink);margin-top:2px;padding:9px 0 10px;font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:600}
+/* loans */
+.icw-k-loan{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,1fr) 36px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line2)}
+.icw-k-loan.hd{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.icw-k-loan .icw-k-in input{font-size:13.5px;padding:6px}
+.icw-k-loan .icw-k-in input[type=text]{text-align:left}
+.icw-k-pmt{font-family:var(--mono);font-size:13px;color:var(--ink);text-align:right}
+.icw .icw-k-x{border:1px solid var(--line);background:none;border-radius:3px;height:36px;width:36px;cursor:pointer;font-size:18px;line-height:1;color:var(--mute)}
+.icw .icw-k-x:hover{border-color:var(--red);color:var(--red)}
+@media (max-width:640px){.icw-k-loan{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}.icw-k-loan.hd{display:none}.icw-k-loan>*:nth-child(1){grid-column:1 / 3}.icw-k-loan>.icw-k-x{grid-row:1;grid-column:3}.icw-k-pmt{text-align:left;grid-column:1 / -1}}
+/* results */
+.icw-k-res{display:flex;flex-direction:column;gap:12px}
+@media (min-width:961px){.icw-k-res{position:sticky;top:calc(var(--icw-top,0px) + 12px)}}
+.icw-k-hero{background:var(--ink);color:#EFE6CF;border-radius:3px;padding:16px 18px}
+.icw-k-hero .icw-lbl{color:#C8B88E}
+.icw-k-big{font-family:var(--serif);font-size:46px;line-height:1;color:#FBF7EE;margin-top:4px}
+.icw-k-sub{font-family:var(--mono);font-size:11.5px;color:#C8B88E;margin-top:4px}
+.icw-k-kv{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:13px;padding:6px 0;border-top:1px solid rgba(239,230,207,.14)}
+.icw-k-kv:first-of-type{margin-top:10px}
+.icw-k-kv span{color:#C8B88E}.icw-k-kv b{color:#FBF7EE;font-weight:600}
+.icw-k-kv b.neg{color:#F08A70}.icw-k-kv b.pos{color:#8FD3A0}
+.icw-k-ver{border:1px solid var(--line);border-left:5px solid var(--mute);border-radius:3px;background:var(--card);padding:12px 14px}
+.icw-k-ver.loss{border-left-color:var(--red)}.icw-k-ver.part{border-left-color:#C2701A}.icw-k-ver.thin{border-left-color:var(--wheat2)}.icw-k-ver.ok{border-left-color:var(--green)}
+.icw .icw-k-vt{font-family:var(--body);font-weight:500;font-size:16px;color:var(--ink)}
+.icw .icw-k-vb{font-size:14px;color:var(--ink2);margin-top:4px}
+.icw-k-card{background:var(--card);border:1px solid var(--line2);border-radius:3px;padding:12px 14px;box-shadow:var(--shadow)}
+.icw-k-bar{display:grid;grid-template-columns:86px minmax(0,1fr) 70px;gap:8px;align-items:center;font-family:var(--mono);font-size:12px;margin-top:8px;color:var(--ink2)}
+.icw-k-bar i{display:block;height:12px;background:var(--pale);border-radius:2px;overflow:hidden}
+.icw-k-bar i b{display:block;height:100%}
+.icw-k-bar em{font-style:normal;text-align:right;color:var(--ink)}
+.icw-k-tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px;margin-top:8px}
+.icw-k-tbl th,.icw-k-tbl td{padding:5px 3px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
+.icw-k-tbl th{font-weight:600;color:var(--mute);font-size:10.5px}
+.icw-k-tbl td:first-child,.icw-k-tbl th:first-child{text-align:left;color:var(--ink2)}
+.icw-k-tbl td.l{color:var(--red)}.icw-k-tbl td.t{color:#A0640A}.icw-k-tbl td.p{color:var(--green)}
+.icw-k-tbl td.c{font-weight:700;background:var(--pale);color:var(--ink)}
+.icw .icw-k-fine{font-size:12.5px;color:var(--mute);margin-top:6px}
+.icw-k-strip{display:none}
+@media (max-width:960px){.icw-k-strip{display:flex;position:sticky;bottom:0;z-index:5;margin:12px calc(-1 * var(--pad)) 0;background:var(--ink);color:#EFE6CF;font-family:var(--mono);font-size:12.5px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));gap:6px 16px;flex-wrap:wrap;justify-content:space-between;box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+  .icw-k-strip b{color:#FBF7EE}.icw-k-strip b.neg{color:#F08A70}.icw-k-strip b.pos{color:#8FD3A0}}
+</style>
+
+<div class="icw" id="icw-root">
+  <div class="icw-eyebrow">MarketBullets &middot; Inputs</div>
+  <h2 class="icw-title">Input Cost Watch</h2>
+  <div data-r="hub"></div>
+  <div data-r="views"></div>
+  <div data-r="calc"></div>
+  <div class="icw-adminbox" data-r="admin"></div>
+  <div class="icw-foot">Sources: USDA Agricultural Marketing Service, Economic Research Service and National Agricultural Statistics Service; U.S. Energy Information Administration; U.S. Bureau of Labor Statistics; Federal Reserve; news sources linked under each item; MarketBullets charts and dealer survey. Public data, charted and read by MarketBullets. Commentary, not a recommendation to buy or sell.</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("icw-root");
+  if (!root || root.getAttribute("data-ready")) return;
+  root.setAttribute("data-ready", "1");
+
+  // #####################################################################################################
+  // EDITABLE TEXT: everything that changes month to month, and every word on the page, lives in this
+  // section. Edit between the quotes. Keep the commas and brackets as they are.
+  // #####################################################################################################
+
+  var AS_OF = "December 11, 2026";   // the date this edition was written
+
+  var INTRO = "Every crop gets marketed twice. Once when the wheat is sold, and once, more quietly, when we buy what it takes to grow it. " +
+    "The grain side gets the headlines, but the input side writes half the margin. Growers who keep tracks on what fertilizer, fuel, money and freight cost, " +
+    "and on what moves those prices, can book their needs when the market is lying down instead of when it is charging. " +
+    "Input Cost Watch is where MarketBullets keeps those tracks: the prices a Pacific Northwest dryland grower actually pays, the forces behind them, and a plain read on where they look headed.";
+
+  // The "Latest" line on each hub tile. dir: "up" (cost rising, shown red), "down" (cost falling, shown green) or "".
+  var LATEST = {
+    fertilizer: { text: "Natural gas futures $3.60, up 22¢ this month", dir: "up" },
+    fuel:       { text: "Diesel futures $3.36 a gallon, down 23¢ this month", dir: "down" },
+    interest:   { text: "2-year Treasury yield 4.83%, up from 3.37% in March", dir: "up" },
+    freight:    { text: "Baltic Dry Index 3,357, up 59 this week", dir: "up" },
+    equipment:  { text: "Farm machinery price index 304.5 in October", dir: "" },
+    land:       { text: "U.S. cropland $6,020 an acre in 2026, up 3.3%", dir: "up" }
+  };
+
+  // Two news items per input, from roughly the last three to five years. Older history goes in the description.
+  // Fields: date, head (headline), sum (what happened), why (why it was news), src (outlet name), url (the article),
+  // and optional carried: "December 2026" to mark an item kept over from an earlier edition.
+  var NEWS = {
+    fertilizer: [
+      { date: "March 2022", head: "Fertilizer prices set all-time records after Russia invades Ukraine",
+        sum: "A month after the invasion, world fertilizer price indexes hit all-time highs on March 25, 2022, well above the old 2008 marks. Russia supplied about 16 percent of the world’s fertilizer exports.",
+        why: "A war took one of the biggest suppliers of all three major nutrients off the board at once, and it came on top of an 80 percent climb in 2021. That summer at least ten European plants cut output when gas spiked, which is the nitrogen-and-gas bond in plain sight. With fertilizer near 35 percent of a wheat grower’s operating cost, it went straight to the bottom line.",
+        src: "Federal Reserve Bank of St. Louis", url: "https://www.stlouisfed.org/publications/regional-economist/2022/oct/russia-ukraine-war-record-fertilizer-prices" },
+      { date: "March 2026", head: "War with Iran shuts the Strait of Hormuz, and urea gets stuck behind it",
+        sum: "With shipping through the Strait of Hormuz halted, almost half of the world’s urea exports were bottled up and urea prices rose close to 30 percent. The Fertilizer Institute expected U.S. farmers to come up about 2 million tons short for spring.",
+        why: "The Persian Gulf makes nitrogen from some of the cheapest natural gas on earth, and nearly all of it leaves through one narrow gate. The U.S. imports about 18 percent of the nitrogen fertilizer it sells, so a shipping lane half a world away set the price at the local dealer. The same choke point squeezed diesel at the same time.",
+        src: "NPR", url: "https://www.npr.org/2026/03/26/g-s1-115240/iran-war-strait-hormuz-fertilizer-exports-farmers-planting-season" }
+    ],
+    fuel: [
+      { date: "June 13, 2022", head: "Diesel sets a national record of $5.718 a gallon",
+        sum: "The Energy Information Administration’s weekly survey put the U.S. average at $5.718, with the West Coast at $6.423.",
+        why: "Crude was high, but the sharper problem was refining. At least 11 U.S. refineries had closed, cut runs or switched products since the pandemic began, and capacity had slipped to 17.9 million barrels a day from just under 20 million in 2020. Diesel is a refined product, and when the refinery is the bottleneck, diesel can outrun crude.",
+        src: "Transport Topics", url: "https://www.ttnews.com/articles/diesel-hits-new-record-5718-gallon" },
+      { date: "September 4, 2026", head: "Diesel tops its old record, at $5.85 a gallon",
+        sum: "AAA’s national average reached $5.85 a gallon, above the $5.816 mark from June 2022. Reports pointed to the war with Iran and the Strait of Hormuz, plus Ukrainian drone strikes on Russian refineries.",
+        why: "Diesel moves everything in farming and freight, and the record came right ahead of fall harvest. Once again the pressure came through both doors, crude supply and refining capacity. Growers took it twice, since the same war was lifting fertilizer.",
+        src: "Axios", url: "https://www.axios.com/2026/09/04/diesel-prices-record-iran-truckers-farmers" }
+    ],
+    interest: [
+      { date: "July 26, 2023", head: "The Fed’s eleventh hike takes rates to a 22-year high",
+        sum: "The Federal Reserve raised rates for the 11th time in 17 months, lifting its benchmark to the highest level since 2001. Over the run, the prime rate went from 3.25 percent to 8.5 percent.",
+        why: "It was the Fed’s answer to post-pandemic inflation, and it went further and faster than most balance sheets were built for. An operating line that floats on prime more than doubled in cost in about a year and a half. Storage, carry and land deals all had to be re-figured.",
+        src: "Fortune", url: "https://fortune.com/2023/07/26/federal-reserve-raises-key-interest-rate-to-highest-level-since-2001/" },
+      { date: "September 18, 2024", head: "The Fed makes its first rate cut since 2020",
+        sum: "The Federal Reserve cut its benchmark rate by half a percentage point, from a range of 5.25 to 5.5 percent, its first cut since 2020.",
+        why: "It was news because it signaled the inflation fight had turned, and borrowers had waited a long time for it. A half point off prime trims real dollars from every operating line. Rates come down the stairs slower than they go up the elevator, though, and the climb in Treasury yields this year says that lesson still applies.",
+        src: "NPR", url: "https://www.npr.org/2024/09/18/nx-s1-5115909/federal-reserve-interest-rate-cut-inflation" }
+    ],
+    freight: [
+      { date: "Late 2023 to early 2024", head: "Red Sea attacks push grain ships around Africa",
+        sum: "Houthi attacks on shipping that began in late October 2023 cut grain volumes through the Suez Canal 20 percent in December. The detour around the Cape of Good Hope added 10 to 15 days and $6 to $8 a tonne.",
+        why: "It showed how freight is priced by distance and by risk: a longer, safer route still costs more fuel and more days. About 14 percent of the world’s grain trade normally passes through Suez. Black Sea and European wheat bound for Asia paid that toll; Pacific Northwest wheat headed to Asia does not travel that road.",
+        src: "World Grain", url: "https://www.world-grain.com/articles/19543-red-sea-attacks-disrupt-grain-shipping" },
+      { date: "2023–24", head: "Drought cuts Panama Canal traffic and slows U.S. grain to Asia",
+        sum: "Drought cut daily transits through the canal’s locks by about 30 percent, and waits grew from about five days in July 2023 to more than three weeks by January 2024. The route had carried 26 percent of U.S. soybean exports and 17 percent of corn in fiscal 2022.",
+        why: "The canal is the short way from the Gulf of Mexico to Asia. When it narrows, Gulf shippers pay surcharges or go the long way around South America, about two more weeks at sea. Pacific Northwest ports are already closer to Asia, so a squeeze on the Gulf route can make PNW bids relatively more competitive.",
+        src: "farmdoc daily, University of Illinois", url: "https://farmdocdaily.illinois.edu/2024/01/ripple-effects-of-shipping-lane-disruptions-on-u-s-agriculture.html" }
+    ],
+    equipment: [
+      { date: "Fall 2021", head: "Glyphosate doubles after Hurricane Ida shuts a key plant",
+        sum: "By October 2021, glyphosate cost about twice what it had a year earlier. Hurricane Ida shut Bayer’s plant in Luling, Louisiana, while power shortages in China cut output of a key ingredient.",
+        why: "Glyphosate is the most widely used farm herbicide and is usually one of the cheaper ones. The shortage showed how few plants make most farm chemicals, and how a storm in Louisiana or a power crunch in China lands at the local dealer. Prices were slow to come back down, which is the argument for booking chemicals early.",
+        src: "The Western Producer", url: "https://www.producer.com/news/no-quick-end-seen-to-soaring-glyphosate-prices/" },
+      { date: "October–November 2021", head: "John Deere workers strike for a month",
+        sum: "More than 10,000 UAW members at Deere & Co. walked out on October 14, 2021, and returned in mid-November after approving a six-year contract with an immediate 10 percent raise.",
+        why: "Deere builds much of the iron on North American farms, and workers used a tight labor market to win larger raises. Machinery prices follow wages and steel more than any one year’s farm income. A six-year contract builds those costs in, one reason equipment prices tend to step up and rarely step back.",
+        src: "NPR", url: "https://www.npr.org/2021/11/17/1056734336/deere-workers-approve-latest-contract-offer-will-end-strike" }
+    ],
+    land: [
+      { date: "2022–24", head: "Washington phases in overtime pay for farmworkers",
+        sum: "Under a 2021 state law, Washington farmworkers became eligible for overtime after 55 hours a week in 2022, 48 hours in 2023 and 40 hours from 2024.",
+        why: "Farm work had long been exempt from overtime rules. For growers who hire help at seeding and harvest, the long weeks of the busy season got more expensive. Labor costs can be set in Olympia as well as by the job market.",
+        src: "Washington State Department of Labor & Industries", url: "https://lni.wa.gov/news-events/article/21-020" },
+      { date: "August 2026", head: "U.S. cropland tops $6,000 an acre for the first time",
+        sum: "USDA’s annual survey put U.S. cropland at $6,020 an acre, up 3.3 percent, a slower climb than 2025’s 4.7 percent. Cash rent averaged $160 an acre, a dollar lower, while Washington’s $234 ranked fifth among the states.",
+        why: "A new round number always makes the news, but the quieter story is underneath it. Values are still climbing while rents have stopped, so land is earning a little less on what it costs. That gap is worth watching in a year when interest rates turned back up.",
+        src: "Farm Policy News, University of Illinois", url: "https://farmpolicynews.illinois.edu/2026/08/us-cropland-tops-6000-per-acre-for-first-time-in-2026/" }
+    ]
+  };
+
+  // The MarketBullets outlook for each input, technical and fundamental, as of AS_OF.
+  // One string per paragraph. <b> and </b> may be used to bold a figure.
+  var OUTLOOK = {
+    fertilizer: [
+      "Natural gas, the parent of every ton of nitrogen, is trading near <b>$3.60</b> and climbing inside a rising channel that has held for 34 months, since the February 2024 low near $1.54. That is a slow uphill walk, not a stampede, and it sits well below the December 2025 spike to $5.50. Resistance waits near $4.90; support near $2.56.",
+      "Fundamentally, 2022 and 2026 taught the same lesson twice: nitrogen supply runs through a few countries and a couple of narrow straits, and the U.S. still imports a slice of what it uses. With gas firming rather than falling, the floor under nitrogen looks to be rising. The tracks suggest pricing needs on dips toward the lower edge of the gas channel, and treating a gas close above $4.90 as a sign the herd is turning."
+    ],
+    fuel: [
+      "ULSD diesel futures have come off the boil, down to <b>$3.36</b> a gallon from a 2026 peak above $5, with two hard down months in a row. Crude is following: WTI near $82 and Brent near $90, both lower since October. The next ledge on WTI sits near $79.",
+      "The war premium is leaking out, but it hasn’t drained. Diesel is still well above its 2023–25 range of roughly $2.00 to $2.75, refining capacity is still tight, and winter heating demand is ahead. The trend favors patience and booking in pieces rather than all at once; a crude break below $79 would argue for more patience still."
+    ],
+    interest: [
+      "The prime rate stands at <b>7.0 percent</b>, but the bond market is leaning the other way. The 2-year Treasury yield has climbed to about 4.83 percent from 3.37 percent in March, and 2-year note futures made their low on September 23 and have barely bounced. When the 2-year rises, the market is telling the Fed it doesn’t expect cheaper money soon.",
+      "For budgeting, that argues against counting on lower operating-line rates through the 2027 crop. Carry on stored grain should be weighed against what the money actually costs, not what it cost a year ago. Lenders will be reading the same tracks."
+    ],
+    freight: [
+      "The Baltic Dry Index closed the week ending December 11 at <b>3,357</b>, riding a rising channel that has held for 97 weeks, since the January 2025 low near 712. The September 9 high of 3,628 is the next fence.",
+      "Firm ocean freight is a toll that weighs heaviest on the farthest seller. For Asian buyers, Pacific Northwest wheat is a shorter haul than wheat from the Gulf, the Black Sea or Europe, so higher freight tends to help PNW offers on a relative basis even as it trims the price paid at the port. As long as the channel holds, freight looks more likely to stay firm than to fade."
+    ],
+    equipment: [
+      "These costs don’t run, they creep. The farm machinery price index reached <b>304.5</b> in October, roughly triple its 1982 level, and the farm chemical index read 186.7. Neither has a habit of giving back ground, so the useful question is less about direction and more about timing.",
+      "Chemicals still ride on Chinese energy costs and a short list of plants, so booking early has paid in tight years. On iron, the strike-era wage gains and steel costs are already in the price list. Charts for both indexes, and local dealer quotes for herbicide and seed, arrive with the first data update."
+    ],
+    land: [
+      "Land values are still climbing, <b>up 3.3 percent</b> in 2026, but the pace slowed and cash rents went flat. When price keeps rising while income stands still, land is earning less on what it costs, and the 1980s showed what happens when interest rates join that party.",
+      "With Treasury yields up since March, the case for a further run in land values looks weaker than it has in a while. That doesn’t mean a fall; it means the trail is leveling out. For rent talks, flat national rents and Washington’s fifth-place $234 are the numbers both sides will be holding."
+    ]
+  };
+
+  // The inputs. what / who / past are the three description columns. Write {1}, {2} in the text to place a
+  // small source link from srcs (label, link). Each chart card is:
+  // [chart file id (charts/<id>.png), name, frequency tag, why it matters, source line, history note]
+  var AMS = "USDA AMS PNW Production Cost Report";
+  var FRED = "https://fred.stlouisfed.org/series/";
+  var INPUTS = [
+    { id: "fertilizer", title: "Fertilizer", pill: "Grow it",
+      note: "Nitrogen, phosphorus, potash and sulfur. The biggest cash cost a dryland grower controls.",
+      thumbs: ["ICW_FERT_UREA", "NRG_NG_M"],
+      what: "Nitrogen, phosphorus, potassium and sulfur, bought by the ton from the dealer. For a dryland wheat grower, nitrogen is the big animal in the field: urea, UAN32 and ammonium sulfate, put down in the fall or top-dressed in the spring.",
+      who: "Producers feel it first; fertilizer runs about 35 percent of a U.S. wheat grower’s operating cost {1}. Lenders feel it in the size of the operating line, co-ops that sell fertilizer carry the inventory risk, and crop-share landowners feel it in the split.",
+      past: "Nitrogen is cooked from natural gas, so the two travel together like a cow and her calf. The federal nitrogen price index stood at 100 in December 1979 and read 541 in October 2026 {2}. The 2008 boom set fertilizer records that stood for fourteen years, until March 2022 broke them {1}.",
+      srcs: [["St. Louis Fed", "https://www.stlouisfed.org/publications/regional-economist/2022/oct/russia-ukraine-war-record-fertilizer-prices"], ["FRED", FRED + "PCU325311325311"]],
+      subs: [
+        { title: "PNW dealer prices", note: "USDA AMS · every two weeks · $ per ton", g3: true, cards: [
+          ["ICW_FERT_UREA", "Urea 46-0-0", "Bi-weekly", "The workhorse nitrogen for fall application and top-dress.", AMS, "Since 2022"],
+          ["ICW_FERT_UAN32", "UAN32 solution", "Bi-weekly", "Liquid nitrogen for split and in-crop applications.", AMS, "Since 2022"],
+          ["ICW_FERT_AMSUL", "Ammonium sulfate", "Bi-weekly", "Nitrogen plus the sulfur many Palouse and Blue Mountain soils lack.", AMS, "Since 2022"],
+          ["ICW_FERT_MAP", "MAP 11-52-0", "Bi-weekly", "Phosphorus placed with the seed for early root growth.", AMS, "Since 2022"],
+          ["ICW_FERT_POTASH", "Potash", "Bi-weekly", "Potassium, priced off the same world market as the rest.", AMS, "Since 2022"]
+        ] }
+      ],
+      drill: { label: "Dig deeper", hint: "What moves fertilizer, and fifty years of history", subs: [
+        { title: "Natural gas, the nitrogen feedstock", note: "Gas is most of the cost of making nitrogen", cards: [
+          ["NRG_NG_M", "Natural gas futures, monthly", "Monthly", "When gas climbs, nitrogen follows within a season or two.", "MarketBullets chart · NYMEX Henry Hub", "Live chart"],
+          ["ICW_FERT_HHUB", "Henry Hub spot price", "Monthly", "The benchmark U.S. gas price back to 1997, for the long view.", "U.S. EIA via FRED", "Since 1997"]
+        ] },
+        { title: "Fertilizer prices over fifty years", note: "Producer price indexes", cards: [
+          ["ICW_FERT_NPPI", "Nitrogen fertilizer price index", "Monthly", "Today’s nitrogen price against every boom and bust since 1975.", "U.S. BLS producer price index", "Since 1975"],
+          ["ICW_FERT_PPPI", "Phosphate fertilizer price index", "Monthly", "The same long view for phosphorus.", "U.S. BLS producer price index", "Long history"]
+        ] }
+      ] } },
+
+    { id: "fuel", title: "Fuel", pill: "Grow it",
+      note: "Farm diesel and propane, delivered. Every pass across the field and every load to the elevator.",
+      thumbs: ["ICW_FUEL_FARMDSL", "NRG_HO_M"],
+      what: "Off-road diesel for tractors, combines and trucks, and propane for shop heat and the grain dryer, delivered to the farm tank.",
+      who: "Producers buy it by the transport load. Elevators, truckers and shippers live on it, and a good share of every fuel move ends up in freight rates and, from there, in the basis.",
+      past: "Diesel is crude oil that has been through a refinery, so it answers to two masters: the well and the refinery. In April 2020, with storage tanks filling and the world locked down, May crude futures settled at minus $37.63 a barrel, paying buyers to haul it off {1}. Six years later diesel set an all-time high. Same creature, different season.",
+      srcs: [["S&P Global", "https://www.spglobal.com/platts/en/market-insights/latest-news/oil/042020-oil-futures-nymex-wti-falls-below-5b-to-all-time-record-low"]],
+      subs: [
+        { title: "Delivered to the farm, PNW", note: "USDA AMS · every two weeks · $ per gallon", cards: [
+          ["ICW_FUEL_FARMDSL", "Farm diesel, delivered", "Bi-weekly", "What a PNW farm pays for bulk off-road diesel.", AMS, "Since 2022"],
+          ["ICW_FUEL_PROPANE", "Propane", "Bi-weekly", "Shop heat and grain drying; often booked ahead for winter.", AMS, "Since 2022"]
+        ] },
+        { title: "At the pump, West Coast", note: "U.S. EIA · weekly", cards: [
+          ["ICW_FUEL_WCDSL", "West Coast diesel, retail", "Weekly", "Thirty years of the regional diesel price, seasons and spikes included.", "U.S. EIA via FRED", "Since 1994"]
+        ] }
+      ],
+      drill: { label: "Dig deeper", hint: "The futures markets that lead the farm diesel price", subs: [
+        { title: "Diesel and crude oil futures", note: "Futures lead the delivered price by weeks", cards: [
+          ["NRG_HO_M", "ULSD diesel futures, monthly", "Monthly", "The traded diesel contract; dealer prices tend to follow it.", "MarketBullets chart · NYMEX ULSD", "Live chart"],
+          ["NRG_CL_W", "Crude oil futures, weekly", "Weekly", "Crude sets the floor under every refined fuel.", "MarketBullets chart · NYMEX WTI with Brent", "Live chart"]
+        ] }
+      ] } },
+
+    { id: "interest", title: "Interest", pill: "Finance it",
+      note: "The cost of money: operating lines, equipment notes and land loans.",
+      thumbs: ["ICW_INT_PRIME", "BNDS_2YR_TNOTE_W"],
+      what: "The cost of money: the rate on operating lines, equipment notes and land loans. Most farm operating credit floats on the bank prime rate.",
+      who: "Producers carry crops and machinery on borrowed money. Lenders set terms by it, landowners see it in what land will bring, and anyone storing grain weighs it against the carry in the futures.",
+      past: "The prime rate has been tracked since 1949 {1}. In 1981 rates hit a record 21.5 percent as the Fed wrestled inflation to the ground, and the farm crisis followed close behind {2}. Money has a price, and some years it is the most expensive input on the place.",
+      srcs: [["FRED", FRED + "MPRIME"], ["Iowa PBS", "https://www.iowapbs.org/iowapathways/mypath/farm-crisis-1980s"]],
+      subs: [
+        { title: "Borrowing cost", note: "Federal Reserve · monthly", cards: [
+          ["ICW_INT_PRIME", "Bank prime loan rate", "Monthly", "The base most farm operating lines float on.", "Federal Reserve via FRED", "Since 1949"]
+        ] },
+        { title: "Where rates are headed", note: "Treasury yields lead loan rates", cards: [
+          ["BNDS_2YR_TNOTE_W", "2-year Treasury note, weekly", "Weekly", "Moves first when the market expects the Fed to change course.", "MarketBullets chart · CBOT", "Live chart"],
+          ["BNDS_30YR_Yield_Q", "30-year Treasury yield, quarterly", "Quarterly", "The long rate behind land and equipment loans.", "MarketBullets chart", "Live chart"]
+        ] }
+      ] },
+
+    { id: "freight", title: "Freight", pill: "Move it",
+      note: "What it costs to get PNW wheat across the Pacific, which comes out of the local bid.",
+      thumbs: ["ICW_FRT_PNWJPN", "IDX_BDI_W"],
+      what: "What it costs to move wheat from the Columbia River to buyers across the Pacific, tracked by the ocean rate from the Pacific Northwest to Japan and by the world dry-bulk index.",
+      who: "Exporters and merchandisers price it into every bid, and elevators pass it down the line. For a producer, ocean freight shows up as basis: what is left of the Portland price after the boat is paid.",
+      past: "Bulk shipping is a boom-and-bust trade because ships take years to build and decades to wear out. In 2008 the Baltic Dry Index ran up to 11,793 in May and fell to 815 by mid-November {1}. A fleet built for the boom was still afloat for the bust.",
+      srcs: [["IndustryWeek", "https://www.industryweek.com/supply-chain/planning-forecasting/article/21955043/world-freight-prices-collapse-amid-financial-crisis"]],
+      subs: [
+        { title: "Our export lane", note: "USDA Grain Transportation Report · monthly", cards: [
+          ["ICW_FRT_PNWJPN", "Ocean freight, PNW to Japan", "Monthly", "The shipping cost on the route that matters most for wheat off the Columbia River.", "USDA AMS Grain Transportation Report", "Monthly history"]
+        ] },
+        { title: "World dry bulk", note: "Global shipping demand", cards: [
+          ["IDX_BDI_W", "Baltic Dry Index, weekly", "Weekly", "A running read on what bulk ships cost worldwide.", "MarketBullets chart · Baltic Exchange", "Live chart"]
+        ] }
+      ] },
+
+    { id: "equipment", title: "Equipment, Chemicals and Seed", short: "Equipment", pill: "Slower-moving costs",
+      note: "Machinery, herbicide and seed. Costs that creep rather than leap.",
+      thumbs: ["ICW_EQP_MACH", "ICW_CHEM_PPI"],
+      what: "Machinery, parts and repairs; herbicides and fungicides; certified seed. Costs that creep rather than leap, which makes them easy to overlook until the invoice arrives.",
+      who: "Producers and custom operators, mostly, and the lenders who finance the iron. Dealers and seed companies set the local price, so local quotes matter more here than national averages.",
+      past: "Since the early 1980s the federal farm machinery price index has roughly tripled, to 304 in October 2026 from 100 in December 1982 {1}. The farm chemical index is up about 87 percent from June 1982 over the same stretch {2}. Iron has outrun chemistry.",
+      srcs: [["FRED", FRED + "PCU333111333111"], ["FRED", FRED + "PCU325320325320"]],
+      subs: [
+        { title: "Price indexes", note: "U.S. BLS · monthly", cards: [
+          ["ICW_EQP_MACH", "Farm machinery price index", "Monthly", "Tractors, combines and drills: forty-plus years of equipment prices.", "U.S. BLS producer price index", "Since 1982"],
+          ["ICW_CHEM_PPI", "Farm chemical price index", "Monthly", "Herbicides and fungicides as a group, since 1982.", "U.S. BLS producer price index", "Since 1982"]
+        ] },
+        { title: "Local quotes", note: "MarketBullets survey of PNW dealers", cards: [
+          ["ICW_CHEM_QUOTE", "Herbicide and fungicide quotes", "Monthly", "Glyphosate, 2,4-D and common fungicides as quoted by area dealers.", "MarketBullets dealer survey", "Starting soon"],
+          ["ICW_SEED_QUOTE", "Certified wheat seed quotes", "Seasonal", "Seed prices by class ahead of fall and spring seeding.", "MarketBullets dealer survey", "Starting soon"]
+        ] }
+      ] },
+
+    { id: "land", title: "Land, Rent and Labor", short: "Land", pill: "Annual context", annual: true,
+      note: "Yearly figures: cash rent, land value, farm wages and the full cost to grow an acre.",
+      thumbs: ["ICW_ANN_PERACRE", "ICW_ANN_RENT"],
+      what: "Cash rent and land value for Washington dryland cropland, the hired farm wage, and the full cost of growing an acre of wheat. USDA publishes these once a year, so they are the backdrop rather than the day’s news.",
+      who: "Landowners and tenants settling rent, lenders valuing collateral, and any operation with hired help at seeding and harvest.",
+      past: "U.S. farmland averaged $715 an acre at its 1982 peak and $471 by 1987, a 34 percent drop; in Iowa the fall was 62 percent {1}. High interest rates, a strong dollar and shrinking exports cut what land could earn, and its price followed. Land answers to rates and crop income, even when it seems not to.",
+      srcs: [["FDIC", "https://www.fdic.gov/resources/publications/history-eighties/volume-1/history-80s-volume-1-part2-08.pdf"]],
+      subs: [
+        { title: "Updated once a year", note: "USDA ERS and NASS", cards: [
+          ["ICW_ANN_PERACRE", "Cost to grow an acre of wheat", "Annual", "Total cost per acre for this region, operating and overhead.", "USDA ERS Commodity Costs and Returns", "Since 1996"],
+          ["ICW_ANN_RENT", "Cash rent, Washington dryland cropland", "Annual", "The going rent per acre for non-irrigated ground.", "USDA NASS Cash Rents survey", "State series"],
+          ["ICW_ANN_LANDVAL", "Land value, Washington dryland cropland", "Annual", "What non-irrigated cropland is worth per acre.", "USDA NASS Land Values survey", "State series"],
+          ["ICW_ANN_WAGE", "Farm wage rate, Pacific region", "Twice a year", "Average hourly pay for hired farm workers in WA, OR and CA.", "USDA NASS Farm Labor survey", "Regional series"]
+        ] }
+      ] }
+  ];
+
+
+  // ---------- TRUE COST PER BUSHEL CALCULATOR (sits below the hub) ----------
+  // Each default: [value, "note shown under the line", "source name", "source link", "estimate label or empty"].
+  // Update the value, note and source together. An estimate label shows as a small tag (leave "" for a published number).
+  var CALC_AS_OF = "December 11, 2026";
+  var CALC_INTRO = "Every bushel carries a bill long before it reaches the scale house. Seed, fertilizer, fuel, rent, iron and interest all ride along, and the market pays the same bid whatever we spent to get there. This sheet adds up the whole bill and sets it against the bid. The numbers filled in are a starting point for dryland soft white wheat in southeast Washington, drawn from the same public sources as the charts above. Swap in your own wherever you have them; a farm's own records beat any average.";
+  var CALC_FINE = "A planning estimate built from public averages, not advice. Numbers you type stay on this device only.";
+  var ERS = "https://www.ers.usda.gov/data-products/commodity-costs-and-returns";
+  var WILKE = "https://pubs.extension.wsu.edu/?p=16437";
+  var AMS_PNW = "https://mymarketnews.ams.usda.gov/viewReport/3657";
+  var PDX = "https://www.indexbox.io/blog/portland-grain-bids-report-mixed-futures-and-lower-hard-wheat-prices-for-december-11-2026/";
+  var CALC = {
+    acres:     [1000, "An example farm size. Enter your own wheat acres.", "", "", "Example"],
+    yield:     [68, "Washington winter wheat averaged 68 bushels an acre in 2025. A farm's own five-year average is better still.", "USDA NASS via Washington Grain Commission", "https://wagrains.org/articles/washingtons-2025-small-grains-summary/", ""],
+    futures:   [5.35, "CBOT December wheat on Dec 11, 2026. Soft white trades off Chicago; use the month you plan to price against.", "USDA AMS Portland bids", PDX, ""],
+    basis:     [0.82, "Portland soft white bid of $6.17 minus that futures price. A country elevator bids less by the cost of getting grain to Portland, so enter your local basis.", "USDA AMS Portland bids", PDX, "Portland, not local"],
+    target:    [0, "The profit per bushel wanted on top of breakeven. That one is yours to set.", "", "", ""],
+    seed:      [29.25, "Seed on the WSU Wilke Farm's 2024 soft white winter wheat, about 75 pounds an acre.", "WSU Wilke Farm report", WILKE, ""],
+    seedTreat: [0, "Usually counted in the seed price when seed comes treated. Enter it only if billed separately.", "", "", "Estimate"],
+    fertN:     [95.15, "80 lb of nitrogen as urea at the PNW dealer average of $1,094 a ton, or $1.19 a pound of N (Oct 16, 2026). Wilke Farm wheat took 73 to 114 lb in 2024.", "USDA AMS PNW Production Cost Report", AMS_PNW, "Rate estimated"],
+    fertP:     [12.35, "10 lb of phosphate as MAP 11-52-0 at $1,284 a ton (Oct 16, 2026). Plenty of fields here need little or none.", "USDA AMS PNW Production Cost Report", AMS_PNW, "Rate estimated"],
+    fertK:     [0, "Most southeast Washington soils carry ample potassium. Red potash was $690 a ton (Oct 16, 2026).", "USDA AMS PNW Production Cost Report", AMS_PNW, "Estimate"],
+    fertS:     [16.93, "10 lb of sulfur as ammonium sulfate at $813 a ton (Oct 16, 2026), which also brings about 9 lb of nitrogen.", "USDA AMS PNW Production Cost Report", AMS_PNW, "Rate estimated"],
+    herb:      [46.67, "The middle of the four Wilke Farm winter wheat fields in 2024, which ran $34 to $60. Fallow-year sprays go here too.", "WSU Wilke Farm report", WILKE, ""],
+    fung:      [15, "One stripe rust spray, product and application. Zero in a year with no spray.", "", "", "Estimate"],
+    insect:    [0, "Seldom needed on dryland wheat here.", "", "", "Estimate"],
+    fuel:      [20.93, "About 3.5 gallons an acre at the PNW farm diesel average of $5.98 a gallon delivered (Oct 16, 2026).", "USDA AMS PNW Production Cost Report", AMS_PNW, "Gallons estimated"],
+    custom:    [17.53, "Custom services per acre for the region's wheat farms, 2025.", "USDA ERS, Basin and Range", ERS, ""],
+    hired:     [5.37, "Hired labor per acre for the region, 2025.", "USDA ERS, Basin and Range", ERS, ""],
+    cropIns:   [28.51, "Crop insurance premium on the Wilke Farm's winter wheat, 2024.", "WSU Wilke Farm report", WILKE, ""],
+    dry:       [0, "Dryland wheat here rarely needs drying.", "", "", ""],
+    truck:     [6.80, "About 10 cents a bushel from field to elevator on a 68-bushel crop.", "", "", "Estimate"],
+    miscVar:   [4.76, "Other variable costs ($0.85) plus interest on operating money ($3.91), 2025.", "USDA ERS, Basin and Range", ERS, ""],
+    rent:      [73.50, "Walla Walla County dryland cash rent, 2025. Columbia County ran $110 in 2026, Whitman $79, Garfield $70.50, the state $74.50. Crop-share ground: enter the landlord's share as dollars an acre.", "USDA NASS county cash rents, compiled by AGSIST", "https://agsist.com/rent/washington", ""],
+    propTax:   [0, "For ground owned. Renters leave it at zero.", "", "", ""],
+    deprec:    [136.21, "USDA's machinery capital recovery for the region: wear on the iron plus a return on the money tied up in it. The biggest single line, so worth checking against a farm's own books.", "USDA ERS, Basin and Range, 2025", ERS, ""],
+    repairs:   [35.27, "Machinery repairs per acre for the region, 2025.", "USDA ERS, Basin and Range", ERS, ""],
+    opLabor:   [23.63, "The value of the operator's own time, 2025.", "USDA ERS, Basin and Range", ERS, ""],
+    farmIns:   [5, "Liability, buildings and equipment policies.", "", "", "Estimate"],
+    util:      [15.81, "General farm overhead for the region, 2025.", "USDA ERS, Basin and Range", ERS, ""],
+    admin:     [0, "USDA counts this inside the overhead line above.", "", "", ""],
+    storeMo:   [0, "Months the grain sits before it is sold.", "", "", ""],
+    storeRate: [3, "Ask the elevator for its monthly rate.", "", "", "Estimate"],
+    handling:  [0, "Often built into the bid. Enter it if charged separately.", "", "", ""],
+    shrink:    [0, "Weight lost in storage, in dollars a bushel.", "", "", ""],
+    carry:     [7, "Prime rate, November 2026. Operating lines often run above prime.", "Federal Reserve via FRED", "https://fred.stlouisfed.org/series/MPRIME", ""],
+    loanRate:  [7, "Starting rate for a new loan row: prime, November 2026.", "Federal Reserve via FRED", "https://fred.stlouisfed.org/series/MPRIME", ""]
+  };
+
+  // #####################################################################################################
+  // END OF EDITABLE TEXT. Nothing below needs changing for a monthly update.
+  // #####################################################################################################
+
+  var REPO = "MARKETBULLETSLLC/WEBSITECHARTS";
+  var RAW = "https://raw.githubusercontent.com/" + REPO + "/main/";
+  var API = "https://api.github.com/repos/" + REPO + "/";
+  var BUCKET = Math.floor(Date.now() / 900000); // 15-minute cache buster
+  var ADMIN = /icw-admin/.test(location.search + location.hash);
+  if (ADMIN) root.classList.add("admin");
+  var BYID = {}; INPUTS.forEach(function (x) { BYID[x.id] = x; });
+
+  // ---------- helpers ----------
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function R(n) { return root.querySelector('[data-r="' + n + '"]'); }
+  function safeUrl(u) { return /^https:\/\/[^\s"'<>]+$/.test(u || "") ? u : ""; }
+  function getJSON(url, key, ttl) {
+    try { var c = JSON.parse(sessionStorage.getItem("icw:" + key) || "null"); if (c && Date.now() - c.t < ttl) return Promise.resolve(c.d); } catch (e) {}
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      try { sessionStorage.setItem("icw:" + key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+      return d;
+    });
+  }
+  function chartUrl(id) { return RAW + "charts/" + encodeURIComponent(id) + ".png?v=" + BUCKET; }
+  function withSources(text, srcs) { // "{1}" -> small source link
+    return esc(text).replace(/\{(\d)\}/g, function (m, n) {
+      var s = srcs && srcs[+n - 1]; if (!s) return "";
+      var u = safeUrl(s[1]);
+      return u ? ' <span class="icw-s">(<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + "</a>)</span>" : "";
+    });
+  }
+  function shortName(x) { return x.short || x.title; }
+  var PH = '<svg viewBox="0 0 400 156" preserveAspectRatio="none" aria-hidden="true"><g stroke="rgba(138,100,0,.13)" stroke-width="1">' +
+    '<line x1="0" y1="39" x2="400" y2="39"/><line x1="0" y1="78" x2="400" y2="78"/><line x1="0" y1="117" x2="400" y2="117"/></g>' +
+    '<polyline fill="none" stroke="rgba(138,100,0,.28)" stroke-width="2" stroke-dasharray="6 5" points="0,110 40,100 80,104 120,84 160,92 200,70 240,76 280,58 320,66 360,46 400,52"/></svg>';
+
+  // ---------- hub ----------
+  function tile(inp) {
+    var lt = LATEST[inp.id] || {};
+    return '<a class="icw-tile" href="#input=' + esc(inp.id) + '" data-open="' + esc(inp.id) + '">' +
+      '<div class="icw-tile-th" data-tthumb="' + esc(inp.id) + '"><div class="icw-ph">' + PH + "<b>Chart coming</b></div></div>" +
+      '<div class="icw-tile-body"><span class="icw-tile-pill">' + esc(inp.pill) + '</span><h4 class="icw-tile-t">' + esc(inp.title) + "</h4>" +
+      (lt.text ? '<span class="icw-tile-move ' + esc(lt.dir || "") + '">Latest: <b>' + esc(lt.text) + "</b></span>" : "") +
+      '<span class="icw-tile-note">' + esc(inp.note) + "</span>" +
+      '<span class="icw-tile-go">Open ' + esc(shortName(inp).toLowerCase()) + " →</span></div></a>";
+  }
+  var core = INPUTS.filter(function (x) { return !x.annual; }), annual = INPUTS.filter(function (x) { return x.annual; });
+  R("hub").innerHTML =
+    '<p class="icw-sub">' + esc(INTRO) + "</p>" +
+    '<div class="icw-meta"><span>Updated monthly &middot; PNW dealer prices every two weeks, as USDA publishes them</span><span>This edition: <b>' + esc(AS_OF) + "</b></span></div>" +
+    '<div class="icw-cost" data-r="cost" hidden></div>' +
+    '<div class="icw-hubh"><h3>Pick an input</h3><span class="icw-lbl">Prices that move week to week</span></div>' +
+    '<div class="icw-tiles">' + core.map(tile).join("") + "</div>" +
+    '<div class="icw-hubann"><span class="icw-lbl">Annual context</span><p>Figures USDA publishes once a year, kept apart so a yearly number reads as background rather than news.</p>' +
+    '<div class="icw-tiles">' + annual.map(tile).join("") + "</div></div>";
+
+  // ---------- category views ----------
+  var ALL = []; // every chart card
+  function card(c, inp) {
+    var it = { id: c[0], name: c[1], tf: c[2], why: c[3], src: c[4], hist: c[5], view: inp.id, sec: inp.title, live: false };
+    ALL.push(it);
+    return '<article class="icw-card" data-card="' + esc(inp.id + ":" + it.id) + '">' +
+      '<div class="icw-th" data-th><div class="icw-ph">' + PH + "<b>Chart in preparation</b><em>" + esc(it.hist) + " · " + esc(it.tf.toLowerCase()) + "</em><code>charts/" + esc(it.id) + ".png</code></div></div>" +
+      '<div class="icw-cap"><div class="icw-ct"><span class="icw-name">' + esc(it.name) + '</span><span class="icw-tf">' + esc(it.tf) + "</span></div>" +
+      '<span class="icw-why">' + esc(it.why) + '</span><span class="icw-src">' + esc(it.src) + "<span data-upd></span></span></div></article>";
+  }
+  function subcat(s, inp) {
+    return '<div class="icw-subcat"><h5 class="icw-sub-t">' + esc(s.title) + (s.note ? "<small>" + esc(s.note) + "</small>" : "") + "</h5>" +
+      '<div class="icw-grid' + (s.g3 ? " icw-g3" : "") + '">' + s.cards.map(function (c) { return card(c, inp); }).join("") + "</div></div>";
+  }
+  function newsHtml(inp) {
+    var items = NEWS[inp.id] || []; if (!items.length) return "";
+    return '<section class="icw-sec"><h4 class="icw-sec-t">In the news <small>As of ' + esc(AS_OF) + "</small></h4>" +
+      '<div class="icw-news-list">' + items.map(function (n) {
+        var u = safeUrl(n.url);
+        return '<article class="icw-ni"><div class="icw-ni-d">' + esc(n.date) + (n.carried ? '<span class="icw-ni-c">Carried over from ' + esc(n.carried) + "</span>" : "") + "</div>" +
+          '<h5 class="icw-ni-h">' + esc(n.head) + '</h5><p class="icw-ni-s">' + esc(n.sum) + "</p>" +
+          '<p class="icw-ni-w"><b>Why it was news.</b> ' + esc(n.why) + "</p>" +
+          (u ? '<p class="icw-ni-src">Source: <a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(n.src) + "</a></p>" : "") + "</article>";
+      }).join("") + "</div></section>";
+  }
+  function outlookHtml(inp) {
+    var o = OUTLOOK[inp.id]; if (!o || !o.length) return "";
+    var clean = function (p) { return esc(p).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>"); };
+    return '<section class="icw-sec"><h4 class="icw-sec-t">Where it looks headed</h4><div class="icw-out"><div class="icw-out-h">MarketBullets outlook &middot; ' + esc(AS_OF) + "</div>" +
+      o.map(function (p) { return "<p>" + clean(p) + "</p>"; }).join("") +
+      '<div class="icw-out-f">A read of the charts and the news, not a promise. Markets change their minds.</div></div></section>';
+  }
+  function navHtml(inp, where) {
+    var back = '<a class="icw-back" href="#" data-back>← All inputs</a>';
+    if (where === "bottom") {
+      var i = INPUTS.indexOf(inp), nx = INPUTS[(i + 1) % INPUTS.length];
+      return '<div class="icw-vfoot">' + back + '<a class="icw-next" href="#input=' + esc(nx.id) + '" data-open="' + esc(nx.id) + '">Next: ' + esc(shortName(nx)) + " →</a></div>";
+    }
+    return '<div class="icw-viewnav">' + back + '<nav class="icw-sib" aria-label="Other inputs">' + INPUTS.map(function (x) {
+      return '<a class="icw-chip" href="#input=' + esc(x.id) + '" data-open="' + esc(x.id) + '"' + (x.id === inp.id ? ' aria-current="page"' : "") + ">" + esc(shortName(x)) + "</a>";
+    }).join("") + "</nav></div>";
+  }
+  R("views").innerHTML = INPUTS.map(function (inp) {
+    return '<div class="icw-view" data-view-id="' + esc(inp.id) + '" hidden>' + navHtml(inp, "top") +
+      '<div class="icw-vhead"><span class="icw-tile-pill">' + esc(inp.pill) + '</span><h3 class="icw-vt" tabindex="-1">' + esc(inp.title) + "</h3>" +
+      '<div class="icw-desc"><div><h4>What we’re watching</h4><p>' + withSources(inp.what, inp.srcs) + "</p></div>" +
+      "<div><h4>Who feels it</h4><p>" + withSources(inp.who, inp.srcs) + "</p></div>" +
+      "<div><h4>The long view</h4><p>" + withSources(inp.past, inp.srcs) + "</p></div></div></div>" +
+      '<section class="icw-sec"><h4 class="icw-sec-t">The charts</h4>' + inp.subs.map(function (s) { return subcat(s, inp); }).join("") +
+      (inp.drill ? '<details class="icw-drill"><summary>' + esc(inp.drill.label) + " <span>" + esc(inp.drill.hint) + '</span></summary><div class="icw-drill-body">' +
+        inp.drill.subs.map(function (s) { return subcat(s, inp); }).join("") + "</div></details>" : "") + "</section>" +
+      newsHtml(inp) + outlookHtml(inp) + navHtml(inp, "bottom") + "</div>";
+  }).join("");
+
+  // ---------- routing: hub and views, each with its own link; back always returns to the hub ----------
+  var current = null;
+  function routeId() {
+    var m = /[#&]input=([a-z]+)/.exec(location.hash);
+    return m && BYID[m[1]] ? m[1] : "";
+  }
+  function render(scroll) {
+    var id = routeId();
+    if (id === current) return;
+    var first = current === null;
+    current = id;
+    R("hub").hidden = !!id;
+    [].forEach.call(R("views").children, function (v) { v.hidden = v.getAttribute("data-view-id") !== id; });
+    if (!scroll && first && !id) return;
+    var top = root.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.4) root.scrollIntoView({ block: "start" });
+    if (id) {
+      var h = root.querySelector('[data-view-id="' + id + '"] .icw-vt');
+      if (h) try { h.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  function hubUrl() { return location.pathname + location.search; }
+  function go(id) {
+    var st = history.state;
+    var fromHub = !!(st && st.icwFromHub);
+    if (!id) { // back to the hub
+      if (fromHub) { history.back(); return; }
+      try { history.replaceState(null, "", hubUrl()); } catch (e) { location.hash = ""; }
+      render(true); return;
+    }
+    var url = hubUrl() + "#input=" + id;
+    try {
+      if (!current) history.pushState({ icwFromHub: true }, "", url);      // hub -> view: a new history step
+      else history.replaceState(st, "", url);                               // view -> view: same step, so back still goes to the hub
+    } catch (e) { location.hash = "input=" + id; }
+    render(true);
+  }
+  root.addEventListener("click", function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var a = e.target.closest("[data-open]");
+    if (a) { e.preventDefault(); go(a.getAttribute("data-open")); return; }
+    if (e.target.closest("[data-back]")) { e.preventDefault(); go(""); }
+  });
+  window.addEventListener("popstate", function () { render(true); });
+  window.addEventListener("hashchange", function () { render(true); });
+  render(false);
+  if (current) setTimeout(function () { root.scrollIntoView({ block: "start" }); }, 300);
+
+  // ---------- charts: a card goes live once charts/<id>.png exists ----------
+  var ver = {}, liveIds = {};
+  function adminSummary() {
+    if (!ADMIN) return;
+    var ids = {}; ALL.forEach(function (x) { ids[x.id] = 1; });
+    var n = Object.keys(ids).length, live = Object.keys(ids).filter(function (k) { return liveIds[k]; }).length;
+    R("admin").textContent = "Admin view: " + live + " of " + n + " charts live. Each placeholder shows the file name to add to the charts folder.";
+  }
+  function fmtDate(d) { return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
+  function stamp(id) {
+    if (!ver[id] || !liveIds[id]) return;
+    [].forEach.call(root.querySelectorAll('[data-card$=":' + id + '"] [data-upd]'), function (el) {
+      el.innerHTML = ' · <span class="icw-upd">updated ' + esc(fmtDate(ver[id])) + "</span>";
+    });
+  }
+  function goLive(id) {
+    liveIds[id] = true;
+    ALL.forEach(function (it) {
+      if (it.id !== id || it.live) return;
+      it.live = true;
+      var el = root.querySelector('[data-card="' + it.view + ":" + id + '"]'); if (!el) return;
+      var th = el.querySelector("[data-th]"), btn = document.createElement("button"), img = document.createElement("img");
+      btn.type = "button"; btn.className = "icw-th live"; btn.setAttribute("data-th", ""); btn.setAttribute("aria-label", "Enlarge " + it.name);
+      img.alt = it.name + " chart"; img.decoding = "async"; img.loading = "lazy";
+      img.onload = function () { img.classList.add("ok"); };
+      img.src = chartUrl(id);
+      btn.innerHTML = th.innerHTML; btn.appendChild(img);
+      th.parentNode.replaceChild(btn, th);
+      el.classList.add("live");
+      btn.addEventListener("click", function () { openViewer(it); });
+    });
+    INPUTS.forEach(function (inp) { // hub tile thumbnail: the first live chart in the input's preference list
+      var pick = null; inp.thumbs.some(function (t) { if (liveIds[t]) { pick = t; return true; } return false; });
+      var box = R("hub").querySelector('[data-tthumb="' + inp.id + '"]');
+      if (!pick || !box || box.getAttribute("data-pick") === pick) return;
+      box.setAttribute("data-pick", pick);
+      box.innerHTML = '<img alt="" decoding="async" src="' + esc(chartUrl(pick)) + '">';
+    });
+    stamp(id); adminSummary();
+  }
+  var seen = {};
+  ALL.forEach(function (it) {
+    if (seen[it.id]) return; seen[it.id] = 1;
+    var probe = new Image();
+    probe.onload = function () { if (probe.naturalWidth) goLive(it.id); };
+    probe.onerror = adminSummary;
+    probe.src = chartUrl(it.id);
+  });
+  adminSummary();
+  getJSON(API + "commits?path=charts&per_page=100", "commits", 10 * 6e4).then(function (arr) {
+    arr.forEach(function (c) {
+      var m = /([A-Za-z0-9_\-]+)\.png/.exec((c.commit && c.commit.message) || "");
+      if (m && !ver[m[1]]) ver[m[1]] = new Date(c.commit.committer.date);
+    });
+    Object.keys(liveIds).forEach(stamp);
+  }).catch(function () {});
+
+  // ---------- what an acre costs (USDA ERS, data/cost-history.json in the same repo) ----------
+  fetch(RAW + "data/cost-history.json?v=" + BUCKET).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (arr) {
+    var e = arr && arr[arr.length - 1]; if (!e) return;
+    var parts = [["icw-c1", "Land, machinery & overhead", +e.land_fixed], ["icw-c2", "Seed, fertilizer & chemical", +e.seed_chem], ["icw-c3", "Fuel, repairs & operating", +e.fuel_ops]];
+    if (parts.some(function (p) { return !isFinite(p[2]) || p[2] <= 0; })) return;
+    var tot = parts.reduce(function (a, p) { return a + p[2]; }, 0);
+    var yr = /(\d{4}) forecast/.exec(e.source_notes || "") || /(\d{4})/.exec(e.source_notes || "");
+    var usd = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+    var el = R("cost"); if (!el) return;
+    el.innerHTML = '<div class="icw-cost-h"><span class="icw-lbl">What an acre of wheat costs to grow</span><span class="icw-cost-tot">' + usd(tot) + "</span><small>per acre &middot; USDA ERS" +
+      (yr ? " " + esc(yr[1]) + (/forecast/.test(e.source_notes || "") ? " forecast" : "") : "") + ", Basin and Range region</small></div>" +
+      '<div class="icw-costbar" role="img" aria-label="' + esc(parts.map(function (p) { return p[1] + " " + usd(p[2]); }).join(", ")) + '">' +
+      parts.map(function (p) { return '<span class="' + p[0] + '" style="flex:' + p[2].toFixed(2) + '"></span>'; }).join("") + "</div>" +
+      '<div class="icw-costleg">' + parts.map(function (p) { return '<span><i class="' + p[0] + '"></i>' + esc(p[1]) + "<b>" + usd(p[2]) + "</b></span>"; }).join("") + "</div>" +
+      '<p class="icw-cost-note">USDA’s estimate for the region that takes in eastern Washington’s dryland wheat. No two farms are the same; the inputs below track the prices behind each slice.</p>';
+    el.hidden = false;
+  }).catch(function () {});
+
+  // ---------- true cost per bushel calculator ----------
+  (function () {
+    var host = R("calc"); if (!host) return;
+    var KEY = "icw-calc-v1";
+    // [key, label, prefix, suffix, step]
+    var GROUPS = [
+      { n: "02", t: "Seed and fertilizer", open: "fertilizer", go: "Fertilizer prices", kind: "var", rows: [
+        ["seed", "Certified seed", "$", "/ac", 0.5], ["seedTreat", "Seed treatment", "$", "/ac", 0.5],
+        ["fertN", "Nitrogen (N)", "$", "/ac", 1], ["fertP", "Phosphorus (P)", "$", "/ac", 1], ["fertK", "Potassium (K)", "$", "/ac", 1], ["fertS", "Sulfur and micronutrients", "$", "/ac", 1]] },
+      { n: "03", t: "Crop protection", open: "equipment", go: "Chemical prices", kind: "var", rows: [
+        ["herb", "Herbicides", "$", "/ac", 1], ["fung", "Fungicide", "$", "/ac", 1], ["insect", "Insecticide", "$", "/ac", 1]] },
+      { n: "04", t: "Fuel, labor and custom work", open: "fuel", go: "Diesel prices", kind: "var", rows: [
+        ["fuel", "Fuel and lube", "$", "/ac", 1], ["custom", "Custom work and application", "$", "/ac", 1], ["hired", "Hired labor", "$", "/ac", 1]] },
+      { n: "05", t: "Insurance, hauling and other", kind: "var", rows: [
+        ["cropIns", "Crop insurance premium", "$", "/ac", 0.5], ["dry", "Drying", "$", "/ac", 1], ["truck", "Trucking to the elevator", "$", "/ac", 1], ["miscVar", "Other variable costs", "$", "/ac", 1]] },
+      { n: "06", t: "Land", open: "land", go: "Rent and land values", kind: "fix", rows: [
+        ["rent", "Cash rent, or what owned ground would rent for", "$", "/ac", 5], ["propTax", "Property tax on owned ground", "$", "/ac", 1]] },
+      { n: "07", t: "Machinery and overhead", open: "equipment", go: "Machinery prices", kind: "fix", rows: [
+        ["deprec", "Machinery depreciation and capital cost", "$", "/ac", 1], ["repairs", "Machinery repairs", "$", "/ac", 1], ["opLabor", "Operator labor and management", "$", "/ac", 1],
+        ["farmIns", "Farm insurance", "$", "/ac", 0.5], ["util", "Utilities and overhead", "$", "/ac", 1], ["admin", "Accounting, legal and office", "$", "/ac", 0.5]] },
+      { n: "09", t: "Storage and marketing", kind: "mkt", rows: [
+        ["storeMo", "Months in storage", "", "mo", 1], ["storeRate", "Storage rate", "", "¢/bu/mo", 0.5], ["handling", "Elevator handling", "$", "/bu", 0.01], ["shrink", "Shrink", "$", "/bu", 0.01], ["carry", "Interest on grain held", "", "% a year", 0.25]] }
+    ];
+    var FARM = [["acres", "Wheat acres", "", "ac", 10], ["yield", "Expected yield", "", "bu/ac", 1], ["futures", "Futures price", "$", "/bu", 0.01], ["basis", "Basis", "$", "/bu", 0.01], ["target", "Target profit", "$", "/bu", 0.05]];
+    var CLASSES = [["SWW", "Soft white winter"], ["CLUB", "White club"], ["HRW", "Hard red winter"], ["HRS", "Hard red spring (dark northern spring)"], ["SRW", "Soft red winter"]];
+    var VAR = [], FIX = [];
+    GROUPS.forEach(function (g) { g.rows.forEach(function (r) { if (g.kind === "var") VAR.push(r[0]); if (g.kind === "fix") FIX.push(r[0]); }); });
+
+    function money(n) { return (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2); }
+    function big(n) { var a = Math.abs(n), s = n < 0 ? "-$" : "$"; return a >= 1e6 ? s + (a / 1e6).toFixed(2) + "M" : a >= 1e3 ? s + Math.round(a).toLocaleString("en-US") : s + a.toFixed(2); }
+    function sign(n) { return (n >= 0 ? "+" : "") + money(n); }
+    function note(k) {
+      var d = CALC[k]; if (!d) return "";
+      var u = safeUrl(d[3]);
+      return '<div class="icw-k-n">' + (d[4] ? '<span class="icw-k-est">' + esc(d[4]) + "</span>" : "") + esc(d[1]) +
+        (d[2] ? ' <span class="icw-s">Source: ' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(d[2]) + "</a>" : esc(d[2])) + "</span>" : "") + "</div>";
+    }
+    function field(r) {
+      var id = "icwk-" + r[0];
+      return '<div class="icw-k-row"><label for="' + id + '">' + esc(r[1]) + '</label><div class="icw-k-in">' + (r[2] ? "<span>" + esc(r[2]) + "</span>" : "") +
+        '<input type="number" inputmode="decimal" id="' + id + '" data-k="' + r[0] + '" step="' + r[4] + '"' + (r[0] === "basis" ? "" : ' min="0"') + ">" + (r[3] ? "<span>" + esc(r[3]) + "</span>" : "") + "</div>" + note(r[0]) + "</div>";
+    }
+    function sel(id, label, opts, help) {
+      return '<div class="icw-k-row wide"><label for="icwk-' + id + '">' + esc(label) + '</label><div class="icw-k-in"><select id="icwk-' + id + '" data-s="' + id + '">' +
+        opts.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>"; }).join("") + "</select></div>" + (help ? '<div class="icw-k-n">' + esc(help) + "</div>" : "") + "</div>";
+    }
+    function group(g) {
+      return '<div class="icw-k-g"><div class="icw-k-gh"><span class="icw-k-gn">' + g.n + '</span><h5 class="icw-k-gt">' + esc(g.t) + "</h5>" +
+        (g.open ? '<a class="icw-k-go" href="#input=' + g.open + '" data-open="' + g.open + '">' + esc(g.go) + " &rsaquo;</a>" : "") +
+        '<span class="icw-k-gs" data-o="g' + g.n + '"></span></div>' + g.rows.map(field).join("") + "</div>";
+    }
+    host.innerHTML = '<section class="icw-k" id="icw-calc" aria-labelledby="icwk-title">' +
+      '<div class="icw-eyebrow">MarketBullets &middot; Tools</div><h3 class="icw-k-t" id="icwk-title">True cost per bushel</h3>' +
+      '<p class="icw-k-intro">' + esc(CALC_INTRO) + "</p>" +
+      '<div class="icw-meta"><span>Starting numbers as of <b>' + esc(CALC_AS_OF) + "</b></span><span>Dryland soft white wheat, southeast Washington</span></div>" +
+      '<div class="icw-k-tools"><button type="button" class="icw-k-btn pri" data-k-act="defaults">Reset to MarketBullets numbers</button><button type="button" class="icw-k-btn" data-k-act="clear">Clear all</button><button type="button" class="icw-k-btn" data-k-act="csv">Download CSV</button><span class="icw-k-msg" data-o="msg" aria-live="polite"></span></div>' +
+      '<div class="icw-k-grid"><div class="icw-k-left">' +
+        '<div class="icw-k-g"><div class="icw-k-gh"><span class="icw-k-gn">01</span><h5 class="icw-k-gt">The farm and the price</h5></div>' +
+          sel("cls", "Wheat class", CLASSES, "Portland bids on Dec 11, 2026: soft white $6.17, club $6.49, hard red winter (ordinary protein) $6.08, dark northern spring 14% $6.82.") +
+          sel("rot", "Rotation", [["1", "Annual crop"], ["2", "Wheat after summer fallow"]], "With summer fallow, each crop acre carries two years of rent and property tax.") +
+          FARM.map(field).join("") + "</div>" +
+        GROUPS.slice(0, 6).map(group).join("") +
+        '<div class="icw-k-g"><div class="icw-k-gh"><span class="icw-k-gn">08</span><h5 class="icw-k-gt">Loans</h5><a class="icw-k-go" href="#input=interest" data-open="interest">Interest rates &rsaquo;</a><span class="icw-k-gs" data-o="g08"></span></div>' +
+          '<div class="icw-k-n" style="padding-bottom:8px">Yearly principal and interest, spread over the wheat acres. A one-year term counts as an operating line: interest only. Machinery loans overlap the machinery line above, so count the iron in one place or the other.</div>' +
+          '<div class="icw-k-loan hd"><span>Loan</span><span>Balance</span><span>Rate %</span><span>Years</span><span style="text-align:right">Per year</span><span></span></div>' +
+          '<div data-o="loans"></div><div style="padding:8px 0 10px"><button type="button" class="icw-k-btn" data-k-act="addloan">+ Add a loan</button></div></div>' +
+        group(GROUPS[6]) +
+      '</div><div class="icw-k-res" aria-live="polite">' +
+        '<div class="icw-k-hero"><div class="icw-lbl">True cost per bushel</div><div class="icw-k-big" data-o="cost">$0.00</div><div class="icw-k-sub" data-o="sub"></div>' +
+          '<div class="icw-k-kv"><span>Out-of-pocket cost per bushel</span><b data-o="cashcost"></b></div>' +
+          '<div class="icw-k-kv"><span>Cash price</span><b data-o="cash"></b></div>' +
+          '<div class="icw-k-kv"><span>Breakeven futures</span><b data-o="befut"></b></div>' +
+          '<div class="icw-k-kv"><span>Target sale price</span><b data-o="tgt"></b></div>' +
+          '<div class="icw-k-kv"><span>Margin per bushel</span><b data-o="margin"></b></div>' +
+          '<div class="icw-k-kv"><span>Whole farm, net</span><b data-o="pnl"></b></div></div>' +
+        '<div class="icw-k-ver" data-o="ver"><div class="icw-k-vt" data-o="vt"></div><p class="icw-k-vb" data-o="vb"></p></div>' +
+        '<div class="icw-k-card"><div class="icw-lbl">Cost per acre</div><div data-o="bars"></div><div class="icw-k-tot" style="margin-top:10px"><span>Total per acre</span><span data-o="totac"></span></div></div>' +
+        '<div class="icw-k-card"><div class="icw-lbl">Net per bushel at other yields and prices</div><div style="overflow-x:auto"><table class="icw-k-tbl" data-o="sens"></table></div><p class="icw-k-fine">Dollars a bushel, after every cost. Columns are cash prices with futures 50 cents and a dollar either side; rows are yields 10% and 20% either side. The shaded cell is the sheet as entered.</p></div>' +
+        '<p class="icw-k-fine">' + esc(CALC_FINE) + "</p>" +
+      "</div></div>" +
+      '<div class="icw-k-strip" aria-hidden="true"><span>Cost <b data-o="s-cost"></b></span><span>Cash <b data-o="s-cash"></b></span><span>Margin <b data-o="s-margin"></b></span></div>' +
+      "</section>";
+
+    var O = function (n) { return host.querySelector('[data-o="' + n + '"]'); };
+    var IN = {}; [].forEach.call(host.querySelectorAll("[data-k]"), function (el) { IN[el.getAttribute("data-k")] = el; });
+    var SEL = { cls: host.querySelector('[data-s="cls"]'), rot: host.querySelector('[data-s="rot"]') };
+    var loans = [];
+    function val(k) { var n = parseFloat(IN[k] && IN[k].value); return isFinite(n) ? n : 0; }
+    function pmt(l) {
+      var b = +l.bal || 0, r = (+l.rate || 0) / 100, n = +l.term || 0;
+      if (!b || !n) return 0;
+      if (n <= 1) return b * r;
+      if (!r) return b / n;
+      return b * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    }
+    function drawLoans() {
+      O("loans").innerHTML = loans.map(function (l, i) {
+        return '<div class="icw-k-loan" data-i="' + i + '"><div class="icw-k-in"><input type="text" data-l="name" value="' + esc(l.name) + '" aria-label="Loan name"></div>' +
+          '<div class="icw-k-in"><span>$</span><input type="number" inputmode="decimal" min="0" step="1000" data-l="bal" value="' + esc(l.bal) + '" aria-label="Balance"></div>' +
+          '<div class="icw-k-in"><input type="number" inputmode="decimal" min="0" step="0.25" data-l="rate" value="' + esc(l.rate) + '" aria-label="Rate, percent"><span>%</span></div>' +
+          '<div class="icw-k-in"><input type="number" inputmode="decimal" min="1" step="1" data-l="term" value="' + esc(l.term) + '" aria-label="Years"><span>yr</span></div>' +
+          '<span class="icw-k-pmt" data-o="lp' + i + '"></span><button type="button" class="icw-k-x" data-k-act="delloan" aria-label="Remove this loan">&times;</button></div>';
+      }).join("");
+    }
+    function setAll(src) { // src: "defaults" or "clear"
+      Object.keys(IN).forEach(function (k) { IN[k].value = src === "clear" ? "" : (CALC[k] ? CALC[k][0] : 0); });
+      SEL.cls.value = "SWW"; SEL.rot.value = "1"; loans = []; drawLoans();
+    }
+    function save() {
+      try {
+        var v = {}; Object.keys(IN).forEach(function (k) { v[k] = IN[k].value; });
+        localStorage.setItem(KEY, JSON.stringify({ v: v, cls: SEL.cls.value, rot: SEL.rot.value, loans: loans, asof: CALC_AS_OF }));
+      } catch (e) {}
+    }
+    function load() {
+      try {
+        var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (!s || !s.v) return false;
+        Object.keys(IN).forEach(function (k) { if (s.v[k] != null) IN[k].value = s.v[k]; });
+        if (s.cls) SEL.cls.value = s.cls; if (s.rot) SEL.rot.value = s.rot;
+        loans = Array.isArray(s.loans) ? s.loans.slice(0, 20) : []; drawLoans();
+        return true;
+      } catch (e) { return false; }
+    }
+    var last = {};
+    function calc() {
+      var acres = val("acres"), yld = val("yield"), fut = val("futures"), basis = val("basis"), rot = +SEL.rot.value || 1;
+      var cash = fut + basis;
+      var v = 0, f = 0; VAR.forEach(function (k) { v += val(k); });
+      FIX.forEach(function (k) { f += val(k) * ((k === "rent" || k === "propTax") ? rot : 1); });
+      var debtYr = 0; loans.forEach(function (l, i) { var p = pmt(l); debtYr += p; var el = O("lp" + i); if (el) el.textContent = big(p); });
+      var debt = acres > 0 ? debtYr / acres : 0;
+      var store = val("storeRate") * val("storeMo") / 100, carry = fut > 0 ? fut * val("carry") / 100 * val("storeMo") / 12 : 0;
+      var mkt = store + val("handling") + val("shrink") + carry;
+      var perAc = v + f + debt + mkt * yld;
+      var cost = yld > 0 ? (v + f + debt) / yld + mkt : 0;
+      var cashCost = yld > 0 ? (v + f + debt - val("deprec") - val("opLabor")) / yld + mkt : 0;
+      var margin = cash - cost, bu = acres * yld, pnl = bu * margin;
+      GROUPS.forEach(function (g) {
+        var s = 0; g.rows.forEach(function (r) { s += val(r[0]) * ((r[0] === "rent" || r[0] === "propTax") ? rot : 1); });
+        var el = O("g" + g.n); if (el) el.textContent = g.kind === "mkt" ? money(mkt) + "/bu" : money(s) + "/ac";
+      });
+      O("g08").textContent = money(debt) + "/ac";
+      var cls = SEL.cls.options[SEL.cls.selectedIndex].text;
+      O("cost").textContent = money(cost);
+      O("sub").textContent = cls + " · " + (acres ? acres.toLocaleString("en-US") + " ac · " : "") + (yld ? yld + " bu/ac" : "no yield yet") + (rot === 2 ? " · summer fallow" : "");
+      O("cashcost").textContent = money(cashCost);
+      O("cash").textContent = money(cash);
+      O("befut").textContent = money(cost - basis);
+      O("tgt").textContent = money(cost + val("target"));
+      var m = O("margin"); m.textContent = sign(margin); m.className = margin < 0 ? "neg" : "pos";
+      var p = O("pnl"); p.textContent = bu ? (pnl >= 0 ? "+" : "") + big(pnl) : "—"; p.className = pnl < 0 ? "neg" : "pos";
+      O("s-cost").textContent = money(cost); O("s-cash").textContent = money(cash);
+      var sm = O("s-margin"); sm.textContent = sign(margin); sm.className = margin < 0 ? "neg" : "pos";
+      // verdict
+      var box = O("ver"), vt = O("vt"), vb = O("vb"), pct = cost > 0 ? (cash - cost) / cost * 100 : 0;
+      if (!(cost > 0) || !(cash > 0)) { box.className = "icw-k-ver"; vt.textContent = "Waiting on numbers"; vb.textContent = "Enter acres, a yield, a futures price and the costs, and the sheet shows where the bid stands against them."; }
+      else if (cash < cashCost) { box.className = "icw-k-ver loss"; vt.textContent = "Below even the out-of-pocket cost";
+        vb.textContent = "A cash price of " + money(cash) + " falls " + money(cashCost - cash) + " a bushel short of the bills that have to be paid this year (" + money(cashCost) + "), before counting wear on the iron or the operator's time. Futures would need to reach " + money(cost - basis) + " to cover the full cost of " + money(cost) + ". Hard numbers, but better seen at the kitchen table than at the scale house."; }
+      else if (cash < cost) { box.className = "icw-k-ver part"; vt.textContent = "Pays the bills, not the full cost";
+        vb.textContent = "At " + money(cash) + ", the bid covers the out-of-pocket cost of " + money(cashCost) + " but falls " + money(cost - cash) + " a bushel short of the full cost of " + money(cost) + ", which counts the iron wearing out and the operator's own time. Futures would need to reach " + money(cost - basis) + " to cover everything."; }
+      else if (pct < 5) { box.className = "icw-k-ver thin"; vt.textContent = "Covered, but thin";
+        vb.textContent = "The bid clears the full cost by " + money(margin) + " a bushel, " + pct.toFixed(1) + "% above breakeven. A few cents of basis or a few bushels of yield is all that stands between this and a loss."; }
+      else { box.className = "icw-k-ver ok"; vt.textContent = "Covered, with room";
+        vb.textContent = "At " + money(cash) + ", the bid covers the full cost with " + money(margin) + " a bushel to spare, " + pct.toFixed(1) + "% above breakeven" + (bu ? ", or about " + big(pnl) + " across " + Math.round(bu).toLocaleString("en-US") + " bushels" : "") + "."; }
+      // bars
+      var parts = [["Variable", v, "var(--wheat)"], ["Fixed", f, "#C9BC9C"], ["Loans", debt, "var(--red)"], ["Marketing", mkt * yld, "var(--wheat2)"]];
+      var mx = Math.max(perAc, 1);
+      O("bars").innerHTML = parts.map(function (x) { return '<div class="icw-k-bar"><span>' + x[0] + '</span><i><b style="width:' + Math.max(0, Math.min(100, x[1] / mx * 100)).toFixed(1) + "%;background:" + x[2] + '"></b></i><em>' + money(x[1]) + "</em></div>"; }).join("");
+      O("totac").textContent = money(perAc) + " · " + money(cost) + "/bu";
+      // sensitivity
+      var t = O("sens");
+      if (!(yld > 0) || !(fut > 0)) { t.innerHTML = '<tr><td style="text-align:center;color:var(--mute)">Needs a yield and a futures price.</td></tr>'; }
+      else {
+        var fs = [-1, -0.5, 0, 0.5, 1], ys = [-0.2, -0.1, 0, 0.1, 0.2];
+        t.innerHTML = "<thead><tr><th>Yield</th>" + fs.map(function (d) { return "<th>" + money(fut + d + basis) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          ys.map(function (dy) {
+            var y = yld * (1 + dy), c = (v + f + debt) / y + mkt;
+            return "<tr><td>" + Math.round(y) + " bu" + (dy ? " (" + (dy > 0 ? "+" : "") + Math.round(dy * 100) + "%)" : "") + "</td>" + fs.map(function (d) {
+              var n = fut + d + basis - c, cl = (!dy && !d) ? "c" : n < 0 ? "l" : n < 0.25 ? "t" : "p";
+              return '<td class="' + cl + '">' + (n >= 0 ? "+" : "") + n.toFixed(2) + "</td>";
+            }).join("") + "</tr>";
+          }).join("") + "</tbody>";
+      }
+      last = { acres: acres, yld: yld, fut: fut, basis: basis, cash: cash, v: v, f: f, debt: debt, mkt: mkt, perAc: perAc, cost: cost, cashCost: cashCost, margin: margin, pnl: pnl, cls: cls, rot: rot };
+    }
+    function csv() {
+      var rows = [["MarketBullets true cost per bushel", "", ""], ["Made", new Date().toLocaleDateString("en-US"), ""], ["Starting numbers as of", CALC_AS_OF, ""], [],
+        ["Wheat class", last.cls, ""], ["Rotation", last.rot === 2 ? "Wheat after summer fallow" : "Annual crop", ""]];
+      FARM.forEach(function (r) { rows.push([r[1], val(r[0]), r[3] || r[2]]); });
+      GROUPS.forEach(function (g) { rows.push([]); rows.push([g.t.toUpperCase(), "", ""]); g.rows.forEach(function (r) { rows.push([r[1], val(r[0]), r[3]]); }); });
+      rows.push([]); rows.push(["LOANS", "Per year", ""]); loans.forEach(function (l) { rows.push([l.name, pmt(l).toFixed(2), "$/yr"]); });
+      rows.push([]); rows.push(["RESULTS", "", ""]);
+      [["Variable cost", last.v, "$/ac"], ["Fixed cost", last.f, "$/ac"], ["Loans", last.debt, "$/ac"], ["Marketing and storage", last.mkt, "$/bu"], ["Total cost", last.perAc, "$/ac"],
+       ["True cost per bushel", last.cost, "$/bu"], ["Out-of-pocket cost per bushel", last.cashCost, "$/bu"], ["Cash price", last.cash, "$/bu"], ["Margin per bushel", last.margin, "$/bu"], ["Whole farm, net", last.pnl, "$"]]
+        .forEach(function (x) { rows.push([x[0], (+x[1]).toFixed(2), x[2]]); });
+      var text = rows.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+      try {
+        var url = URL.createObjectURL(new Blob([text], { type: "text/csv" })), a = document.createElement("a");
+        a.href = url; a.download = "marketbullets-cost-per-bushel-" + new Date().toISOString().slice(0, 10) + ".csv";
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
+      } catch (e) {}
+    }
+    var msgT;
+    function say(t) { var el = O("msg"); el.textContent = t; clearTimeout(msgT); msgT = setTimeout(function () { el.textContent = ""; }, 3500); }
+    host.addEventListener("input", function (e) {
+      var l = e.target.getAttribute("data-l");
+      if (l) { var i = +e.target.closest("[data-i]").getAttribute("data-i"); if (loans[i]) loans[i][l] = l === "name" ? e.target.value : e.target.value; }
+      calc(); save();
+    });
+    host.addEventListener("change", function (e) { if (e.target.getAttribute("data-s")) { calc(); save(); } });
+    host.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-k-act]"); if (!b) return;
+      var act = b.getAttribute("data-k-act");
+      if (act === "defaults") { setAll("defaults"); calc(); try { localStorage.removeItem(KEY); } catch (x) {} say("Back to the MarketBullets starting numbers."); }
+      else if (act === "clear") { setAll("clear"); calc(); save(); say("Cleared. Enter your own numbers."); }
+      else if (act === "csv") { csv(); }
+      else if (act === "addloan") { loans.push({ name: "Loan " + (loans.length + 1), bal: 0, rate: CALC.loanRate[0], term: 5 }); drawLoans(); calc(); save(); var ins = O("loans").querySelectorAll('[data-l="name"]'); if (ins.length) ins[ins.length - 1].focus(); }
+      else if (act === "delloan") { var i = +b.closest("[data-i]").getAttribute("data-i"); loans.splice(i, 1); drawLoans(); calc(); save(); }
+    });
+    setAll("defaults");
+    if (load()) say("Your numbers from last visit are back.");
+    calc();
+  })();
+
+  // keep the block clear of a fixed Squarespace header when it scrolls into view
+  function stickyOffset() {
+    var h = document.getElementById("header") || document.querySelector("header"), top = 0;
+    if (h) { var cs = getComputedStyle(h); if (cs.position === "fixed" || cs.position === "sticky") top = Math.max(0, h.getBoundingClientRect().bottom); }
+    root.style.setProperty("--icw-top", top + "px");
+  }
+  stickyOffset(); window.addEventListener("resize", stickyOffset); setTimeout(stickyOffset, 1200);
+
+  // ---------- viewer ----------
+  var lb = document.createElement("div");
+  lb.className = "icw-lb";
+  lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Chart viewer");
+  lb.innerHTML = '<div class="icw-lb-top"><div class="icw-lb-titles"><div class="icw-lb-t"></div><div class="icw-lb-s"></div></div><span class="icw-lb-n"></span><button type="button" class="icw-lb-x" aria-label="Close">&times;</button></div>' +
+    '<div class="icw-lb-stage"><button type="button" class="icw-lb-nav icw-lb-prev" aria-label="Previous chart">&#8249;</button><div class="icw-lb-scroll"><img class="icw-lb-img" alt=""></div><button type="button" class="icw-lb-nav icw-lb-next" aria-label="Next chart">&#8250;</button></div>' +
+    '<div class="icw-lb-rot">Turn the phone sideways for a bigger chart</div>' +
+    '<div class="icw-lb-bot"><p class="icw-lb-why"></p><span class="icw-lb-help">&larr; &rarr; to move &middot; click to zoom &middot; Esc to close</span></div>';
+  document.body.appendChild(lb);
+  var Q = function (s) { return lb.querySelector(s); };
+  var cur = 0, list = [], lastFocus = null, prevOverflow = "";
+  function show(i) {
+    if (!list.length) return;
+    cur = (i + list.length) % list.length;
+    var it = list[cur];
+    lb.classList.remove("zoom");
+    Q(".icw-lb-img").src = chartUrl(it.id); Q(".icw-lb-img").alt = it.name + " chart";
+    Q(".icw-lb-t").textContent = it.name;
+    Q(".icw-lb-s").textContent = it.sec + " · " + it.src + (ver[it.id] ? " · updated " + fmtDate(ver[it.id]) : "");
+    Q(".icw-lb-n").textContent = (cur + 1) + " / " + list.length;
+    Q(".icw-lb-why").textContent = it.why;
+    var multi = list.length > 1;
+    Q(".icw-lb-prev").style.display = multi ? "" : "none"; Q(".icw-lb-next").style.display = multi ? "" : "none";
+  }
+  function openViewer(it) {
+    lastFocus = document.activeElement;
+    list = ALL.filter(function (x) { return x.live && x.view === it.view; });
+    show(list.indexOf(it));
+    prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    lb.classList.add("open"); Q(".icw-lb-x").focus();
+  }
+  function closeViewer() {
+    if (!lb.classList.contains("open")) return;
+    lb.classList.remove("open", "zoom");
+    document.documentElement.style.overflow = prevOverflow;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  Q(".icw-lb-x").addEventListener("click", closeViewer);
+  Q(".icw-lb-prev").addEventListener("click", function () { show(cur - 1); });
+  Q(".icw-lb-next").addEventListener("click", function () { show(cur + 1); });
+  Q(".icw-lb-img").addEventListener("click", function () { lb.classList.toggle("zoom"); });
+  Q(".icw-lb-stage").addEventListener("click", function (e) { if (e.target === this || e.target.classList.contains("icw-lb-scroll")) closeViewer(); });
+  window.addEventListener("popstate", closeViewer);
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeViewer();
+    else if (e.key === "ArrowLeft") show(cur - 1);
+    else if (e.key === "ArrowRight") show(cur + 1);
+  });
+  var tx = null;
+  lb.addEventListener("touchstart", function (e) { tx = lb.classList.contains("zoom") ? null : e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+</script>

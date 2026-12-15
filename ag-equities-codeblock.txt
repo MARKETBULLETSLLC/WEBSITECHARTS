@@ -1,0 +1,646 @@
+<!-- MarketBullets ag equities gallery. Paste this whole file into one Squarespace Code Block (HTML mode). Squarespace shows 'Script Disabled' in the editor; the gallery runs on the live page and in preview. Charts load from github.com/MARKETBULLETSLLC/WEBSITECHARTS. Built 2026-12-11. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:wght@400;500&display=swap');
+.mbg{--bg:#F7F3EA;--card:#FFFFFF;--ink:#1F180F;--ink2:#3F3424;--mute:#7A6A50;--wheat:#8A6400;--wheat2:#C8960A;--line:rgba(138,100,0,.22);--line2:rgba(138,100,0,.12);--pale:#F0E8D0;--red:#B4321E;--green:#2F7A45;--shadow:0 1px 3px rgba(60,40,10,.08);--shadow2:0 8px 22px rgba(60,40,10,.16);--serif:'DM Serif Display',Georgia,serif;--body:'Lora',Georgia,serif;--mono:'IBM Plex Mono','Courier New',monospace;
+  background:var(--bg);color:var(--ink2);font-family:var(--body);padding:28px clamp(12px,3vw,36px) 36px;border:1px solid var(--line2);box-sizing:border-box;text-align:left;line-height:1.45}
+.mbg *,.mbg *::before,.mbg *::after{box-sizing:border-box}
+.mbg button{font:inherit;color:inherit;margin:0}
+.mbg-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--wheat);margin:0 0 4px}
+.mbg-title{font-family:var(--serif);font-size:clamp(28px,4vw,40px);line-height:1.1;color:var(--ink);margin:0;font-weight:400}
+.mbg-sub{font-size:15px;color:var(--ink2);margin:8px 0 0;max-width:62em}
+.mbg-meta{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.mbg-meta b{color:var(--ink);font-weight:600}
+.mbg-keybtn{background:none;border:0;padding:0;font-family:var(--mono)!important;font-size:11.5px;color:var(--wheat)!important;text-decoration:underline;cursor:pointer}
+.mbg-key{display:none;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink2);background:var(--card);border:1px solid var(--line);padding:10px 14px;gap:6px 22px;flex-wrap:wrap}
+.mbg-key.open{display:flex}
+.mbg-key b{color:var(--wheat)}
+.mbg-notice{margin:16px 0 0;background:#FFF8E6;border:1px solid var(--wheat2);border-left:5px solid var(--wheat2);padding:12px 16px;font-size:14.5px;color:var(--ink)}
+.mbg-join{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:13px;color:#fff!important;background:var(--wheat);padding:4px 10px;border-radius:3px;text-decoration:none!important;white-space:nowrap}
+.mbg-join:hover{background:var(--ink)}
+.mbg-notice b{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+/* toolbar */
+.mbg-bar{position:sticky;top:var(--mbg-top,0px);z-index:40;background:var(--bg);margin:18px calc(-1*clamp(12px,3vw,36px)) 0;padding:12px clamp(12px,3vw,36px) 10px;border-bottom:1px solid var(--line);border-top:1px solid var(--line2)}
+.mbg-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mbg-search{position:relative;flex:1 1 260px;max-width:420px}
+.mbg-search input{width:100%;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:10px 34px 10px 12px;outline:none;-webkit-appearance:none;appearance:none}
+.mbg-search input:focus{border-color:var(--wheat);box-shadow:0 0 0 3px rgba(200,150,10,.18)}
+.mbg-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 8px;display:none}
+.mbg-search.has .mbg-clear{display:block}
+.mbg-seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--card)}
+.mbg-seg button{border:0;background:none;padding:8px 11px;font-family:var(--mono);font-size:12px;cursor:pointer;color:var(--ink2);border-right:1px solid var(--line2);white-space:nowrap}
+.mbg-seg button:last-child{border-right:0}
+.mbg-seg button[aria-pressed="true"]{background:var(--ink);color:#FBF7EE}
+.mbg-seg button:hover:not([aria-pressed="true"]){background:var(--pale)}
+.mbg-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mbg-sp{flex:1 1 auto}
+.mbg-chips{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}
+.mbg-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mbg-grp .mbg-lbl{width:100%;margin-bottom:-1px}
+.mbg-chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:12.5px;cursor:pointer;white-space:nowrap;color:var(--ink2);transition:background .15s,border-color .15s}
+.mbg-chip:hover{border-color:var(--wheat)}
+.mbg-chip[aria-pressed="true"]{background:var(--wheat);border-color:var(--wheat);color:#fff}
+.mbg-chip small{opacity:.7;font-size:11px;margin-left:5px}
+.mbg-tfrow{margin-top:10px}
+.mbg-status{font-family:var(--mono);font-size:12px;color:var(--mute);margin:14px 0 0}
+/* sections and cards */
+.mbg-pillar{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--wheat);margin:30px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.mbg-sec{margin-top:18px}
+.mbg-sec h3{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink);margin:0 0 2px;display:flex;align-items:baseline;gap:10px}
+.mbg-sec h3 small{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.mbg-sec .mbg-blurb{font-size:14px;color:var(--ink2);margin:0 0 10px;max-width:60em}
+.mbg-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.mbg[data-size="l"] .mbg-grid{grid-template-columns:minmax(0,1fr)}
+.mbg[data-size="s"] .mbg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.mbg[data-size="s"] .mbg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px),(max-height:760px){.mbg-bar{position:static}}
+@media (max-width:700px){.mbg-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin}.mbg-grp{flex-wrap:nowrap;flex:0 0 auto}.mbg-grp .mbg-lbl{display:none}.mbg-chip{font-size:14px}.mbg-tfrow{overflow-x:auto;flex-wrap:nowrap}.mbg-tfrow .mbg-seg{flex:0 0 auto}}
+@media (max-width:700px){.mbg .mbg-grid,.mbg[data-size="s"] .mbg-grid{grid-template-columns:minmax(0,1fr)}.mbg-sizectl{display:none!important}}
+.mbg-card{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:3px;padding:0;cursor:zoom-in;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden;width:100%}
+.mbg-card:hover,.mbg-card:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow2);border-color:var(--wheat);outline:none}
+.mbg-card:focus-visible{box-shadow:0 0 0 3px rgba(200,150,10,.45),var(--shadow2)}
+.mbg-th{position:relative;aspect-ratio:1876/732;background:var(--pale);overflow:hidden;width:100%}
+.mbg-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .25s}
+.mbg-th img.ok{opacity:1}
+.mbg-ribbon{position:absolute;top:8px;left:8px;background:rgba(31,24,15,.86);color:#FBF7EE;font-family:var(--mono);font-size:11px;padding:3px 8px;letter-spacing:.04em;border-radius:2px}
+.mbg-new{position:absolute;top:8px;right:8px;background:var(--green);color:#fff;font-family:var(--mono);font-size:10.5px;padding:3px 7px;border-radius:2px;letter-spacing:.06em}
+.mbg-cap{padding:10px 12px 11px;display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line2)}
+.mbg-ct{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.mbg-name{font-family:var(--body);font-weight:500;font-size:16px;color:var(--ink);line-height:1.25}
+.mbg-tf{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--pale);color:var(--wheat);padding:2px 7px;border-radius:2px;white-space:nowrap;flex:0 0 auto}
+.mbg-why{font-size:13.5px;color:var(--ink2);line-height:1.35}
+.mbg-upd{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.mbg-tick{font-family:var(--mono);font-weight:600;color:var(--wheat);font-size:13px;letter-spacing:.04em;margin-right:6px}
+.mbg-empty{padding:40px 10px;text-align:center;font-size:15px;color:var(--ink2)}
+.mbg-empty button{background:none;border:0;color:var(--wheat);text-decoration:underline;cursor:pointer;font-size:15px}
+.mbg-foot{margin-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;border-top:1px solid var(--line2);padding-top:12px}
+.mbg-hint{display:inline}
+@media (hover:none){.mbg-hint{display:none}}
+/* viewer */
+.mbg-lb{position:fixed;inset:0;z-index:2147483000;background:rgba(14,10,5,.975);display:none;flex-direction:column;color:#F0E8D0;font-family:'Lora',Georgia,serif}
+.mbg-lb.open{display:flex}
+.mbg-lb *{box-sizing:border-box}
+.mbg-lb button{font:inherit;color:inherit;cursor:pointer}
+.mbg-lb-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(200,150,10,.25);flex:0 0 auto}
+.mbg-lb-titles{flex:1 1 auto;min-width:0}
+.mbg-lb-t{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(18px,2.4vw,26px);line-height:1.15;color:#FBF7EE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbg-lb-s{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#C8B88E;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbg-lb-count{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#C8B88E;white-space:nowrap}
+.mbg-lb-x{background:none;border:1px solid rgba(240,232,208,.3);border-radius:3px;width:40px;height:40px;font-size:22px;line-height:1;flex:0 0 auto}
+.mbg-lb-x:hover{border-color:#E8B820;color:#E8B820}
+.mbg-lb-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 64px}
+.mbg-lb-scroll{width:100%;height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
+.mbg-lb-img{max-width:100%;max-height:100%;object-fit:contain;display:block;background:#fff;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.mbg-lb.zoom .mbg-lb-scroll{display:block}
+.mbg-lb.zoom .mbg-lb-img{max-width:none;max-height:none;width:auto;height:auto;cursor:zoom-out;margin:auto}
+.mbg-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:72px;background:rgba(31,24,15,.7);border:1px solid rgba(200,150,10,.35);border-radius:3px;font-size:30px;line-height:1;color:#FBF7EE;z-index:2}
+.mbg-lb-nav:hover{background:#8A6400}
+.mbg-lb-prev{left:8px}.mbg-lb-next{right:8px}
+.mbg-lb-bot{flex:0 0 auto;border-top:1px solid rgba(200,150,10,.25);padding:10px 16px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.mbg-lb-why{flex:1 1 100%;font-size:14px;color:#E4D9BA;margin:0}
+.mbg-lb-why:empty{display:none}
+.mbg-lb-rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mbg-lb-rel span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#C8B88E;margin-right:2px}
+.mbg-lb .mbg-lb-rel button,.mbg-lb .mbg-lb-act{background:none;border:1px solid rgba(240,232,208,.3);border-radius:999px;padding:5px 11px;font-family:'IBM Plex Mono',monospace!important;font-size:12px;color:#F0E8D0;text-decoration:none;white-space:nowrap;display:inline-block}
+.mbg-lb .mbg-lb-rel button[aria-current="true"]{background:#C8960A;border-color:#C8960A;color:#1F180F}
+.mbg-lb .mbg-lb-rel button:hover,.mbg-lb .mbg-lb-act:hover{border-color:#E8B820;color:#E8B820}
+.mbg-lb-acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.mbg-lb-help{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9A8870}
+@media (hover:none){.mbg-lb-help{display:none}}
+@media (max-width:700px){.mbg-lb-stage{padding:6px 0}.mbg-lb-nav{width:40px;height:56px;font-size:24px;top:auto;bottom:8px;transform:none}.mbg-lb-count{display:none}}
+@media (orientation:portrait) and (max-width:700px){.mbg-lb-rot{display:block!important}}
+.mbg-lb-rot{display:none;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9A8870;text-align:center;padding:4px 0 0;flex:0 0 auto}
+</style>
+
+<div class="mbg" id="mbg-equities" data-size="m">
+  <div class="mbg-eyebrow" data-r="eyebrow"></div>
+  <h2 class="mbg-title" data-r="title"></h2>
+  <p class="mbg-sub" data-r="sub"></p>
+  <div class="mbg-meta" data-r="meta"></div>
+  <div class="mbg-key" data-r="key"></div>
+  <div class="mbg-notice" data-r="notice" hidden></div>
+  <div class="mbg-bar" data-r="bar">
+    <div class="mbg-row">
+      <div class="mbg-search" data-r="searchwrap">
+        <input type="search" data-r="search" autocomplete="off" spellcheck="false" aria-label="Search charts">
+        <button type="button" class="mbg-clear" data-r="clear" aria-label="Clear search">&times;</button>
+      </div>
+      <span class="mbg-sp"></span>
+      <span class="mbg-lbl mbg-sizectl">View</span>
+      <div class="mbg-seg mbg-sizectl" data-r="size" role="group" aria-label="Thumbnail size">
+        <button type="button" data-v="l" aria-pressed="false">Large</button>
+        <button type="button" data-v="m" aria-pressed="true">Grid</button>
+        <button type="button" data-v="s" aria-pressed="false">Compact</button>
+      </div>
+    </div>
+    <div class="mbg-chips" data-r="chips"></div>
+    <div class="mbg-row mbg-tfrow" data-r="tfrow"><span class="mbg-lbl">Timeframe</span><div class="mbg-seg" data-r="tf" role="group" aria-label="Timeframe"></div></div>
+  </div>
+  <div class="mbg-status" data-r="status" aria-live="polite"></div>
+  <div data-r="body"></div>
+  <div class="mbg-foot" data-r="foot"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var CFG = {"catalog":{"FIN_DE_D":["John Deere (DE) Daily","fin","Daily","DE","stock equity shares ticker de john deere","FIN"],"FIN_CAT_D":["Caterpillar (CAT) Daily","fin","Daily","CAT","stock equity shares ticker cat caterpillar","FIN"],"FIN_ADM_D":["Archer-Daniels-Midland (ADM) Daily","fin","Daily","ADM","stock equity shares ticker adm archer-daniels-midland","FIN"],"FIN_BG_D":["Bunge Global (BG) Daily","fin","Daily","BG","stock equity shares ticker bg bunge global","FIN"],"FIN_CHSCP_D":["CHS Inc. Preferred (CHSCP) Daily","fin","Daily","CHSCP","stock equity shares ticker chscp chs inc. preferred","FIN"],"FIN_UNP_D":["Union Pacific (UNP) Daily","fin","Daily","UNP","stock equity shares ticker unp union pacific","FIN"],"FIN_WEAT_D":["Teucrium Wheat Fund (WEAT) Daily","fin","Daily","WEAT","stock equity shares ticker weat teucrium wheat fund","FIN"],"FIN_HD_D":["Home Depot (HD) Daily","fin","Daily","HD","stock equity shares ticker hd home depot","FIN"]},"groups":[{"id":"mbidx","chip":"MB Indexes","label":"MarketBullets Ag Stock Indexes","pillar":"","blurb":"Each segment rolled into one line."},{"id":"fert","chip":"Fertilizer","label":"Fertilizer","pillar":"","blurb":"Nitrogen, potash and phosphate makers. Their margins move with natural gas and grain prices."},{"id":"equip","chip":"Equipment","label":"Equipment & Machinery","pillar":"","blurb":"Tractors, combines and irrigation. Growers buy iron when wheat pays."},{"id":"seed","chip":"Seed & Chem","label":"Seed & Crop Protection","pillar":"","blurb":"Seed genetics and crop chemicals: the input bill on every acre."},{"id":"grain","chip":"Grain Handlers","label":"Grain Handlers & Processors","pillar":"","blurb":"The companies that buy, store, crush and export the crop."},{"id":"land","chip":"Farmland & Lending","label":"Farmland & Farm Lending","pillar":"","blurb":"Land values and farm credit."},{"id":"rail","chip":"Rail","label":"Railroads","pillar":"","blurb":"How the crop gets to port."},{"id":"fund","chip":"Wheat Funds","label":"Wheat Funds","pillar":"","blurb":"Exchange-traded funds that hold wheat futures."},{"id":"gauge","chip":"Economy Gauge","label":"Economy Gauges","pillar":"","blurb":"Not ag stocks: a read on the consumer and housing."},{"id":"other","chip":"Other","label":"Other Picks","pillar":"","blurb":""}],"key":[],"prefixGroup":{"WHEAT_SRW":"srw","WHEAT_HRW":"hrw","WHEAT_HRS":"hrs","WHEAT_FWH":"paris","SPD_SRW":"spd_srw","SPD_HRW":"spd_hrw","SPD_HRS":"spd_hrs","SPD_FWH":"spd_paris","SPDINTER":"inter","GRAIN":"grains","RATIO":"ratio","COT":"cot","BNDS":"bonds","FX":"fx","NRG":"nrg","METL":"metl","IDX":"idx","FIN":"fin","MISC":"misc"},"prefixName":{"WHEAT_SRW":"Chicago SRW","WHEAT_HRW":"Kansas City HRW","WHEAT_HRS":"Minneapolis HRS","WHEAT_FWH":"Paris Milling","SPD_SRW":"Chicago SRW Spread","SPD_HRW":"Kansas City HRW Spread","SPD_HRS":"Minneapolis HRS Spread","SPD_FWH":"Paris Milling Spread","SPDINTER":"Inter-Market","GRAIN":"Grain","RATIO":"Ratio","COT":"COT","BNDS":"Bonds","FX":"Currency","NRG":"Energy","METL":"Metal","IDX":"Index","FIN":"Stock","MISC":""},"fallbackGroup":"other","holidays":["2026-01-01","2026-01-19","2026-02-16","2026-04-03","2026-05-25","2026-06-19","2026-07-03","2026-09-07","2026-11-26","2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-03-26","2027-05-31","2027-06-18","2027-07-05","2027-09-06","2027-11-25","2027-12-24"],"relLabel":"Timeframe","defaultSize":"m","searchHint":"Search: Deere, rail, fertilizer, ADM...","joinUrl":"","joinText":"Become a member","tickers":{"MBAG":["MarketBullets Ag Composite","mbidx","Every segment below, rolled into one index.","MBAG"],"MBFERT":["Fertilizer Index","mbidx","Fertilizer makers in one line.","MBFERT"],"MBEQUIP":["Equipment Index","mbidx","Equipment makers in one line.","MBEQUIP"],"MBSEED":["Seed & Chem Index","mbidx","Seed and crop protection in one line.","MBSEED"],"MBGRAIN":["Grain Handlers Index","mbidx","Grain merchants and processors in one line.","MBGRAIN"],"MBLAND":["Farmland & Lending Index","mbidx","Farmland and farm credit in one line.","MBLAND"],"MBRAIL":["Rail Index","mbidx","Grain-hauling railroads in one line.","MBRAIL"],"NTR":["Nutrien","fert","World's largest potash producer and a major farm retailer.","NTR"],"CF":["CF Industries","fert","Nitrogen maker; margins swing with natural gas.","CF"],"MOS":["Mosaic","fert","Phosphate and potash; a read on fertilizer affordability.","MOS"],"YAR":["Yara International","fert","European nitrogen leader, priced off European gas.","YAR"],"ICL":["ICL Group","fert","Potash and specialty nutrients from the Dead Sea.","ICL"],"DE":["John Deere","equip","Farm income barometer: growers buy green when wheat pays.","DE"],"CAT":["Caterpillar","equip","Heavy equipment and engines; a read on global building and mining.","CAT"],"CNH":["CNH Industrial","equip","Case IH and New Holland; the other big tractor maker.","CNH"],"AGCO":["AGCO","equip","Fendt, Massey Ferguson and Precision Planting.","AGCO"],"LNN":["Lindsay","equip","Center-pivot irrigation; follows dryland stress and water costs.","LNN"],"TITN":["Titan Machinery","equip","Case IH dealer network across the Northern Plains.","TITN"],"CTVA":["Corteva","seed","Pioneer seed and crop protection.","CTVA"],"BAYN":["Bayer","seed","Seed and crop science; glyphosate litigation is a wild card.","BAYN"],"FMC":["FMC","seed","Insecticides and herbicides.","FMC"],"BAS":["BASF","seed","Chemical giant with a large crop protection arm.","BAS"],"ADM":["Archer-Daniels-Midland","grain","Buys and processes grain worldwide; crush and merchandising margins.","ADM"],"BG":["Bunge Global","grain","Origination and export giant; global grain flow in one ticker.","BG"],"ANDE":["The Andersons","grain","Midwest elevators, rail cars and ethanol.","ANDE"],"CHSCP":["CHS Inc. (Preferred)","grain","The largest farmer-owned co-op in the US; elevators, agronomy and energy.","CHSCP"],"AGM":["Farmer Mac","land","Secondary market for farm and ranch loans.","AGM"],"FPI":["Farmland Partners","land","Owns and leases farmland; follows land values and rents.","FPI"],"LAND":["Gladstone Land","land","Farmland landlord, mostly specialty crops.","LAND"],"UNP":["Union Pacific","rail","Western rail; moves grain to the Pacific Northwest and the Gulf.","UNP"],"CP":["Canadian Pacific Kansas City","rail","Prairie grain to Vancouver and the Gulf.","CPKC"],"CNI":["Canadian National","rail","Canadian grain to port.","CNI"],"CSX":["CSX","rail","Eastern rail; Midwest grain to the Atlantic.","CSX"],"BRKB":["Berkshire Hathaway (BNSF)","rail","Owner of BNSF, the biggest US grain hauler.","BRK.B"],"WEAT":["Teucrium Wheat Fund","fund","Holds Chicago wheat futures; how investors buy wheat through a stock account.","WEAT"],"HD":["Home Depot","gauge","Consumer and housing strength; not an ag stock.","HD"]},"mode":"equities","rootId":"mbg-equities","dir":"charts/","tickerOrder":["MBAG","MBFERT","MBEQUIP","MBSEED","MBGRAIN","MBLAND","MBRAIL","NTR","CF","MOS","YAR","ICL","DE","CAT","CNH","AGCO","LNN","TITN","CTVA","BAYN","FMC","BAS","ADM","BG","ANDE","CHSCP","AGM","FPI","LAND","UNP","CP","CNI","CSX","BRKB","WEAT","HD"],"eyebrow":"MarketBullets \u00b7 Ag Equities","title":"Ag Equities","sub":"The companies that supply, buy, haul and finance the wheat crop, grouped by the part of farm country they work in. Click any chart to enlarge it and page through the rest.","foot":"MarketBullets LLC \u00b7 For information only, not investment advice"};
+  CFG.exclude = /(^wht-|dailytest|^\.)/i;
+  var root = document.getElementById(CFG.rootId);
+  if (!root || root.getAttribute("data-ready")) return;
+  root.setAttribute("data-ready", "1");
+
+  var REPO = "MARKETBULLETSLLC/WEBSITECHARTS";
+  var RAW = "https://raw.githubusercontent.com/" + REPO + "/main/";
+  var API = "https://api.github.com/repos/" + REPO + "/";
+  var TFNAME = { "30Min": "30-Min", D: "Daily", Dhisto: "Daily", W: "Weekly", M: "Monthly", Q: "Quarterly", A: "Annual" };
+  var TFORDER = ["30-Min", "Daily", "Weekly", "Monthly", "Quarterly", "Annual"];
+  var BUCKET = Math.floor(Date.now() / 900000); // 15-minute cache buster when no file version is known
+  var R = function (k) { return root.querySelector('[data-r="' + k + '"]'); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(CFG.rootId + ":" + k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(CFG.rootId + ":" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  // ---------- small helpers ----------
+  function getJSON(url, cacheKey, maxAgeMs) {
+    try {
+      var c = JSON.parse(sessionStorage.getItem("mbg:" + cacheKey) || "null");
+      if (c && Date.now() - c.t < maxAgeMs) return Promise.resolve(c.d);
+    } catch (e) {}
+    return fetch(url, { headers: { Accept: "application/vnd.github+json" } }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      try { sessionStorage.setItem("mbg:" + cacheKey, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+      return d;
+    });
+  }
+  var PT = "America/Los_Angeles";
+  function fmtStamp(d) {
+    var now = new Date();
+    var day = d.toLocaleDateString("en-US", { timeZone: PT, month: "short", day: "numeric" });
+    var today = now.toLocaleDateString("en-US", { timeZone: PT, month: "short", day: "numeric" });
+    var yest = new Date(now.getTime() - 864e5).toLocaleDateString("en-US", { timeZone: PT, month: "short", day: "numeric" });
+    var time = d.toLocaleTimeString("en-US", { timeZone: PT, hour: "numeric", minute: "2-digit" });
+    if (day === today) return "today " + time + " PT";
+    if (day === yest) return "yesterday " + time + " PT";
+    return day + ", " + time + " PT";
+  }
+  function fmtDay(iso, long) {
+    var p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
+    return d.toLocaleDateString("en-US", long ? { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric" } : { timeZone: "UTC", month: "short", day: "numeric" });
+  }
+
+  // ---------- turn a filename into a chart record ----------
+  function parseFile(name) {
+    var stem = name.replace(/\.png$/i, "");
+    var t = stem.split("_");
+    var last = t[t.length - 1];
+    var tf = TFNAME[last] || "";
+    var c = CFG.catalog[stem];
+    var rec = { stem: stem, file: name, tf: tf, title: "", short: tf, group: "", kw: "", series: t.slice(0, 2).join("_") };
+    if (c) {
+      rec.title = c[0]; rec.group = c[1]; rec.tf = c[2] || rec.tf; rec.short = c[3] || rec.tf; rec.kw = c[4] || ""; rec.series = c[5] || rec.series;
+    } else {
+      rec.group = CFG.prefixGroup[t[0] + "_" + t[1]] || CFG.prefixGroup[t[0]] || CFG.fallbackGroup;
+      rec.title = (CFG.prefixName[t[0] + "_" + t[1]] ? CFG.prefixName[t[0] + "_" + t[1]] + " " + t.slice(2, tf ? -1 : undefined).join(" ") : (CFG.prefixName[t[0]] || t[0]) + " " + t.slice(1, tf ? -1 : undefined).join(" ")) + (tf ? " \u00b7 " + tf : "");
+      rec.short = tf || t.slice(-2).join(" ");
+      if (t[0] === "FIN" && CFG.tickers) { // FIN_ADM_D or FIN_D_ADM
+        var tfk = TFNAME[t[1]] ? t[1] : t[2], tk = TFNAME[t[1]] ? t[2] : t[1], inf = CFG.tickers[tk];
+        rec.tf = TFNAME[tfk] || ""; rec.short = (inf && inf[3]) || tk; rec.series = "FIN"; rec.kw = "stock equity " + tk;
+        rec.title = (inf ? inf[0] + " (" + ((inf[3]) || tk) + ")" : tk) + (rec.tf ? " " + rec.tf : "");
+      }
+    }
+    return rec;
+  }
+
+  // ---------- state ----------
+  var S = {
+    items: [],          // all chart records
+    view: [],           // records currently shown, in order (drives the viewer)
+    group: store.get("group") || "all",
+    tf: store.get("tf") || "all",
+    q: "",
+    size: store.get("size") || CFG.defaultSize || "m",
+    upd: {},            // stem -> Date of last update
+    ver: {},            // file -> version string for cache busting
+    delayDate: null,
+    missing: {},
+    names: []
+  };
+
+  // ---------- header ----------
+  R("eyebrow").textContent = CFG.eyebrow;
+  R("title").textContent = CFG.title;
+  R("sub").textContent = CFG.sub;
+  R("search").placeholder = CFG.searchHint;
+  R("foot").innerHTML = esc(CFG.foot);
+  if (CFG.key && CFG.key.length) {
+    R("key").innerHTML = CFG.key.map(function (k) { return "<span><b>" + esc(k[0]) + "</b> = " + esc(k[1]) + "</span>"; }).join("");
+  }
+
+  function setSize(v) {
+    S.size = v; root.setAttribute("data-size", v); store.set("size", v);
+    [].forEach.call(R("size").children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v)); });
+  }
+  setSize(S.size);
+  R("size").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setSize(b.getAttribute("data-v")); });
+
+  // keep the sticky toolbar below a fixed Squarespace header
+  function stickyOffset() {
+    var h = document.getElementById("header") || document.querySelector("header");
+    var top = 0;
+    if (h) { var cs = getComputedStyle(h); if (cs.position === "fixed" || cs.position === "sticky") top = Math.max(0, h.getBoundingClientRect().bottom); }
+    root.style.setProperty("--mbg-top", top + "px");
+  }
+  stickyOffset(); window.addEventListener("resize", stickyOffset);
+  setTimeout(stickyOffset, 1200);
+
+  // ---------- filtering ----------
+  function matches(it) {
+    if (S.group !== "all" && it.group !== S.group) return false;
+    if (S.tf !== "all" && it.tf !== S.tf) return false;
+    if (S.q) {
+      var hay = (it.title + " " + it.stem + " " + it.kw + " " + it.tf + " " + (groupById[it.group] || {}).label).toLowerCase();
+      var words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;
+    }
+    return true;
+  }
+
+  var missTimer;
+  function tickerPool() { var seen = {}; return S.items.filter(function (it) { if (seen[it.ticker]) return false; return (seen[it.ticker] = true); }); }
+  var groupById = {};
+  CFG.groups.forEach(function (g) { groupById[g.id] = g; });
+
+  function imgSrc(it) {
+    var v = S.ver[it.file] || ("b" + BUCKET);
+    return RAW + CFG.dir + it.file + "?v=" + v;
+  }
+
+  function cardHTML(it, i) {
+    var stamp = "";
+    if (CFG.mode === "delayed") stamp = "";
+    else if (S.upd[it.stem]) stamp = "Updated " + fmtStamp(S.upd[it.stem]);
+    var fresh = CFG.mode !== "delayed" && S.upd[it.stem] && (Date.now() - S.upd[it.stem].getTime() < 18 * 36e5);
+    var name = it.ticker ? '<span class="mbg-tick">' + esc(it.ticker) + "</span>" + esc(it.company) : esc(it.title);
+    return '<button type="button" class="mbg-card" data-i="' + i + '" aria-label="Open ' + esc(it.title) + '">' +
+      '<span class="mbg-th"><img loading="lazy" decoding="async" alt="' + esc(it.title) + ' chart" src="' + imgSrc(it) + '">' +
+      (CFG.mode === "delayed" ? '<span class="mbg-ribbon">10-day delay</span>' : "") +
+      (fresh ? '<span class="mbg-new">NEW</span>' : "") + "</span>" +
+      '<span class="mbg-cap"><span class="mbg-ct"><span class="mbg-name">' + name + '</span><span class="mbg-tf">' + esc(it.tfLabel || it.tf || "Chart") + "</span></span>" +
+      (it.why ? '<span class="mbg-why">' + esc(it.why) + "</span>" : "") +
+      (stamp ? '<span class="mbg-upd">' + esc(stamp) + "</span>" : "") + "</span></button>";
+  }
+
+  function render() {
+    var view = CFG.mode === "equities" ? equityView() : S.items.filter(matches);
+    S.view = view;
+    var body = R("body"), html = "", idx = 0;
+    if (!view.length) {
+      body.innerHTML = '<div class="mbg-empty">No charts match' + (S.q ? " &ldquo;" + esc(S.q) + "&rdquo;" : " these filters") + '. <button type="button" data-act="reset">Show all charts</button></div>';
+    } else {
+      var lastPillar = null;
+      CFG.groups.forEach(function (g) {
+        var list = view.filter(function (it) { return it.group === g.id; });
+        if (!list.length) return;
+        if (g.pillar && g.pillar !== lastPillar && (S.group === "all")) { html += '<div class="mbg-pillar">' + esc(g.pillar) + "</div>"; lastPillar = g.pillar; }
+        html += '<section class="mbg-sec"><h3>' + esc(g.label) + " <small>" + list.length + (list.length === 1 ? " chart" : " charts") + "</small></h3>" +
+          (g.blurb ? '<p class="mbg-blurb">' + esc(g.blurb) + "</p>" : "") + '<div class="mbg-grid">';
+        list.forEach(function (it) { it._i = idx; html += cardHTML(it, idx); idx++; });
+        html += "</div></section>";
+      });
+      // keep S.view in the on-screen order so the viewer pages in the same order
+      S.view = []; CFG.groups.forEach(function (g) { view.forEach(function (it) { if (it.group === g.id) S.view.push(it); }); });
+      body.innerHTML = html;
+      [].forEach.call(body.querySelectorAll(".mbg-th img"), function (img) {
+        if (img.complete && img.naturalWidth) img.classList.add("ok");
+        img.addEventListener("load", function () { img.classList.add("ok"); });
+        img.addEventListener("error", function () {
+          // a chart that is not posted yet: drop it instead of showing a broken image
+          var card = img.closest(".mbg-card"); if (!card) return;
+          card.style.display = "none";
+          var it = S.view[+card.getAttribute("data-i")]; if (!it) return;
+          S.missing[it.file] = 1;
+          clearTimeout(missTimer);
+          missTimer = setTimeout(function () { if (lb.classList.contains("open")) return; setItems(S.names); buildChips(); render(); headerMeta(); }, 500);
+        });
+      });
+    }
+    var total = CFG.mode === "equities" ? tickerPool().length : S.items.length;
+    var noun = CFG.mode === "equities" ? "companies" : "charts";
+    R("status").textContent = view.length === total ? "Showing all " + total + " " + noun : "Showing " + view.length + " of " + total + " " + noun;
+    if (S.q) R("status").textContent += " for \u201c" + S.q + "\u201d";
+    R("searchwrap").classList.toggle("has", !!S.q);
+  }
+
+  // ---------- chips ----------
+  function buildChips() {
+    var counts = {}, tfs = {};
+    var pool = CFG.mode === "equities" ? tickerPool() : S.items;
+    pool.forEach(function (it) { counts[it.group] = (counts[it.group] || 0) + 1; });
+    S.items.forEach(function (it) { if (it.tf) tfs[it.tf] = 1; });
+    if (S.group !== "all" && !counts[S.group]) S.group = "all";
+    var h = '<div class="mbg-grp"><button type="button" class="mbg-chip" data-g="all" aria-pressed="' + (S.group === "all") + '">All<small>' + pool.length + "</small></button></div>";
+    var byPillar = [], seen = {};
+    CFG.groups.forEach(function (g) {
+      if (!counts[g.id]) return;
+      var p = g.pillar || "";
+      if (!seen[p]) { seen[p] = []; byPillar.push(p); }
+      seen[p].push(g);
+    });
+    byPillar.forEach(function (p) {
+      h += '<div class="mbg-grp">' + (p && byPillar.length > 1 ? '<span class="mbg-lbl">' + esc(p) + "</span>" : "");
+      seen[p].forEach(function (g) {
+        h += '<button type="button" class="mbg-chip" data-g="' + g.id + '" aria-pressed="' + (S.group === g.id) + '">' + esc(g.chip || g.label) + "<small>" + counts[g.id] + "</small></button>";
+      });
+      h += "</div>";
+    });
+    R("chips").innerHTML = h;
+    var list = TFORDER.filter(function (t) { return tfs[t]; });
+    if (S.tf !== "all" && !tfs[S.tf]) S.tf = CFG.mode === "equities" ? list[0] : "all";
+    if (list.length < 2) { R("tfrow").style.display = "none"; return; }
+    var opts = CFG.mode === "equities" ? list : ["all"].concat(list);
+    if (CFG.mode === "equities" && S.tf === "all") S.tf = list[0];
+    R("tf").innerHTML = opts.map(function (t) { return '<button type="button" data-tf="' + t + '" aria-pressed="' + (S.tf === t) + '">' + (t === "all" ? "All" : t) + "</button>"; }).join("");
+  }
+  function pressAll(container, attr, val) {
+    [].forEach.call(container.querySelectorAll("[" + attr + "]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === val)); });
+  }
+  R("chips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-g]"); if (!b) return;
+    S.group = b.getAttribute("data-g"); store.set("group", S.group); pressAll(R("chips"), "data-g", S.group); render();
+  });
+  R("tf").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tf]"); if (!b) return;
+    S.tf = b.getAttribute("data-tf"); store.set("tf", S.tf); pressAll(R("tf"), "data-tf", S.tf); render();
+  });
+  var qTimer;
+  R("search").addEventListener("input", function () {
+    clearTimeout(qTimer); var v = this.value.trim();
+    qTimer = setTimeout(function () { S.q = v; render(); }, 120);
+  });
+  R("search").addEventListener("keydown", function (e) { if (e.key === "Escape") { this.value = ""; S.q = ""; render(); } });
+  R("clear").addEventListener("click", function () { R("search").value = ""; S.q = ""; render(); R("search").focus(); });
+  root.addEventListener("click", function (e) {
+    if (e.target.closest('[data-act="reset"]')) { S.group = "all"; S.q = ""; R("search").value = ""; if (CFG.mode !== "equities") S.tf = "all"; buildChips(); render(); return; }
+    if (e.target.closest('[data-act="key"]')) { R("key").classList.toggle("open"); return; }
+    var card = e.target.closest(".mbg-card"); if (card) openViewer(+card.getAttribute("data-i"));
+  });
+
+  // ---------- equities ----------
+  function equityView() {
+    // one card per ticker, showing the chosen timeframe (or the closest one that exists)
+    var byTicker = {}, out = [];
+    S.items.forEach(function (it) { (byTicker[it.ticker] = byTicker[it.ticker] || []).push(it); });
+    Object.keys(byTicker).forEach(function (tk) {
+      var set = byTicker[tk];
+      var pick = set.filter(function (it) { return it.tf === S.tf; })[0] || set.slice().sort(function (a, b) { return TFORDER.indexOf(a.tf) - TFORDER.indexOf(b.tf); })[0];
+      if (matches2(pick)) out.push(pick);
+    });
+    return out.sort(function (a, b) { return a.order - b.order; });
+  }
+  function matches2(it) {
+    if (S.group !== "all" && it.group !== S.group) return false;
+    if (!S.q) return true;
+    var hay = (it.ticker + " " + it.company + " " + it.why + " " + (groupById[it.group] || {}).label).toLowerCase();
+    return S.q.toLowerCase().split(/\s+/).filter(Boolean).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function toEquity(rec) {
+    var t = rec.stem.split("_"); // FIN_ADM_D (repo today) or FIN_D_ADM (planned naming)
+    var a = t[1] || "", b = t[2] || "";
+    var tfKey = /^(D|W|M)$/.test(a) ? a : b, tk = /^(D|W|M)$/.test(a) ? b : a;
+    var info = CFG.tickers[tk] || null;
+    rec.ticker = info && info[3] ? info[3] : tk;
+    rec.company = info ? info[0] : tk;
+    rec.group = info ? info[1] : CFG.fallbackGroup;
+    rec.why = info ? info[2] : "";
+    rec.tf = TFNAME[tfKey] || rec.tf; rec.short = rec.tf;
+    rec.title = rec.company + " (" + rec.ticker + ") \u00b7 " + rec.tf;
+    rec.series = "FIN_" + tk;
+    rec.order = (info ? CFG.tickerOrder.indexOf(tk) : 999);
+    rec.isPrimary = true;
+    return rec;
+  }
+
+  // ---------- viewer ----------
+  var lb = document.createElement("div");
+  lb.className = "mbg-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Chart viewer");
+  lb.innerHTML =
+    '<div class="mbg-lb-top"><div class="mbg-lb-titles"><div class="mbg-lb-t"></div><div class="mbg-lb-s"></div></div>' +
+    '<span class="mbg-lb-count"></span><button type="button" class="mbg-lb-x" aria-label="Close (Esc)">&times;</button></div>' +
+    '<div class="mbg-lb-stage"><button type="button" class="mbg-lb-nav mbg-lb-prev" aria-label="Previous chart">&#8249;</button>' +
+    '<div class="mbg-lb-scroll"><img class="mbg-lb-img" alt=""></div>' +
+    '<button type="button" class="mbg-lb-nav mbg-lb-next" aria-label="Next chart">&#8250;</button></div>' +
+    '<div class="mbg-lb-rot">Turn your phone sideways for a bigger chart, or tap it to zoom.</div>' +
+    '<div class="mbg-lb-bot"><p class="mbg-lb-why"></p><div class="mbg-lb-rel"></div><div class="mbg-lb-acts">' +
+    '<span class="mbg-lb-help">&larr; &rarr; to page &middot; click chart to zoom &middot; Esc to close</span>' +
+    '<button type="button" class="mbg-lb-act" data-a="zoom">Zoom</button>' +
+    '<a class="mbg-lb-act" data-a="full" target="_blank" rel="noopener">Full size &#8599;</a>' +
+    '<button type="button" class="mbg-lb-act" data-a="link">Copy link</button></div></div>';
+  document.body.appendChild(lb); // on <body> so Squarespace containers can't clip it
+  var Q = function (s) { return lb.querySelector(s); };
+  var cur = -1, lastFocus = null, prevOverflow = "";
+
+  function relatedOf(it) {
+    var pool = CFG.mode === "equities" ? S.items : S.items;
+    return pool.filter(function (x) { return x.series === it.series && x.group === it.group; })
+      .sort(function (a, b) { return CFG.mode === "equities" ? TFORDER.indexOf(a.tf) - TFORDER.indexOf(b.tf) : S.items.indexOf(a) - S.items.indexOf(b); });
+  }
+  function show(it) {
+    var img = Q(".mbg-lb-img");
+    lb.classList.remove("zoom"); Q('[data-a="zoom"]').textContent = "Zoom";
+    img.src = imgSrc(it); img.alt = it.title + " chart";
+    Q(".mbg-lb-t").textContent = it.title;
+    var sub = [(groupById[it.group] || {}).label, it.tf];
+    if (CFG.mode === "delayed") sub.push("10 trading days delayed" + (S.delayDate ? ", cutoff " + fmtDay(S.delayDate, true) : ""));
+    else if (S.upd[it.stem]) sub.push("Updated " + fmtStamp(S.upd[it.stem]));
+    Q(".mbg-lb-s").textContent = sub.filter(Boolean).join("  \u00b7  ");
+    Q(".mbg-lb-why").textContent = it.why || "";
+    Q(".mbg-lb-count").textContent = (S.view.indexOf(it) + 1) + " of " + S.view.length;
+    Q('[data-a="full"]').href = imgSrc(it);
+    var rel = relatedOf(it);
+    Q(".mbg-lb-rel").innerHTML = rel.length > 1 ? "<span>" + esc(CFG.relLabel) + "</span>" + rel.map(function (x) {
+      return '<button type="button" data-stem="' + esc(x.stem) + '" aria-current="' + (x === it) + '">' + esc(x.short || x.tf) + "</button>";
+    }).join("") : "";
+    try { history.replaceState(null, "", location.pathname + location.search + "#chart=" + it.stem); } catch (e) {}
+    // warm the neighbours so paging feels instant
+    [S.view[cur + 1], S.view[cur - 1]].forEach(function (n) { if (n) { var p = new Image(); p.src = imgSrc(n); } });
+  }
+  function openViewer(i) {
+    if (!S.view[i]) return;
+    cur = i; lastFocus = document.activeElement;
+    show(S.view[cur]);
+    if (!lb.classList.contains("open")) { prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden"; }
+    lb.classList.add("open");
+    Q(".mbg-lb-x").focus();
+  }
+  function openStem(stem) {
+    var i = -1;
+    S.view.forEach(function (it, k) { if (it.stem === stem) i = k; });
+    if (i >= 0) return openViewer(i);
+    var it = S.items.filter(function (x) { return x.stem === stem; })[0];
+    if (!it) return;
+    if (lb.classList.contains("open")) { show(it); return; } // a related chart outside the current filter
+    S.group = "all"; S.q = ""; R("search").value = ""; if (CFG.mode !== "equities") S.tf = "all"; else S.tf = it.tf;
+    buildChips(); render();
+    S.view.forEach(function (x, k) { if (x.stem === stem) i = k; });
+    if (i >= 0) openViewer(i);
+  }
+  function closeViewer() {
+    lb.classList.remove("open", "zoom");
+    document.documentElement.style.overflow = prevOverflow;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function step(d) {
+    if (!S.view.length) return;
+    cur = (cur + d + S.view.length) % S.view.length; show(S.view[cur]);
+  }
+  function toggleZoom() {
+    var on = lb.classList.toggle("zoom");
+    Q('[data-a="zoom"]').textContent = on ? "Fit to screen" : "Zoom";
+    var img = Q(".mbg-lb-img");
+    if (on) { img.style.width = Math.max(img.naturalWidth || 1876, window.innerWidth * 1.4) + "px"; var sc = Q(".mbg-lb-scroll"); sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) * 0.6; }
+    else img.style.width = "";
+  }
+  Q(".mbg-lb-x").addEventListener("click", closeViewer);
+  Q(".mbg-lb-prev").addEventListener("click", function () { step(-1); });
+  Q(".mbg-lb-next").addEventListener("click", function () { step(1); });
+  Q(".mbg-lb-img").addEventListener("click", toggleZoom);
+  Q('[data-a="zoom"]').addEventListener("click", toggleZoom);
+  Q('[data-a="link"]').addEventListener("click", function () {
+    var b = this, url = location.href;
+    var done = function () { b.textContent = "Link copied"; setTimeout(function () { b.textContent = "Copy link"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt("Copy this link:", url); });
+    else prompt("Copy this link:", url);
+  });
+  Q(".mbg-lb-rel").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-stem]"); if (!b) return;
+    var stem = b.getAttribute("data-stem"), k = -1;
+    S.view.forEach(function (x, j) { if (x.stem === stem) k = j; });
+    if (k >= 0) { cur = k; show(S.view[k]); } else openStem(stem);
+  });
+  Q(".mbg-lb-stage").addEventListener("click", function (e) { if (e.target === this && !lb.classList.contains("zoom")) closeViewer(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); closeViewer(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    else if (e.key === "Tab") { // keep focus inside the viewer
+      var f = [].filter.call(lb.querySelectorAll("button,a[href]"), function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  var tx = null, ty = 0;
+  lb.addEventListener("touchstart", function (e) { if (e.touches.length === 1 && !lb.classList.contains("zoom")) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // ---------- load ----------
+  function setItems(names) {
+    S.names = names;
+    var recs = names.map(parseFile).filter(function (r) { return !CFG.exclude.test(r.stem) && !S.missing[r.file]; });
+    if (CFG.mode === "equities") recs = recs.filter(function (r) { return /^FIN_/.test(r.stem); }).map(toEquity);
+    else recs = recs.filter(function (r) { return groupById[r.group]; });
+    // catalog order first, then anything new in folder order
+    var order = Object.keys(CFG.catalog);
+    recs.sort(function (a, b) {
+      var ia = order.indexOf(a.stem), ib = order.indexOf(b.stem);
+      return (ia < 0 ? 1e4 : ia) - (ib < 0 ? 1e4 : ib) || (a.stem < b.stem ? -1 : 1);
+    });
+    S.items = recs;
+    if (CFG.mode === "equities" && S.tf === "all") S.tf = "Daily";
+  }
+  function headerMeta() {
+    var n = CFG.mode === "equities" ? Object.keys(S.items.reduce(function (o, it) { o[it.ticker] = 1; return o; }, {})).length : S.items.length;
+    var bits = ["<span><b>" + n + "</b> " + (CFG.mode === "equities" ? "companies" : "charts") + "</span>"];
+    if (CFG.mode === "delayed") bits.push("<span>Delayed 10 trading days" + (S.delayDate ? ", cutoff <b>" + esc(fmtDay(S.delayDate, true)) + "</b>" : "") + "</span>");
+    else {
+      var newest = null; S.items.forEach(function (it) { var u = S.upd[it.stem]; if (u && (!newest || u > newest)) newest = u; });
+      if (newest) bits.push("<span>Last update <b>" + esc(fmtStamp(newest)) + "</b></span>");
+    }
+    bits.push('<span class="mbg-hint">Click a chart to enlarge &middot; &larr; &rarr; to page through</span>');
+    if (CFG.key && CFG.key.length) bits.push('<button type="button" class="mbg-keybtn" data-act="key">What do SRW, HRW, HRS and Paris mean?</button>');
+    R("meta").innerHTML = bits.join("");
+    if (CFG.mode === "delayed") {
+      var n2 = R("notice"); n2.hidden = false;
+      n2.innerHTML = esc(CFG.noticeLead) + (S.delayDate ? " " + esc(CFG.noticeCut) + " <b>" + esc(fmtDay(S.delayDate, true)) + "</b>." : "") + " " + esc(CFG.noticeTail)
+      if (CFG.joinUrl) n2.innerHTML += ' <a class="mbg-join" href="' + esc(CFG.joinUrl) + '">' + esc(CFG.joinText) + " &rarr;</a>";
+    }
+  }
+
+  function start(names) {
+    setItems(names);
+    buildChips(); render(); headerMeta();
+    var m = /#chart=([A-Za-z0-9_\-]+)/.exec(location.hash);
+    if (m) openStem(m[1]);
+  }
+
+  var listUrl = API + "contents/charts" + (CFG.mode === "delayed" ? "/10daydelay" : "");
+  var listing = getJSON(listUrl, "list:" + CFG.mode, 10 * 6e4).then(function (arr) {
+    var names = [];
+    arr.forEach(function (f) {
+      if (f.type !== "file" || !/\.png$/i.test(f.name)) return;
+      var live = CFG.mode === "delayed" ? f.name.replace(/OLD\.png$/i, ".png") : f.name;
+      if (CFG.mode === "delayed" && live === f.name) return;
+      S.ver[live] = f.sha.slice(0, 10);
+      names.push(live);
+    });
+    if (CFG.mode === "delayed") {
+      // only show delayed copies of charts that are still in the live set
+      var known = Object.keys(CFG.catalog);
+      names = names.filter(function (n) { return known.indexOf(n.replace(/\.png$/i, "")) >= 0; });
+    }
+    if (!names.length) throw new Error("empty");
+    return names;
+  }).catch(function () {
+    return Object.keys(CFG.catalog).map(function (s) { return s + ".png"; }); // GitHub API busy: use the built-in list
+  });
+
+  var extra;
+  if (CFG.mode === "delayed") {
+    extra = getJSON(API + "commits?path=charts/10daydelay&per_page=1", "delaydate", 30 * 6e4).then(function (arr) {
+      var m = /from (\d{4}-\d{2}-\d{2})/.exec((arr[0] && arr[0].commit.message) || "");
+      if (m) S.delayDate = m[1];
+    }).catch(function () {
+      return fetch(RAW + "charts/10daydelay/.last_updated?v=" + BUCKET).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+        var d = (t || "").trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) S.delayDate = tradingDaysBack(d, 10);
+      }).catch(function () {});
+    });
+  } else {
+    extra = getJSON(API + "commits?path=charts&per_page=100", "commits", 10 * 6e4).then(function (arr) {
+      arr.forEach(function (c) {
+        var m = /([A-Za-z0-9_\-]+)\.png/.exec(c.commit.message || "");
+        if (!m || /OLD$/.test(m[1])) return;
+        if (!S.upd[m[1]]) S.upd[m[1]] = new Date(c.commit.committer.date);
+      });
+    }).catch(function () {});
+  }
+  function tradingDaysBack(iso, n) {
+    var H = CFG.holidays, p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    while (n > 0) {
+      d.setUTCDate(d.getUTCDate() - 1);
+      var s = d.toISOString().slice(0, 10), wd = d.getUTCDay();
+      if (wd !== 0 && wd !== 6 && H.indexOf(s) < 0) n--;
+    }
+    return d.toISOString().slice(0, 10);
+  }
+
+  // draw right away from the built-in list, then refresh with the live folder and dates
+  start(Object.keys(CFG.catalog).map(function (s) { return s + ".png"; }));
+  Promise.all([listing, extra]).then(function (r) {
+    var openStemNow = lb.classList.contains("open") && S.view[cur] ? S.view[cur].stem : null;
+    setItems(r[0]); buildChips(); render(); headerMeta();
+    if (openStemNow) { S.view.forEach(function (x, k) { if (x.stem === openStemNow) cur = k; }); if (S.view[cur]) show(S.view[cur]); }
+    else { var m2 = /#chart=([A-Za-z0-9_\-]+)/.exec(location.hash); if (m2) openStem(m2[1]); }
+  });
+})();
+</script>
