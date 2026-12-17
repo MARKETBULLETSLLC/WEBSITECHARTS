@@ -108,6 +108,20 @@ body{background:var(--soil);color:var(--wheat-pal);font-family:var(--body);font-
 }
 
 /* ════════════════════════════════════════════════════
+   DOWNLOAD BUTTON (Class 9: downloadable publication) · Dec 17 2026
+   From download-button-snippet part A. The snippet's tokens are
+   mapped onto this page's palette on .mbd-dlbar itself.
+════════════════════════════════════════════════════ */
+.mbd-dlbar{--bg:var(--soil);--line2:var(--border-lt);--ink:#1F180F;--wheat2:#C8960A;--mute:#6E5F47;--pad:28px;max-width:1440px;margin:0 auto;}
+.mbd-dlbar{background:var(--bg);border-bottom:1px solid var(--line2);padding:14px var(--pad);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.mbd-dlbtn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#F5E6C0!important;border:1px solid var(--wheat2);border-radius:3px;padding:11px 22px;font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;box-shadow:var(--shadow);transition:background .15s,color .15s}
+.mbd-dlbtn:hover,.mbd-dlbtn:focus-visible{background:#3A2E1C;color:var(--gold)!important}
+.mbd-dlbtn svg{flex:0 0 18px;width:18px;height:18px}
+.mbd-dlbtn .pdf{font-size:11.5px;background:var(--wheat2);color:var(--ink);padding:2px 6px;border-radius:2px;letter-spacing:.1em}
+.mbd-dlnote{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.06em}
+@media(max-width:600px){.mbd-dlbtn{font-size:12.5px;padding:10px 14px;gap:8px}}
+
+/* ════════════════════════════════════════════════════
    COMMAND BAR  (BoR status + Prices)
 ════════════════════════════════════════════════════ */
 .command-bar{
@@ -328,6 +342,9 @@ body{background:var(--soil);color:var(--wheat-pal);font-family:var(--body);font-
 .prices-table tr:last-child td{border-bottom:none;}
 .pt-contract{font-size:13px;font-weight:600;color:var(--cream);letter-spacing:.02em;}
 .pt-exchange{font-size:9px;color:rgba(46,36,22,.62);display:block;margin-top:1px;letter-spacing:.06em;}
+/* Close-day tag on the exchange line (2026-12-17): which session each row settled */
+.pt-day{display:inline-block;margin-left:5px;padding:0 5px;border:1px solid var(--border);border-radius:2px;
+  background:var(--soil-lt);color:var(--wheat);font-weight:600;letter-spacing:.10em;line-height:1.5;}
 .pt-close{font-size:14px;font-weight:600;color:var(--wheat-lt);}
 .pt-chg.up{color:var(--up);}
 .pt-chg.dn{color:var(--dn);}
@@ -339,6 +356,9 @@ body{background:var(--soil);color:var(--wheat-pal);font-family:var(--body);font-
   .bor-img{flex:none;min-height:0;aspect-ratio:1876/660;}  /* stacked: whole chart minus the header band */
   .prices-wrap{flex:none;padding:16px 20px;}
   .bor-bar .bor-thumb{border-bottom:none;}  /* last cell: the bar's own bottom border closes it */
+}
+@media(max-width:600px){
+  .prices-table .pt-ohl{display:none;}  /* phones: contract, close, change only (restored 2026-12-17; lost in the Dec 15 redesign) */
 }
 
 /* ════════════════════════════════════════════════════
@@ -459,6 +479,397 @@ body{background:var(--soil);color:var(--wheat-pal);font-family:var(--body);font-
   .inline-chart-thumb{width:90px;}
 }
 
+/* ════════════════════════════════════════════════════
+   BOR CHART STANDALONE
+════════════════════════════════════════════════════ */
+.bor-chart-section{
+  max-width:1440px;margin:0 auto;
+  padding:40px 48px;
+  background:var(--soil-mid);
+  border-bottom:1px solid var(--border);
+}
+.section-eyebrow{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--wheat);
+  margin-bottom:8px;
+}
+.section-heading{
+  font-family:var(--serif);
+  font-size:clamp(20px,2vw,30px);
+  color:var(--cream);
+  margin-bottom:20px;
+}
+.bor-chart-card{
+  border:1px solid rgba(200,150,10,.35);
+  border-radius:3px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:border-color .18s;
+  display:block;
+  max-width:1200px;
+  box-shadow:var(--shadow);
+}
+.bor-chart-card:hover{border-color:var(--wheat);box-shadow:var(--shadow-hov);}
+.bor-chart-card img{width:100%;height:auto;}
+.bor-chart-caption{
+  padding:10px 16px;
+  background:var(--charcoal);
+  border-top:1px solid var(--border-lt);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.bor-chart-caption-title{
+  font-family:var(--serif2);
+  font-size:14px;
+  font-weight:700;
+  color:var(--wheat-lt);
+}
+.bor-chart-caption-sub{
+  font-family:var(--mono);
+  font-size:10px;
+  color:rgba(46,36,22,.62);
+  letter-spacing:.06em;
+  margin-left:auto;
+}
+@media(max-width:700px){
+  .bor-chart-section{padding:24px 16px;}
+}
+
+/* ════════════════════════════════════════════════════
+   WHEAT GALLERY
+════════════════════════════════════════════════════ */
+.wheat-gallery-section{
+  max-width:1440px;margin:0 auto;
+  padding:40px 48px 52px;
+  background:var(--soil);
+  border-bottom:1px solid var(--border);
+}
+.exchange-block{margin-bottom:44px;}
+.exchange-block:last-child{margin-bottom:0;}
+.exchange-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border-lt);
+}
+.exchange-badge{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.10em;
+  background:var(--charcoal);
+  border:1px solid var(--border);
+  color:var(--wheat);
+  padding:3px 9px;
+  border-radius:2px;
+  white-space:nowrap;
+}
+.exchange-name{
+  font-family:var(--serif2);
+  font-size:18px;
+  font-weight:700;
+  color:var(--cream);
+}
+.exchange-contract{
+  font-family:var(--mono);
+  font-size:10px;
+  color:rgba(46,36,22,.6);
+  letter-spacing:.06em;
+  margin-left:auto;
+}
+/* Gallery grids */
+.gallery-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.gallery-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+/* Chart card (reusable) */
+.chart-card{
+  background:var(--soil-lt);
+  border:1px solid var(--border-lt);
+  border-radius:3px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:border-color .18s,transform .18s,box-shadow .18s;
+  box-shadow:var(--shadow);
+}
+.chart-card:hover{border-color:var(--border);transform:translateY(-2px);box-shadow:var(--shadow-hov);}
+.chart-card img{width:100%;height:auto;display:block;}
+.chart-card-cap{
+  padding:8px 12px 9px;
+  border-top:1px solid var(--border-lt);
+  background:var(--charcoal);
+}
+.chart-card-title{
+  font-size:12px;
+  font-weight:bold;
+  color:var(--wheat-pal);
+  line-height:1.3;
+}
+.chart-card-sub{
+  font-family:var(--mono);
+  font-size:10px;
+  color:rgba(46,36,22,.62);
+  margin-top:2px;
+  letter-spacing:.04em;
+}
+/* Coming-soon placeholder */
+.chart-card.no-image{
+  background:var(--charcoal);
+  border-style:dashed;
+  border-color:rgba(138,100,0,.30);
+  display:flex;
+  flex-direction:column;
+  min-height:200px;
+}
+.chart-card.no-image .chart-no-img-inner{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:24px;
+  color:rgba(46,36,22,.45);
+}
+.chart-card.no-image .chart-no-img-inner span{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.08em;
+  text-align:center;
+}
+@media(max-width:900px){
+  .gallery-grid-2,.gallery-grid-3{grid-template-columns:repeat(2,1fr);}
+  .wheat-gallery-section{padding:28px 20px 40px;}
+}
+@media(max-width:500px){
+  .gallery-grid-2,.gallery-grid-3{grid-template-columns:1fr;}
+}
+
+/* ════════════════════════════════════════════════════
+   CHART NAVIGATOR
+════════════════════════════════════════════════════ */
+.navigator-section{
+  max-width:1440px;margin:0 auto;
+  padding:40px 48px 60px;
+  background:var(--soil-mid);
+}
+/* Category tab strip */
+.nav-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 5px;
+  margin-bottom:28px;
+}
+.nav-tab{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--wheat-pal);
+  background:var(--soil-lt);
+  border:1px solid var(--border-lt);
+  padding:7px 16px;
+  border-radius:2px;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+  white-space:nowrap;
+}
+.nav-tab:hover{
+  background:var(--charcoal);
+  border-color:var(--wheat);
+  color:var(--wheat-lt);
+}
+.nav-tab.active{
+  background:var(--cream);
+  border-color:var(--cream);
+  color:#F5E6C0;
+}
+/* Navigator panel */
+.nav-panel{display:none;}
+.nav-panel.active{display:block;}
+.nav-subgroup{margin-bottom:32px;}
+.nav-subgroup:last-child{margin-bottom:0;}
+.nav-subgroup-label{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:rgba(46,36,22,.62);
+  margin-bottom:10px;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--border-lt);
+}
+.nav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:1100px){.nav-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:760px){
+  .nav-grid{grid-template-columns:repeat(2,1fr);}
+  .navigator-section{padding:28px 16px 48px;}
+}
+@media(max-width:420px){.nav-grid{grid-template-columns:1fr;}}
+
+/* ════════════════════════════════════════════════════
+   WHEAT GALLERY CAPTIONS — headline size (2026-12-14)
+   Scoped to the Wheat Futures gallery; Navigator cards keep the small caption.
+════════════════════════════════════════════════════ */
+.wheat-gallery-section .chart-card-cap{
+  position:relative;
+  padding:11px 74px 12px 16px;
+  box-shadow:inset 3px 0 0 var(--gold);
+  transition:box-shadow .18s;
+}
+.wheat-gallery-section .chart-card:hover .chart-card-cap{box-shadow:inset 6px 0 0 var(--wheat);}
+.wheat-gallery-section .chart-card-title{
+  font-family:var(--serif2);
+  font-size:17px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--cream);
+}
+.wheat-gallery-section .chart-card-sub{
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.08em;
+  color:var(--wheat-lt);
+  margin-top:4px;
+}
+/* "⤢ VIEW" cue (Arial: Plex Mono has no arrow glyphs) */
+.wheat-gallery-section .chart-card-cap::after{
+  content:"\2922  VIEW";
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;
+  color:var(--wheat-lt);
+  opacity:0;transition:opacity .2s;
+}
+.wheat-gallery-section .chart-card:hover .chart-card-cap::after{opacity:1;}
+.wheat-gallery-section .chart-card.no-image .chart-card-cap::after{content:none;}
+@media (hover:none){ .wheat-gallery-section .chart-card-cap::after{opacity:1;} }
+@media(max-width:900px){
+  .wheat-gallery-section .chart-card-title{font-size:15px;}
+  .wheat-gallery-section .chart-card-cap{padding-right:16px;}
+  .wheat-gallery-section .chart-card-cap::after{content:none;}
+}
+
+/* ════════════════════════════════════════════════════
+   BRIEFING PEEK  (under the prices: jump to today's bullets)
+════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth;} }
+#commentary-wrap,.navigator-section,#fc-weather-panel{scroll-margin-top:72px;}
+.briefing-peek{
+  max-width:1440px;margin:0 auto;
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;
+  padding:11px 28px;
+  background:#2E2416;color:#F5E6C0;
+  border-bottom:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;letter-spacing:.10em;text-transform:uppercase;
+  transition:background .18s;
+}
+.briefing-peek:hover,.briefing-peek:focus-visible{background:#3A2E1C;}
+.briefing-peek:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;}
+.bp-label{font-weight:600;color:var(--gold);}
+.bp-head{font-family:var(--body);font-style:italic;font-size:14px;text-transform:none;letter-spacing:.01em;color:#FBF7EE;}
+.bp-count{color:rgba(245,230,192,.6);}
+.bp-go{margin-left:auto;font-weight:600;color:var(--gold);white-space:nowrap;}
+.bp-go .arr{font-family:Arial,Helvetica,sans-serif;font-weight:700;}
+@media(max-width:700px){ .briefing-peek{padding:10px 20px;} .bp-go{margin-left:0;} }
+
+/* ════════════════════════════════════════════════════
+   DASHBOARD TOOLS  (feature cards)
+════════════════════════════════════════════════════ */
+.features-section{
+  max-width:1440px;margin:0 auto;
+  padding:40px 48px 52px;
+  background:var(--soil-mid);
+  border-bottom:1px solid var(--border);
+}
+.features-section .bor-bar{border:1px solid var(--border);border-radius:3px;overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow);}
+.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.fc-card{
+  display:flex;flex-direction:column;gap:6px;
+  text-align:left;font:inherit;color:inherit;
+  padding:18px 20px 16px;
+  background:var(--soil-lt);
+  border:1px solid var(--border-lt);border-radius:3px;
+  box-shadow:var(--shadow),inset 0 3px 0 var(--gold);
+  cursor:pointer;
+  transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.fc-card.fc-live:hover,.fc-card.fc-live:focus-visible{border-color:var(--wheat);transform:translateY(-2px);box-shadow:var(--shadow-hov),inset 0 3px 0 var(--wheat);}
+.fc-card:focus-visible{outline:3px solid var(--wheat);outline-offset:2px;}
+.fc-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--wheat);}
+.fc-title{font-family:var(--serif2);font-size:20px;font-weight:700;line-height:1.2;color:var(--cream);}
+.fc-text{font-family:var(--body);font-size:14px;line-height:1.5;color:var(--buff);flex:1;}
+.fc-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:8px;padding-top:10px;border-top:1px solid var(--border-lt);
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;
+  color:rgba(46,36,22,.62);
+}
+.fc-go{color:var(--wheat-lt);white-space:nowrap;}
+.fc-go .arr{font-family:Arial,Helvetica,sans-serif;font-weight:700;}
+.fc-state.suspend{color:#1F6FBF;}
+.fc-state.execute{color:#1F8A3A;}
+.fc-soon{cursor:default;background:var(--charcoal);border-style:dashed;border-color:rgba(138,100,0,.30);box-shadow:none;}
+.fc-soon .fc-title{color:var(--parchment);}
+.fc-chip{padding:3px 8px;border:1px solid var(--border);border-radius:2px;background:var(--soil-lt);color:var(--wheat);font-size:9.5px;letter-spacing:.14em;}
+.fc-panel{margin-top:16px;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--soil);}
+.fc-panel iframe{display:block;width:100%;height:1100px;border:0;}
+@media(max-width:1000px){ .fc-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:600px){
+  .fc-grid{grid-template-columns:1fr;}
+  .features-section{padding:28px 16px 40px;}
+}
+@media (prefers-reduced-motion:reduce){ .fc-card,.briefing-peek{transition:none;} }
+
+/* ════════════════════════════════════════════════════
+   PHONE CHART LAYOUT (2026-12-17) — 760px and under only;
+   the computer layout is unchanged.
+   1. "Charts in today's report" first (built from MB_CONFIG by renderTodayCharts).
+   2. Exchange blocks and Spreads subgroups fold into tap rows (setupFolds).
+   3. Previews show the newest ~60% of each chart (price scale + latest bars);
+      a tap opens the full chart in the viewer. Same chart files and URLs.
+════════════════════════════════════════════════════ */
+.today-section{display:none;}
+.mb-fold-count{display:none;}
+@media(max-width:760px){
+  .mb-fold-count{display:inline;color:rgba(46,36,22,.55);}
+  .today-section{display:block;max-width:1440px;margin:0 auto;padding:24px 16px 28px;
+    background:var(--soil);border-bottom:1px solid var(--border);}
+  .today-section[hidden]{display:none;}
+  .today-section .section-heading{margin-bottom:6px;}
+  .today-sub{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:rgba(46,36,22,.62);margin-bottom:14px;}
+  .today-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .today-grid .chart-card-title{font-family:var(--serif2);font-size:15px;font-weight:700;color:var(--cream);}
+  /* crop frame: right edge of the chart; the BoR chart also drops its MA label band */
+  .mb-crop{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;}
+  .today-grid .mb-crop img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;
+    object-fit:cover;object-position:right center;}
+  .today-grid .mb-crop.is-bor img{top:-11%;height:111%;object-position:right bottom;}
+  .wheat-gallery-section .chart-card > img,
+  .navigator-section .chart-card > img{aspect-ratio:3/2;object-fit:cover;object-position:right center;}
+
+  /* folds */
+  .wheat-gallery-section .exchange-block{margin-bottom:10px;}
+  .mb-fold > .exchange-head,.mb-fold > .nav-subgroup-label{
+    cursor:pointer;flex-wrap:wrap;gap:6px 10px;margin-bottom:0;padding:12px 40px 12px 14px;position:relative;
+    background:var(--soil-lt);border:1px solid var(--border-lt);border-radius:3px;box-shadow:var(--shadow);
+    -webkit-tap-highlight-color:transparent;}
+  .mb-fold > .exchange-head::after,.mb-fold > .nav-subgroup-label::after{
+    content:"\25B8";position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    font-family:Arial,Helvetica,sans-serif;font-size:14px;color:var(--wheat);transition:transform .18s;}
+  .mb-fold.is-open > .exchange-head::after,.mb-fold.is-open > .nav-subgroup-label::after{transform:translateY(-50%) rotate(90deg);}
+  .mb-fold.is-open > .exchange-head,.mb-fold.is-open > .nav-subgroup-label{margin-bottom:12px;border-color:var(--border);}
+  .mb-fold > .exchange-head:focus-visible,.mb-fold > .nav-subgroup-label:focus-visible{outline:3px solid var(--wheat);outline-offset:2px;}
+  .mb-fold:not(.is-open) > :not(.exchange-head):not(.nav-subgroup-label){display:none;}
+  .mb-fold > .exchange-head .exchange-contract{margin-left:0;}
+  .mb-fold > .nav-subgroup-label{font-size:11px;color:var(--wheat-pal);}
+  .navigator-section .nav-subgroup{margin-bottom:10px;}
+}
+@media(max-width:500px){ .today-grid{grid-template-columns:1fr;} }
+@media (prefers-reduced-motion:reduce){ .mb-fold > .exchange-head::after,.mb-fold > .nav-subgroup-label::after{transition:none;} }
 
 /* ════════════════════════════════════════════════════
    LIGHTBOX
@@ -534,6 +945,32 @@ body{background:var(--soil);color:var(--wheat-pal);font-family:var(--body);font-
 .lb.is-fs .lb-img-wrap img{max-width:100vw;max-height:100vh;object-fit:contain;}
 
 /* ════════════════════════════════════════════════════
+   JEFFERSON BAND (2026-12-15) — closing quotation above the footer
+════════════════════════════════════════════════════ */
+.jefferson{
+  background:#2A1D14;
+  border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);
+  padding:72px 32px 64px;text-align:center;
+}
+.jefferson figure{max-width:860px;margin:0 auto;}
+.jefferson .orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font-size:12px;margin-bottom:30px;}
+.jefferson .orn::before,.jefferson .orn::after{content:'';width:72px;height:1px;background:rgba(212,160,81,.7);}
+.jefferson blockquote{margin:0;}
+.jefferson blockquote p{
+  font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-style:italic;font-weight:500;
+  font-size:30px;line-height:1.45;color:#F5F0E4;margin:0;text-wrap:balance;
+}
+.jefferson figcaption{margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;line-height:1.8;}
+.jefferson figcaption a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(212,160,81,.35);padding-bottom:2px;}
+.jefferson figcaption a:hover{border-bottom-color:var(--gold);}
+.jefferson figcaption span{display:block;margin-top:8px;font-size:10px;letter-spacing:.14em;color:rgba(245,240,228,.5);}
+@media(max-width:700px){
+  .jefferson{padding:52px 22px 46px;}
+  .jefferson blockquote p{font-size:22px;}
+  .jefferson .orn::before,.jefferson .orn::after{width:48px;}
+}
+
+/* ════════════════════════════════════════════════════
    FOOTER
 ════════════════════════════════════════════════════ */
 footer{
@@ -554,35 +991,24 @@ footer{
   color:rgba(46,36,22,.45);
   letter-spacing:.08em;
 }
-
-/* ════════════════════════════════════════════════════
-   DOWNLOAD BUTTON (Class 9: downloadable publication) · Dec 17 2026
-   From download-button-snippet part A. The snippet's tokens are
-   mapped onto this page's palette on .mbd-dlbar itself.
-════════════════════════════════════════════════════ */
-@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth;} }
-.mbd-dlbar{--bg:var(--soil);--line2:var(--border-lt);--ink:#1F180F;--wheat2:#C8960A;--mute:#6E5F47;--pad:28px;max-width:1440px;margin:0 auto;}
-.mbd-dlbar{background:var(--bg);border-bottom:1px solid var(--line2);padding:14px var(--pad);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
-.mbd-dlbtn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#F5E6C0!important;border:1px solid var(--wheat2);border-radius:3px;padding:11px 22px;font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;box-shadow:var(--shadow);transition:background .15s,color .15s}
-.mbd-dlbtn:hover,.mbd-dlbtn:focus-visible{background:#3A2E1C;color:var(--gold)!important}
-.mbd-dlbtn svg{flex:0 0 18px;width:18px;height:18px}
-.mbd-dlbtn .pdf{font-size:11.5px;background:var(--wheat2);color:var(--ink);padding:2px 6px;border-radius:2px;letter-spacing:.1em}
-.mbd-dlnote{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.06em}
-@media(max-width:600px){.mbd-dlbtn{font-size:12.5px;padding:10px 14px;gap:8px}}
+/* /pdf page only: italic line under the download button */
+.mbd-dltag{font-family:var(--serif,Georgia,'Times New Roman',serif);font-style:italic;font-size:15px;color:#3A2E1C;max-width:640px;line-height:1.45;margin-top:4px}
+@media(max-width:600px){.mbd-dltag{font-size:13.5px}}
+/* /pdf page only: shorter banner, so the mark, the button and the headline share one screen */
+@media(min-width:901px){.hero{height:300px;background-position:center 38%;}}
 </style>
 </head>
 
 <body>
 
 <!-- ══════════════════════════════════════════════════
-     MarketBullets® /pdf page · Squarespace Code Block · built Dec 17 2026
-     Slim copy of index01.html for www.marketbulletsllc.com/pdf (Class 9
-     specimen): hero, closing prices, Box-o-Rox badge, Download PDF button,
-     commentary, footer. Galleries, navigator, Dashboard Tools and the
-     Jefferson band are left out on purpose.
-     Daily content: like the dashboard, this page fetches index01.html from
-     GitHub on load and takes its MB_CONFIG, so it stays current without a
-     re-paste. The MB_CONFIG below is only the fallback copy.
+     MarketBullets® /pdf page · Squarespace Code Block · built Dec 17 2026 (v2)
+     Same code as index01.html, re-ordered for www.marketbulletsllc.com/pdf
+     (Class 9 specimen): banner, Download PDF button, commentary (headline,
+     bullets, full report), closing prices, Box-o-Rox badge + chart
+     thumbnail, wheat gallery, chart navigator, Dashboard Tools, footer.
+     Daily content: this page fetches index01.html from GitHub on load and
+     takes its MB_CONFIG, so it stays current without a re-paste.
      Download button: reads https://mb-commentary.pages.dev/latest.json,
      written each morning by pdf-publisher/make_commentary_pdf.py on BENJI.
 ══════════════════════════════════════════════════ -->
@@ -600,6 +1026,32 @@ footer{
 </section>
 
 <!-- ══════════════════════════════════════════════════
+     DOWNLOAD BUTTON (Class 9: downloadable publication)
+     href and date filled by the script from latest.json
+══════════════════════════════════════════════════ -->
+<div class="mbd-dlbar" id="download">
+  <a class="mbd-dlbtn" id="mbd-dlbtn" href="#" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+    Download Today's MarketBullets&reg; Commentary <span class="pdf">PDF</span>
+  </a>
+  <div class="mbd-dlnote" id="mbd-dlnote">Downloadable newsletter</div>
+  <div class="mbd-dltag"><em>The MarketBullets&reg; Daily Commentary &middot; downloadable edition, published every trading morning before the open.</em></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     5. COMMENTARY — bullets, then the full report
+     (populated by JS from MB_CONFIG below)
+══════════════════════════════════════════════════ -->
+<div class="commentary-wrap" id="commentary-wrap">
+  <header class="comm-mast">
+    <div class="commentary-dateline" id="dateline"></div>
+    <h2 class="comm-headline" id="comm-headline" hidden></h2>
+  </header>
+  <ul class="bullets-list" id="bullets-list"></ul>
+  <div class="commentary-body" id="commentary-body"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
      2. COMMAND BAR — Closing Prices
      (populated by JS from MB_CONFIG below)
      BoR badge + thumbnail live in Dashboard Tools (2026-12-14)
@@ -612,8 +1064,8 @@ footer{
 </div>
 
 <!-- ══════════════════════════════════════════════════
-     BOX-O-ROX BADGE + THUMBNAIL (same IDs as the dashboard,
-     so renderCommandBar() and the live update fill it as-is)
+     BOX-O-ROX BADGE + CHART THUMBNAIL (moved up from Dashboard Tools;
+     same IDs, so renderCommandBar() and the live update fill it as-is)
 ══════════════════════════════════════════════════ -->
 <div class="command-bar bor-bar" id="bor-bar">
   <!-- BoR badge = button link. target="_top" so it opens full-window if the page is ever framed. -->
@@ -641,30 +1093,235 @@ footer{
   </a>
 </div>
 
-<!-- ══════════════════════════════════════════════════
-     DOWNLOAD BUTTON (Class 9: downloadable publication)
-     href and date filled by the script from latest.json
-══════════════════════════════════════════════════ -->
-<div class="mbd-dlbar" id="download">
-  <a class="mbd-dlbtn" id="mbd-dlbtn" href="#" download>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
-    Download Today's MarketBullets&reg; Commentary <span class="pdf">PDF</span>
-  </a>
-  <div class="mbd-dlnote" id="mbd-dlnote">Downloadable newsletter</div>
-</div>
+<!-- Phones only (760px and under): the charts cited in today's report, first.
+     Filled by renderTodayCharts() from MB_CONFIG ([chart:…] shortcodes and chart links). -->
+<section class="today-section" id="today-charts" aria-labelledby="today-charts-h" hidden>
+  <div class="section-eyebrow">Today&rsquo;s Report</div>
+  <h2 class="section-heading" id="today-charts-h">Charts in Today&rsquo;s Report</h2>
+  <div class="today-sub" id="today-sub"></div>
+  <div class="today-grid" id="today-grid"></div>
+</section>
 
 <!-- ══════════════════════════════════════════════════
-     5. COMMENTARY — bullets, then the full report
-     (populated by JS from MB_CONFIG below)
+     3. WHEAT CHART GALLERY
+     Organized by exchange — SRW priority
 ══════════════════════════════════════════════════ -->
-<div class="commentary-wrap" id="commentary-wrap">
-  <header class="comm-mast">
-    <div class="commentary-dateline" id="dateline"></div>
-    <h2 class="comm-headline" id="comm-headline" hidden></h2>
-  </header>
-  <ul class="bullets-list" id="bullets-list"></ul>
-  <div class="commentary-body" id="commentary-body"></div>
-</div>
+<section class="wheat-gallery-section">
+  <div class="section-eyebrow">Chart Gallery</div>
+  <h2 class="section-heading">Wheat Futures</h2>
+
+  <!-- ── CHICAGO SRW ── -->
+  <div class="exchange-block">
+    <div class="exchange-head">
+      <span class="exchange-badge">CBOT · ZW</span>
+      <span class="exchange-name">Chicago Soft Red Winter (SRW)</span>
+      <span class="exchange-contract">6 CHARTS</span>
+    </div>
+    <!-- Row 1: 30-Min + Daily -->
+    <div class="gallery-grid-2" style="margin-bottom:14px;">
+      <div class="chart-card lb-trigger"
+           data-src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_30Min.png"
+           data-title="Chicago SRW 30-Minute">
+        <img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_30Min.png"
+             alt="SRW 30-Min" loading="lazy">
+        <div class="chart-card-cap">
+          <div class="chart-card-title">Chicago SRW 30-Minute</div>
+          <div class="chart-card-sub">INTRADAY · SESSION MOMENTUM</div>
+        </div>
+      </div>
+      <div class="chart-card lb-trigger"
+           data-src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_D.png"
+           data-title="Chicago SRW Daily">
+        <img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_D.png"
+             alt="SRW Daily" loading="lazy">
+        <div class="chart-card-cap">
+          <div class="chart-card-title">Chicago SRW Daily</div>
+          <div class="chart-card-sub">DAILY · TREND &amp; MOVING AVERAGES</div>
+        </div>
+      </div>
+    </div>
+    <!-- Row 2: Weekly + Monthly -->
+    <div class="gallery-grid-2" style="margin-bottom:14px;">
+      <div class="chart-card lb-trigger"
+           data-src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_W.png"
+           data-title="Chicago SRW Weekly">
+        <img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_W.png"
+             alt="SRW Weekly" loading="lazy">
+        <div class="chart-card-cap">
+          <div class="chart-card-title">Chicago SRW Weekly</div>
+          <div class="chart-card-sub">WEEKLY · INTERMEDIATE TREND</div>
+        </div>
+      </div>
+      <div class="chart-card lb-trigger"
+           data-src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_M.png"
+           data-title="Chicago SRW Monthly">
+        <img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_M.png"
+             alt="SRW Monthly" loading="lazy">
+        <div class="chart-card-cap">
+          <div class="chart-card-title">Chicago SRW Monthly</div>
+          <div class="chart-card-sub">MONTHLY · SEASONAL PATTERNS</div>
+        </div>
+      </div>
+    </div>
+    <!-- Row 3: Annual + Monthly Annotated -->
+    <div class="gallery-grid-2">
+      <div class="chart-card lb-trigger"
+           data-src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_A.png"
+           data-title="Chicago SRW Annual — 50+ Year View">
+        <img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_A.png"
+             alt="SRW Annual" loading="lazy">
+        <div class="chart-card-cap">
+          <div class="chart-card-title">Chicago SRW Annual</div>
+          <div class="chart-card-sub">ANNUAL · 50+ YEAR CYCLE VIEW</div>
+        </div>
+      </div>
+      <div class="chart-card lb-trigger"
+           data-src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_Special_M.png"
+           data-title="Chicago SRW Monthly — World Events Timeline">
+        <img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_Special_M.png"
+             alt="SRW Monthly Annotated" loading="lazy">
+        <div class="chart-card-cap">
+          <div class="chart-card-title">Chicago SRW Monthly (Annotated)</div>
+          <div class="chart-card-sub">WORLD EVENTS TIMELINE OVERLAY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── KANSAS CITY HRW ── -->
+  <div class="exchange-block">
+    <div class="exchange-head">
+      <span class="exchange-badge">KCBT · KE</span>
+      <span class="exchange-name">Kansas City Hard Red Winter (HRW)</span>
+      <span class="exchange-contract">3 CHARTS</span>
+    </div>
+    <div class="gallery-grid-3" id="hrw-gallery"></div>
+  </div>
+
+  <!-- ── MINNEAPOLIS HRS ── -->
+  <div class="exchange-block">
+    <div class="exchange-head">
+      <span class="exchange-badge">MGEX · MWE</span>
+      <span class="exchange-name">Minneapolis Hard Red Spring (HRS)</span>
+      <span class="exchange-contract">3 CHARTS</span>
+    </div>
+    <div class="gallery-grid-3" id="hrs-gallery"></div>
+  </div>
+
+  <!-- ── PARIS MILLING FWH ── -->
+  <div class="exchange-block">
+    <div class="exchange-head">
+      <span class="exchange-badge">Euronext · EBM</span>
+      <span class="exchange-name">Paris 11% Milling Wheat (FWH)</span>
+      <span class="exchange-contract">3 CHARTS</span>
+    </div>
+    <div class="gallery-grid-3" id="fwh-gallery"></div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     4. CHART NAVIGATOR
+     Category tabs → galleries for all non-wheat charts
+══════════════════════════════════════════════════ -->
+<section class="navigator-section">
+  <div class="section-eyebrow">Full Chart Index</div>
+  <h2 class="section-heading">Chart Navigator</h2>
+  <div class="nav-tabs" id="nav-tabs"></div>
+  <div id="nav-panels"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     6. DASHBOARD TOOLS — feature cards
+     Box-o-Rox bar first (badge + thumbnail, same IDs as before, so
+     renderCommandBar() and the live update fill it as-is), then one
+     card per remaining dashboard feature. "Coming at launch" cards are
+     inert: when a page exists, swap its <div> for an <a href="…">.
+══════════════════════════════════════════════════ -->
+<section class="features-section" id="features">
+  <div class="section-eyebrow">Members Dashboard</div>
+  <h2 class="section-heading">Dashboard Tools</h2>
+
+  <div class="fc-grid">
+    <a class="fc-card fc-live" id="fc-signal" href="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_BOR_D.png"
+       data-src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_BOR_D.png"
+       data-title="Box-o-Rox Daily — SRW Settlement vs Suspend/Execute Line">
+      <span class="fc-eyebrow">Box&#x2011;o&#x2011;Rox</span>
+      <span class="fc-title">Signal Chart</span>
+      <span class="fc-text">Chicago settlement against the Suspend/Execute line. The whole Box&#x2011;o&#x2011;Rox read on one chart.</span>
+      <span class="fc-foot"><span class="fc-state" id="fc-bor-state"></span><span class="fc-go">FULL SCREEN <span class="arr">&#x2922;</span></span></span>
+    </a>
+    <button class="fc-card fc-live" type="button" data-nav="spreads">
+      <span class="fc-eyebrow">Spreads &amp; Ratios</span>
+      <span class="fc-title">Carry &amp; Class Premiums</span>
+      <span class="fc-text">Calendar carries, class spreads and ratios: what the market pays to store wheat, and what it pays for protein.</span>
+      <span class="fc-foot"><span>26 CHARTS</span><span class="fc-go">OPEN IN NAVIGATOR <span class="arr">&uarr;</span></span></span>
+    </button>
+    <button class="fc-card fc-live" type="button" data-nav="cot">
+      <span class="fc-eyebrow">Commitment of Traders</span>
+      <span class="fc-title">Managed Money</span>
+      <span class="fc-text">Where the funds stand in Chicago and Kansas City, and how crowded their side of the boat has become.</span>
+      <span class="fc-foot"><span>CFTC &middot; FRIDAYS</span><span class="fc-go">OPEN IN NAVIGATOR <span class="arr">&uarr;</span></span></span>
+    </button>
+    <button class="fc-card fc-live" type="button" id="fc-weather" aria-expanded="false" aria-controls="fc-weather-panel">
+      <span class="fc-eyebrow">Crop Conditions</span>
+      <span class="fc-title">Worldwide Wheat Weather</span>
+      <span class="fc-text">Growing conditions across the world&rsquo;s major wheat regions, on one screen.</span>
+      <span class="fc-foot"><span>GLOBAL</span><span class="fc-go" id="fc-weather-go">SHOW WEATHER <span class="arr">&darr;</span></span></span>
+    </button>
+    <div class="fc-card fc-soon" aria-disabled="true">
+      <span class="fc-eyebrow">Input Cost Calculator</span>
+      <span class="fc-title">Breakeven</span>
+      <span class="fc-text">Estimate your cost per bushel by category, so every price on the board reads against your own number.</span>
+      <span class="fc-foot"><span class="fc-chip">COMING AT LAUNCH</span></span>
+    </div>
+    <div class="fc-card fc-soon" aria-disabled="true">
+      <span class="fc-eyebrow">Commentary Archive</span>
+      <span class="fc-title">Every Pre&#x2011;Dawn Report</span>
+      <span class="fc-text">Past reports filed by date, so you can see how a read held up after the fact.</span>
+      <span class="fc-foot"><span class="fc-chip">COMING AT LAUNCH</span></span>
+    </div>
+    <div class="fc-card fc-soon" aria-disabled="true">
+      <span class="fc-eyebrow">Library</span>
+      <span class="fc-title">The Field Manual</span>
+      <span class="fc-text">Glossary, chart patterns and cycle identification: the reference shelf behind the commentary.</span>
+      <span class="fc-foot"><span class="fc-chip">COMING AT LAUNCH</span></span>
+    </div>
+    <div class="fc-card fc-soon" aria-disabled="true">
+      <span class="fc-eyebrow">About</span>
+      <span class="fc-title">Who Writes This</span>
+      <span class="fc-text">44 years in wheat markets, written from Pacific Northwest wheat country.</span>
+      <span class="fc-foot"><span class="fc-chip">COMING AT LAUNCH</span></span>
+    </div>
+    <div class="fc-card fc-soon" aria-disabled="true">
+      <span class="fc-eyebrow">Contact Us</span>
+      <span class="fc-title">Reach MarketBullets</span>
+      <span class="fc-text">Questions, corrections, or a market you want watched.</span>
+      <span class="fc-foot"><span class="fc-chip">COMING AT LAUNCH</span></span>
+    </div>
+  </div>
+
+  <!-- Weather dashboard: opens under the cards; the iframe loads on first open -->
+  <div class="fc-panel" id="fc-weather-panel" hidden>
+    <iframe data-src="https://marketbulletsllc.github.io/WEBSITECHARTS/wheat-weather.html"
+            title="Global Wheat Weather Dashboard"></iframe>
+  </div>
+</section>
+
+<!-- JEFFERSON BAND: Thomas Jefferson to John Jay, Paris, 23 August 1785.
+     Text verbatim from Founders Online (National Archives), original spelling kept on purpose. -->
+<section class="jefferson" aria-label="Thomas Jefferson on the cultivators of the earth">
+  <figure>
+    <div class="orn" aria-hidden="true">&#10022;</div>
+    <blockquote cite="https://founders.archives.gov/documents/Jefferson/01-08-02-0333">
+      <p>&ldquo;Cultivators of the earth are the most valuable citizens. They are the most vigorous, the most independant, the most virtuous, &amp; they are tied to their country &amp; wedded to it&rsquo;s liberty &amp; interests by the most lasting bands.&rdquo;</p>
+    </blockquote>
+    <figcaption>
+      <a href="https://founders.archives.gov/documents/Jefferson/01-08-02-0333" target="_blank" rel="noopener">Thomas Jefferson &middot; Letter to John Jay &middot; Paris, 23 August 1785</a>
+      <span>Original spelling</span>
+    </figcaption>
+  </figure>
+</section>
 
 <!-- FOOTER -->
 <footer>
@@ -706,7 +1363,7 @@ const MB_CONFIG = {
      'execute-60d'  Condition 2 — price below the Suspend/Execute line
      'execute-20d'  Condition 3 — Tripwire signal active   */
   borStatus: 'execute-60d',                    // ← 'suspend' | 'execute-60d' | 'execute-20d'
-  borDate:   'Dec 14, 2026',                   // ← Update each session
+  borDate:   'Dec 17, 2026',                   // ← Update each session
   borSince:  'Sep 28, 2026',                  // ← read off the chart: "Status Change … Sep 28, 2026"
 
   /* ── CLOSING PRICES ─────────────────────────────────
@@ -714,8 +1371,8 @@ const MB_CONFIG = {
      FWH: €/tonne (e.g. '211.00')
      chgDir: 'up', 'dn', or 'flat'                   */
   prices: [
-    { contract:'Chicago SRW (Mar) · Mon', exchange:'CBOT', ticker:'ZW', unit:'$/bu',
-      open:'—',  high:'—',  low:'—',  close:'5.56½',  chg:'-0.03¾',  chgDir:'dn' },
+    { contract:'Chicago SRW (Jul) · Wed', exchange:'CBOT', ticker:'ZW', unit:'$/bu',
+      open:'5.76¼',  high:'5.76¼',  low:'5.61¼',  close:'5.61¼',  chg:'—',  chgDir:'flat' },
     { contract:'Kansas City HRW (Mar) · Mon', exchange:'KCBT', ticker:'KE', unit:'$/bu',
       open:'—',  high:'—',  low:'—',  close:'6.03',  chg:'-0.04¼',  chgDir:'dn' },
     { contract:'Minneapolis HRS (Mar) · Mon', exchange:'MGEX', ticker:'MWE', unit:'$/bu',
@@ -733,7 +1390,7 @@ const MB_CONFIG = {
        568^2 under MA60 646^2; "CURRENT STATUS: EXECUTE SALES ON SCHEDULE" since Sep 28, 2026. */
 
   /* ── COMMENTARY DATELINE ────────────────────────── */
-  dateline: 'TUESDAY, DECEMBER 15, 2026 · Pre-Dawn: The Hunter Who Wouldn\'t Shoot',
+  dateline: 'THURSDAY, DECEMBER 17, 2026 · Pre-Dawn: Buyers Gather in the Gloom',
 
   /* ── BULLET POINTS ───────────────────────────────────
      Each bullet has a color and text.
@@ -746,48 +1403,30 @@ const MB_CONFIG = {
        Neutral/Macro:     '#B0C0D0'
        Default:           '#F5E6C0'                   */
   bullets: [
-    { color: '#B0C0D0', text: '<strong>Trend:<\/strong> Wheat is still walking downhill: all three U.S. classes set fresh lows Monday on a strong dollar and big southern crops, but farmers are holding their wheat and cash basis is firming.' },
-    { color: '#E08050', text: '<strong>New lows, no news.<\/strong> March Chicago settled at $5.56½ (down 3¾¢) and Minneapolis at $6.14¼ (down 10¼¢), both contract lows. Kansas City dipped under $6 for the first time in 11 months, then settled at $6.03.' },
-    { color: '#B0C0D0', text: '<strong>The dollar keeps climbing.<\/strong> Seven straight weekly gains, and Monday it hit its highest level in more than a year and a half. That makes U.S. wheat pricier for every foreign buyer.' },
-    { color: '#7BBFDE', text: '<strong>More wheat on the world\'s shelf.<\/strong> Argentina\'s harvest is 54% done, and the Buenos Aires exchange puts the crop at 25 million tons, a million above USDA.' },
-    { color: '#E8B820', text: '<strong>Funds are loaded short.<\/strong> <a href="https://www.marketbulletsllc.com/glossary#speculator" target="_blank" rel="noopener">Speculators<\/a> (managed money traders, as defined by the CFTC) are short about 79,000 Chicago contracts. That\'s fuel for a fast bounce if the news ever turns.' },
-    { color: '#8FCB8A', text: '<strong>The bin is winning the standoff.<\/strong> Cash basis firmed 8¢ last week while futures fell. Farmers aren\'t selling at the lows, so buyers are paying up locally.' },
+    { color: '#E08050', text: '<strong>Still no floor.<\/strong> July Chicago traded $5.64½ pre-dawn Thursday, up 3¢ overnight, but only 3¼¢ off Wednesday\'s $5.61¼ low and 76¢ under the Box-o-Rox line at $6.40½.' },
+    { color: '#B0C0D0', text: '<strong>Box-o-Rox: Execute, unchanged.<\/strong> Sales have run on schedule since the Sep 28 close below $7.52¾. The Tripwire at $5.95½ is the first line price has to take back.' },
+    { color: '#E8B820', text: '<strong>Capitulation is in the air.<\/strong> Those who must sell are selling, and those who can are gripping tighter. Both are temporary conditions.' },
+    { color: '#8FCB8A', text: '<strong>Buyers are gathering in the gloom.<\/strong> In the Dec. 8 CFTC report, funds were short about 79,000 Chicago contracts, and local cash basis firmed 8¢ last week. The buyers are already in the room.' },
+    { color: '#7BBFDE', text: '<strong>The math on the turn.<\/strong> A 38% retracement of the slide works out near $6.45 in Chicago. It\'s worth knowing and far too early to count on, because there\'s no base yet: no higher low and no higher high.' },
+    { color: '#B0C0D0', text: '<strong>Stance: reduce exposure, methodically.<\/strong> Sell when it\'s hard and hold when it\'s easy. Make scheduled sales now, and save the patience for when the trend turns up.' },
   ],
 
   /* ── COMMENTARY BODY ─────────────────────────────────
-     Tuesday 2026-12-15. Published from commentary/2026-12-15.json
+     Thursday 2026-12-17. Published from commentary/2026-12-17.json
      (tools/word_commentary.py — edit that file, not this block)
      ─────────────────────────────────────────────────── */
   body: `
-    <p style="font-size:1.15em;color:#E8B820"><strong>THE HUNTER WHO WOULDN'T SHOOT.<\/strong><\/p>
+    <p style="font-size:1.15em;color:#E8B820"><strong>BUYERS GATHER IN THE GLOOM.<\/strong><\/p>
 
-    <p>Monday was a quiet day for news and a loud day for lows. March Chicago wheat settled at $5.56½, down 3¾¢, a new contract low. Minneapolis spring wheat took the hardest knock, down 10¼¢ to $6.14¼, also a contract low. Kansas City slipped under $6.00 for the first time in 11 months before settling at $6.03, down 4¼¢. [chart:WHEAT_SRW_D.png]<\/p>
+    <p>Any producer can watch wheat prices go higher without anxiety. It's only a few that may grasp that the lower a long negative price run sinks below expectations, fewer sellers are interested and more buyers gather in the gloom. The buyers know the momentum is in their favor, just as when the price is peaking it becomes easier for producers to withhold.<\/p>
 
-    <p>Nobody fired a starting pistol. There was no surprise report and no crop scare. Pro Farmer called it technical selling: the trend pointed down, so traders leaned on it. A market in a downtrend is like a cow on a hillside. It doesn't need a reason to walk downhill. It needs a reason to stop.<\/p>
+    <p>Capitulation is in the air, as those who must sell do so. Many of those who are able grip even more tightly on unsold bushels. This is a temporary condition.<\/p>
 
-    <p><strong>Who's doing the pushing.<\/strong> Three things, and none of them is new.<\/p>
+    <p>When the first sign of positive price movement emerges, it is only the beginning of a change in trend. The process of reversing a long downward price move takes time, with "consolidation", until a series of higher lows and higher highs is established, before the stage is set for a price flare based on some data that surprises the trade or makes it impossible to deny that a new trend up is begun.<\/p>
 
-    <p>First, the dollar. It has climbed seven weeks running, and on Monday it touched its highest level in more than a year and a half. A stronger dollar makes a bushel of U.S. wheat cost more in every other currency on earth. It's like raising the price at the farm stand without touching the sign. [chart:IDX_DXY_W.png]<\/p>
+    <p>"Hold and wait" is an expensive gambit, especially when a new crop is already greening in the fields. Historically we are nearing prices that have been attractive to a large group of buyers. Meanwhile, "sell when it's hard and hold when it's easy" just means sell methodically, gradually reduce exposure in a negative environment, then be patient in a positive one.<\/p>
 
-    <p>Second, other people's wheat. Argentina's harvest is 54% done, and the Buenos Aires Grain Exchange pegs the crop at 25 million metric tons, a million more than USDA. ADM Investor Services says Argentine exports are running at their best pace in five years. When the neighbors bring a bigger pie to the potluck, ours sits on the table a little longer. Our own export inspections are 34% behind last year, against a USDA forecast of 17% behind.<\/p>
-
-    <p>Third, the funds. Big <a href="https://www.marketbulletsllc.com/glossary#speculator" target="_blank" rel="noopener">speculators<\/a> (managed money traders, as defined by the CFTC) are short about 79,000 contracts of Chicago wheat, as of the Dec. 8 government report. A short position pays when prices fall. Here's the odd part: the funds actually trimmed that short last week, and prices fell anyway. That suggests someone besides the speculators, likely the grain trade, is doing much of the selling. [chart:COT_SRW_W.png]<\/p>
-
-    <p><strong>The standoff in the bin.<\/strong> This is the part of the story the screen doesn't show. Chicago futures fell more than 20¢ last week. In that same week, the national average soft red winter basis firmed 8¢, according to Wright on the Market. Basis is the gap between the futures price and what the elevator actually pays you. When basis firms while futures fall, buyers are raising their local bid to pry wheat out of the bin.<\/p>
-
-    <p>Farmers looked at contract lows and said, "No thanks, we'll keep it." So the elevators came courting.<\/p>
-
-    <p>Call it the hunter who wouldn't shoot. The game walked past at a poor price, and the patient ones kept a finger off the trigger. Their cash price fell less than the board did. Patience isn't always right. Last week it got paid.<\/p>
-
-    <p><strong>The other side of the fence.<\/strong> Not every track points downhill. Funds that are heavily short have to buy back someday, and when news turns they tend to do it all at once. ADM Investor Services also reports Saudi Arabia bought about 795,000 tons of wheat Monday, well over the roughly 595,000 it asked for, from Australia, the Black Sea, Europe and North America. Buyers are out there. They just want a bargain, and right now bargains are coming from every direction.<\/p>
-
-    <p><strong>What we're tracking this week.<\/strong> Thursday's export sales show whether cheaper wheat is pulling in U.S. customers. Friday's fund report, taken as of today's close, shows whether Monday's lows drew new selling or started the buyback. On the Box-o-Rox chart, Chicago is still well below its 60-day line. [chart:WHEAT_SRW_BOR_D.png]<\/p>
-
-    <p><strong>For your call to the elevator this morning.<\/strong> Contract lows are rarely a happy place to sell futures. Basis is a separate deal, though. If your elevator is bidding up basis to find wheat, ask what it pays today against two weeks ago. A basis contract can lock that strong local bid now and leave the futures price open for later. Lenders and merchandisers: a big fund short is a coiled spring under this market, so decide now what a sharp bounce would mean for your hedges. Box-o-Rox informs; the marketing plan decides.<\/p>
-
-    <p>The market is walking downhill with its head low. We don't chase it. We sit in the blind, read the tracks, and let the bin do some of the talking.<\/p>
-
-    <p><strong>Charts in this report:<\/strong> <a href="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_D.png" target="_blank" rel="noopener">Chicago SRW Daily<\/a> · <a href="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_HRW_D.png" target="_blank" rel="noopener">Kansas City HRW Daily<\/a> · <a href="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_HRS_D.png" target="_blank" rel="noopener">Minneapolis HRS Daily<\/a> · <a href="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/IDX_DXY_W.png" target="_blank" rel="noopener">US Dollar Index Weekly<\/a> · <a href="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/COT_SRW_W.png" target="_blank" rel="noopener">Chicago SRW Fund Positions Weekly<\/a> · <a href="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/WHEAT_SRW_BOR_D.png" target="_blank" rel="noopener">Box-o-Rox Daily<\/a><\/p>
+    <p>When the trend change comes, odds are it will produce an upward move worthy of the size of the downward one (something like 38% is around $6.45 in Chicago, $.95 above current), but it's way early to cash that check. We don't even have a base pattern yet. Reduce exposure. [chart:WHEAT_SRW_BOR_D.png]<\/p>
 
     <p><em>More Sense Per Bushel™<\/em><\/p>
   `
@@ -800,6 +1439,138 @@ const MB_CONFIG = {
 /* ── Image base URL ──────────────────────────────── */
 const BASE = 'https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/charts/';
 function img(filename){ return BASE + filename; }
+
+/* ── Chart data for secondary galleries ──────────── */
+const WHEAT_EXCHANGES = [
+  { id:'hrw-gallery', charts:[
+    { file:'WHEAT_HRW_D.png', title:'Kansas City HRW Daily',   sub:'DAILY · HRW TREND' },
+    { file:'WHEAT_HRW_W.png', title:'Kansas City HRW Weekly',  sub:'WEEKLY · INTERMEDIATE' },
+    { file:'WHEAT_HRW_M.png', title:'Kansas City HRW Monthly', sub:'MONTHLY · SEASONAL' },
+  ]},
+  { id:'hrs-gallery', charts:[
+    { file:'WHEAT_HRS_D.png', title:'Minneapolis HRS Daily',   sub:'DAILY · SPRING WHEAT' },
+    { file:'WHEAT_HRS_W.png', title:'Minneapolis HRS Weekly',  sub:'WEEKLY · INTERMEDIATE' },
+    { file:'WHEAT_HRS_M.png', title:'Minneapolis HRS Monthly', sub:'MONTHLY · SEASONAL' },
+  ]},
+  { id:'fwh-gallery', charts:[
+    { file:'WHEAT_FWH_D.png', title:'Paris FWH Daily',   sub:'DAILY · EU BENCHMARK' },
+    { file:'WHEAT_FWH_W.png', title:'Paris FWH Weekly',  sub:'WEEKLY · GLOBAL PRICE DISCOVERY' },
+    { file:'WHEAT_FWH_M.png', title:'Paris FWH Monthly', sub:'MONTHLY · SEASONAL' },
+  ]},
+];
+
+const NAV_CATEGORIES = [
+  {
+    id:'cot', label:'Commitment of Traders', short:'COT',
+    charts:[
+      { file:'COT_SRW_W.png',  title:'Chicago SRW',      sub:'Managed Money · Weekly' },
+      { file:'COT_HRW_W.png',  title:'Kansas City HRW',  sub:'Managed Money · Weekly' },
+    ]
+  },
+  {
+    id:'spreads', label:'Spreads', short:'Spreads',
+    groups:[
+      { label:'Inter-Market', charts:[
+        { file:'SPDINTER_SRW_HRW_M.png',  title:'SRW vs HRW',          sub:'Class Premium · Monthly' },
+        { file:'SPDINTER_SRW_HRS_M.png',  title:'SRW vs HRS',          sub:'Protein Premium · Monthly' },
+        { file:'SPDINTER_HRS_HRW_M.png',  title:'HRS vs HRW',          sub:'Quality Differential · Monthly' },
+        { file:'SPDINTER_HRW_FWH_W.png',  title:'HRW vs FWH',          sub:'US vs Europe · Weekly' },
+        { file:'SPDINTER_HRW_FWH_M.png',  title:'HRW vs FWH',          sub:'US vs Europe · Monthly' },
+      ]},
+      { label:'SRW Calendar', charts:[
+        { file:'SPD_SRW_H_K.png',   title:'SRW Mar/May',    sub:'Near-term Carry' },
+        { file:'SPD_SRW_K_N.png',   title:'SRW May/Jul',    sub:'Pre-Harvest Carry' },
+        { file:'SPD_SRW_N_U.png',   title:'SRW Jul/Sep',    sub:'Harvest Pressure' },
+        { file:'SPD_SRW_U_Z.png',   title:'SRW Sep/Dec',    sub:'Post-Harvest Carry' },
+        { file:'SPD_SRW_Z_H2.png',  title:'SRW Dec/Mar+1',  sub:'Winter Carry' },
+      ]},
+      { label:'HRW Calendar', charts:[
+        { file:'SPD_HRW_H_K.png',   title:'HRW Mar/May',    sub:'Near-term Carry' },
+        { file:'SPD_HRW_K_N.png',   title:'HRW May/Jul',    sub:'Pre-Harvest' },
+        { file:'SPD_HRW_N_U.png',   title:'HRW Jul/Sep',    sub:'Harvest-to-Fall' },
+        { file:'SPD_HRW_U_Z.png',   title:'HRW Sep/Dec',    sub:'Fall Carry' },
+        { file:'SPD_HRW_Z_H2.png',  title:'HRW Dec/Mar+1',  sub:'Winter Carry' },
+      ]},
+      { label:'HRS Calendar', charts:[
+        { file:'SPD_HRS_H_K.png',   title:'HRS Mar/May',    sub:'Near-term Carry' },
+        { file:'SPD_HRS_K_N.png',   title:'HRS May/Jul',    sub:'Pre-Harvest' },
+        { file:'SPD_HRS_N_U.png',   title:'HRS Jul/Sep',    sub:'Harvest-to-Fall' },
+        { file:'SPD_HRS_U_Z.png',   title:'HRS Sep/Dec',    sub:'Fall Carry' },
+        { file:'SPD_HRS_Z_H2.png',  title:'HRS Dec/Mar+1',  sub:'Winter Carry' },
+      ]},
+      { label:'Paris FWH Calendar', charts:[
+        { file:'SPD_FWH_H_K.png',   title:'FWH Mar/May',    sub:'European Pre-Harvest' },
+        { file:'SPD_FWH_K_U.png',   title:'FWH May/Sep',    sub:'European Pre-Harvest Carry' },
+        { file:'SPD_FWH_U_Z.png',   title:'FWH Sep/Dec',    sub:'European Fall Carry' },
+        { file:'SPD_FWH_Z_H2.png',  title:'FWH Dec/Mar+1',  sub:'European Winter Carry' },
+      ]},
+      { label:'Ratios', charts:[
+        { file:'RATIO_SRW_C_M.png', title:'Wheat / Corn',       sub:'Substitution Economics · Monthly' },
+        { file:'RATIO_S_C_W.png',   title:'Soybeans / Corn',    sub:'Planting Decision · Weekly' },
+      ]},
+    ]
+  },
+  {
+    id:'currencies', label:'Currencies', short:'Currencies',
+    charts:[
+      { file:'FX_WD_D.png',      title:'Australian Dollar',         sub:'AUD · Daily' },
+      { file:'FX_WD_M.png',      title:'Australian Dollar',         sub:'AUD · Monthly' },
+      { file:'FX_RUB_USD_M.png', title:'Russian Ruble / USD',       sub:'RUB/USD · Monthly' },
+      { file:'FX_CNY_USD_M.png', title:'Chinese Yuan / USD',        sub:'CNY/USD · Monthly' },
+      { file:'FX_RUB_CNY_W.png', title:'Russian Ruble / Yuan',      sub:'RUB/CNY · Weekly' },
+    ]
+  },
+  {
+    id:'energy', label:'Energy', short:'Energy',
+    charts:[
+      { file:'NRG_CL_M.png', title:'Crude Oil',             sub:'WTI · Monthly' },
+      { file:'NRG_CL_W.png', title:'Crude Oil',             sub:'WTI · Weekly' },
+      { file:'NRG_HO_D.png', title:'Diesel / Heating Oil',  sub:'HO · Daily' },
+      { file:'NRG_NG_M.png', title:'Natural Gas',           sub:'Henry Hub · Monthly' },
+    ]
+  },
+  {
+    id:'metals', label:'Metals', short:'Metals',
+    charts:[
+      { file:'METL_GC_D.png', title:'Gold',    sub:'COMEX · Daily' },
+      { file:'METL_GC_M.png', title:'Gold',    sub:'COMEX · Monthly' },
+      { file:'METL_SI_D.png', title:'Silver',  sub:'COMEX · Daily' },
+      { file:'METL_HG_M.png', title:'Copper',  sub:'COMEX · Monthly' },
+    ]
+  },
+  {
+    id:'indices', label:'Dollar & Indices', short:'Indices',
+    charts:[
+      { file:'IDX_DXY_W.png',   title:'US Dollar Index',         sub:'DXY · Weekly' },
+      { file:'IDX_DXY_M.png',   title:'US Dollar Index',         sub:'DXY · Monthly' },
+      { file:'IDX_BDI_W.png',   title:'Baltic Dry Index',        sub:'Freight Costs · Weekly' },
+      { file:'IDX_GSCI_W.png',  title:'GSCI Commodity Index',    sub:'Weekly' },
+      { file:'IDX_ES_D.png',    title:'S&amp;P 500',             sub:'ES · Daily' },
+      { file:'IDX_ES_M.png',    title:'S&amp;P 500',             sub:'ES · Monthly' },
+      { file:'FIN_DE_D.png',    title:'John Deere &amp; Co.',    sub:'Farm Economy · Daily' },
+      { file:'FIN_HD_D.png',    title:'The Home Depot',          sub:'Consumer Strength · Daily' },
+    ]
+  },
+  {
+    id:'rates', label:'Interest Rates', short:'Rates',
+    charts:[
+      { file:'BNDS_2YR_TNOTE_W.png',  title:'2-Year T-Note',              sub:'Weekly' },
+      { file:'BNDS_10YR_Price_Q.png',  title:'10-Year Treasury Price',     sub:'Quarterly' },
+      { file:'BNDS_30YR_Price_Q.png',  title:'30-Year Treasury Price',     sub:'Quarterly' },
+      { file:'BNDS_30YR_Yield_Q.png',  title:'30-Year Treasury Yield',     sub:'Quarterly' },
+    ]
+  },
+  {
+    id:'grains', label:'Correlated Grains', short:'Grains',
+    charts:[
+      { file:'GRAIN_C_D.png', title:'Corn',       sub:'CBOT · Daily' },
+      { file:'GRAIN_C_W.png', title:'Corn',       sub:'CBOT · Weekly' },
+      { file:'GRAIN_S_D.png', title:'Soybeans',   sub:'CBOT · Daily' },
+      { file:'GRAIN_S_W.png', title:'Soybeans',   sub:'CBOT · Weekly' },
+    ]
+  },
+];
+
 
 /* ════════════════════════════════════════════════════
    LIGHTBOX ENGINE
@@ -883,6 +1654,43 @@ document.getElementById('lb-img').addEventListener('click', function(e){
 });
 
 /* ════════════════════════════════════════════════════
+   CHART CARD BUILDER
+════════════════════════════════════════════════════ */
+function buildCard(file, title, sub){
+  var url = img(file);
+  var card = document.createElement('div');
+  card.className = 'chart-card';
+  card.dataset.src   = url;
+  card.dataset.title = title;
+
+  var image = document.createElement('img');
+  image.alt     = title;
+  image.loading = 'lazy';
+  image.src     = url;
+  image.onerror = function(){
+    card.classList.add('no-image');
+    card.innerHTML = '';
+    var inner = document.createElement('div');
+    inner.className = 'chart-no-img-inner';
+    inner.innerHTML = '<span>&#8987;</span><span>COMING SOON</span><span>' + file + '</span>';
+    var cap = document.createElement('div');
+    cap.className = 'chart-card-cap';
+    cap.innerHTML = '<div class="chart-card-title">'+title+'</div><div class="chart-card-sub">'+sub+'</div>';
+    card.appendChild(inner);
+    card.appendChild(cap);
+    card.style.cursor = 'default';
+  };
+  card.appendChild(image);
+
+  var cap = document.createElement('div');
+  cap.className = 'chart-card-cap';
+  cap.innerHTML = '<div class="chart-card-title">'+title+'</div><div class="chart-card-sub">'+sub+'</div>';
+  card.appendChild(cap);
+
+  return card;
+}
+
+/* ════════════════════════════════════════════════════
    RENDER COMMAND BAR
 ════════════════════════════════════════════════════ */
 function renderCommandBar(){
@@ -934,18 +1742,34 @@ function renderCommandBar(){
   // Prices table
   var tbl = document.getElementById('prices-table');
   var thead = '<thead><tr>'
-    + '<th>Contract</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Change</th>'
+    + '<th>Contract</th><th class="pt-ohl">Open</th><th class="pt-ohl">High</th><th class="pt-ohl">Low</th><th>Close</th><th>Change</th>'
     + '</tr></thead>';
   var tbody = '<tbody>';
+  /* Close day on every row (2026-12-17). A typed " · Mon" at the end of the
+     contract moves to the exchange line as "MON CLOSE". A row with nothing
+     typed takes the weekday of borDate (the session the prices settle).
+     Any other ending (e.g. " · not confirmed") stays as typed, with no label. */
+  var DAYS = { SUN:'SUN', MON:'MON', TUE:'TUE', TUES:'TUE', WED:'WED', THU:'THU', THUR:'THU', THURS:'THU', FRI:'FRI', SAT:'SAT',
+               SUNDAY:'SUN', MONDAY:'MON', TUESDAY:'TUE', WEDNESDAY:'WED', THURSDAY:'THU', FRIDAY:'FRI', SATURDAY:'SAT' };
+  var MON3 = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+  var bd = /([A-Za-z]{3})[A-Za-z]*\.? (\d{1,2}), (\d{4})/.exec(cfg.borDate || ''), fallbackDay = '';
+  if (bd && MON3.indexOf(bd[1].toUpperCase()) > -1) {
+    fallbackDay = 'SUN MON TUE WED THU FRI SAT'.split(' ')[new Date(+bd[3], MON3.indexOf(bd[1].toUpperCase()), +bd[2]).getDay()];
+  }
   cfg.prices.forEach(function(p){
     var chgClass = p.chgDir === 'up' ? 'pt-chg up' : p.chgDir === 'dn' ? 'pt-chg dn' : 'pt-val';
     var arrow = p.chgDir === 'up' ? ' ▲' : p.chgDir === 'dn' ? ' ▼' : '';
+    var contract = String(p.contract || ''), day = '';
+    var tail = /\s*·\s*([^·]+?)\.?\s*$/.exec(contract);
+    if (tail && DAYS[tail[1].toUpperCase()]) { day = DAYS[tail[1].toUpperCase()]; contract = contract.slice(0, tail.index); }
+    else if (!tail) { day = fallbackDay; }
     tbody += '<tr>'
-      + '<td><span class="pt-contract">'+p.contract+'</span>'
-        + '<span class="pt-exchange">'+p.exchange+' · '+p.ticker+' · '+p.unit+'</span></td>'
-      + '<td class="pt-val">'+p.open+'</td>'
-      + '<td class="pt-val">'+p.high+'</td>'
-      + '<td class="pt-val">'+p.low+'</td>'
+      + '<td><span class="pt-contract">'+contract+'</span>'
+        + '<span class="pt-exchange">'+p.exchange+' · '+p.ticker+' · '+p.unit
+        + (day ? ' <span class="pt-day">'+day+' CLOSE</span>' : '') + '</span></td>'
+      + '<td class="pt-val pt-ohl">'+p.open+'</td>'
+      + '<td class="pt-val pt-ohl">'+p.high+'</td>'
+      + '<td class="pt-val pt-ohl">'+p.low+'</td>'
       + '<td class="pt-close">'+p.close+'</td>'
       + '<td class="'+chgClass+'">'+p.chg+arrow+'</td>'
       + '</tr>';
@@ -1018,6 +1842,254 @@ function renderCommentary(){
       if (key(paras[i].textContent) === want) { paras[i].classList.add('comm-dup'); break; }
     }
   }
+
+  renderTodayCharts();
+}
+
+/* ════════════════════════════════════════════════════
+   TODAY'S CHARTS (phones) — every chart the report cites,
+   in the order it first appears: [chart:FILE] shortcodes and
+   links to …/charts/FILE.png in the body or bullets.
+   Title: the report's own link text, else the gallery's title.
+════════════════════════════════════════════════════ */
+function chartInfo(file){
+  var hit = null;
+  var look = function(c){ if(!hit && c.file === file) hit = c; };
+  WHEAT_EXCHANGES.forEach(function(ex){ ex.charts.forEach(look); });
+  NAV_CATEGORIES.forEach(function(cat){
+    (cat.charts || []).forEach(look);
+    (cat.groups || []).forEach(function(g){ g.charts.forEach(look); });
+  });
+  if (!hit) {
+    var el = document.querySelector('.wheat-gallery-section .chart-card[data-src$="/' + file + '"]');
+    if (el) hit = { title: el.dataset.title, sub: (el.querySelector('.chart-card-sub') || {}).textContent || '' };
+  }
+  if (!hit && /WHEAT_SRW_BOR_D/.test(file)) hit = { title: 'Box-o-Rox Daily', sub: 'SRW SETTLEMENT VS SUSPEND/EXECUTE LINE' };
+  return hit || { title: file.replace(/\.png$/i, '').replace(/_/g, ' '), sub: '' };
+}
+function renderTodayCharts(){
+  var sec = document.getElementById('today-charts'), grid = document.getElementById('today-grid');
+  if (!sec || !grid) return;
+  var cfg = MB_CONFIG;
+  var src = String(cfg.body || '') + ' ' + (cfg.bullets || []).map(function(b){ return b.text || ''; }).join(' ');
+  var re = /\[chart:([^\]]+)\]|\/charts\/([A-Za-z0-9_\-]+\.png)/g, m, seen = {}, files = [];
+  while ((m = re.exec(src))) {
+    var f = (m[1] || m[2]).trim();
+    if (!seen[f]) { seen[f] = 1; files.push(f); }
+  }
+  grid.innerHTML = '';
+  sec.hidden = !files.length;
+  if (!files.length) return;
+  var esc = function(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var items = files.map(function(f){
+    var info = chartInfo(f);
+    var a = new RegExp('<a [^>]*href="[^"]*/charts/' + esc(f) + '"[^>]*>([^<]+)<', 'i').exec(src);
+    var tmp = document.createElement('span'); tmp.innerHTML = a ? a[1] : info.title;   // decode &amp; etc.
+    var text = tmp.textContent.trim();
+    return { file: f, text: text, html: text.replace(/&/g, '&amp;').replace(/</g, '&lt;'), sub: info.sub || '' };
+  });
+  var lbSet = items.map(function(it){ return { src: img(it.file), title: it.text }; });
+  items.forEach(function(it, i){
+    var card = buildCard(it.file, it.html, it.sub);
+    var im = card.querySelector('img');
+    if (im) {
+      im.loading = 'lazy';
+      var crop = document.createElement('span');
+      crop.className = 'mb-crop' + (/WHEAT_SRW_BOR_D/.test(it.file) ? ' is-bor' : '');
+      card.insertBefore(crop, im);
+      crop.appendChild(im);
+    }
+    card.addEventListener('click', function(){ openLightbox(null, null, lbSet, i); });
+    grid.appendChild(card);
+  });
+  document.getElementById('today-sub').textContent =
+    files.length + (files.length === 1 ? ' chart' : ' charts') + ' · newest bars shown · tap for the full chart';
+}
+
+/* ════════════════════════════════════════════════════
+   PHONE FOLDS — exchange blocks (Wheat Futures) and Spreads
+   subgroups become tap rows at 760px and under. Closed at load;
+   on a computer they are plain headings, always open.
+════════════════════════════════════════════════════ */
+function setupFolds(){
+  var mq = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
+  var folds = [];
+  document.querySelectorAll('.wheat-gallery-section .exchange-block, .navigator-section .nav-subgroup').forEach(function(block){
+    var head = block.querySelector(':scope > .exchange-head, :scope > .nav-subgroup-label');
+    if (!head) return;
+    block.classList.add('mb-fold');
+    if (head.classList.contains('nav-subgroup-label')) {   // phones: "SRW CALENDAR · 5 CHARTS"
+      var n = block.querySelectorAll('.chart-card').length, cnt = document.createElement('span');
+      cnt.className = 'mb-fold-count';
+      cnt.textContent = ' · ' + n + (n === 1 ? ' CHART' : ' CHARTS');
+      head.appendChild(cnt);
+    }
+    var toggle = function(){
+      if (!(mq && mq.matches)) return;
+      var open = block.classList.toggle('is-open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    head.addEventListener('click', toggle);
+    head.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+    folds.push(head);
+  });
+  // Button semantics only while the fold is live (phones)
+  var sync = function(){
+    var on = !!(mq && mq.matches);
+    folds.forEach(function(h){
+      if (on) {
+        h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
+        h.setAttribute('aria-expanded', h.parentNode.classList.contains('is-open') ? 'true' : 'false');
+      } else {
+        h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded');
+      }
+    });
+  };
+  sync();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync); }
+}
+
+/* ════════════════════════════════════════════════════
+   RENDER WHEAT EXCHANGE GALLERIES (HRW / HRS / FWH)
+════════════════════════════════════════════════════ */
+function renderWheatGalleries(){
+  WHEAT_EXCHANGES.forEach(function(ex){
+    var container = document.getElementById(ex.id);
+    if(!container) return;
+    // Collect lightbox items for this exchange
+    var lbSet = ex.charts.map(function(c){ return { src: img(c.file), title: c.title }; });
+    ex.charts.forEach(function(c, i){
+      var card = buildCard(c.file, c.title, c.sub);
+      card.addEventListener('click', function(){ openLightbox(null, null, lbSet, i); });
+      container.appendChild(card);
+    });
+  });
+}
+
+/* ════════════════════════════════════════════════════
+   RENDER CHART NAVIGATOR
+════════════════════════════════════════════════════ */
+function renderNavigator(){
+  var tabsEl   = document.getElementById('nav-tabs');
+  var panelsEl = document.getElementById('nav-panels');
+  var firstTab = null;
+
+  NAV_CATEGORIES.forEach(function(cat, ci){
+    // Tab button
+    var btn = document.createElement('button');
+    btn.className = 'nav-tab';
+    btn.textContent = cat.short;
+    btn.dataset.cat = cat.id;
+    tabsEl.appendChild(btn);
+    if(ci === 0) firstTab = btn;
+
+    // Panel
+    var panel = document.createElement('div');
+    panel.className = 'nav-panel';
+    panel.id = 'panel-' + cat.id;
+
+    if(cat.groups){
+      // Category with sub-groups (Spreads)
+      cat.groups.forEach(function(grp){
+        var sg = document.createElement('div');
+        sg.className = 'nav-subgroup';
+        var lbl = document.createElement('div');
+        lbl.className = 'nav-subgroup-label';
+        lbl.textContent = grp.label;
+        sg.appendChild(lbl);
+        var grid = document.createElement('div');
+        grid.className = 'nav-grid';
+        var lbSet = grp.charts.map(function(c){ return { src: img(c.file), title: c.title }; });
+        grp.charts.forEach(function(c, i){
+          var card = buildCard(c.file, c.title, c.sub);
+          card.addEventListener('click', function(){ openLightbox(null, null, lbSet, i); });
+          grid.appendChild(card);
+        });
+        sg.appendChild(grid);
+        panel.appendChild(sg);
+      });
+    } else {
+      // Simple category
+      var grid = document.createElement('div');
+      grid.className = 'nav-grid';
+      var lbSet = cat.charts.map(function(c){ return { src: img(c.file), title: c.title }; });
+      cat.charts.forEach(function(c, i){
+        var card = buildCard(c.file, c.title, c.sub);
+        card.addEventListener('click', function(){ openLightbox(null, null, lbSet, i); });
+        grid.appendChild(card);
+      });
+      panel.appendChild(grid);
+    }
+
+    panelsEl.appendChild(panel);
+  });
+
+  // Tab click handlers
+  tabsEl.addEventListener('click', function(e){
+    var btn = e.target.closest('.nav-tab');
+    if(!btn) return;
+    tabsEl.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.remove('active'); });
+    panelsEl.querySelectorAll('.nav-panel').forEach(function(p){ p.classList.remove('active'); });
+    btn.classList.add('active');
+    var panel = document.getElementById('panel-' + btn.dataset.cat);
+    if(panel) panel.classList.add('active');
+  });
+
+  // Activate first tab
+  if(firstTab){
+    firstTab.classList.add('active');
+    var fp = document.getElementById('panel-' + firstTab.dataset.cat);
+    if(fp) fp.classList.add('active');
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   WIRE UP STATIC TRIGGERS (SRW gallery + Dashboard Tools cards)
+════════════════════════════════════════════════════ */
+function wireStaticTriggers(){
+  // Static SRW chart cards: lightbox
+  document.querySelectorAll('.wheat-gallery-section .chart-card.lb-trigger').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      openLightbox(el.dataset.src, el.dataset.title);
+    });
+  });
+  // Signal Chart card: full BoR chart in the lightbox
+  var sig = document.getElementById('fc-signal');
+  if(sig){
+    sig.addEventListener('click', function(e){
+      e.preventDefault();
+      openLightbox(sig.dataset.src, sig.dataset.title);
+    });
+  }
+  // Spreads / COT cards: open that tab in the Chart Navigator and scroll up to it
+  document.querySelectorAll('.fc-card[data-nav]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var tab = document.querySelector('.nav-tab[data-cat="' + el.dataset.nav + '"]');
+      if(tab) tab.click();
+      var nav = document.querySelector('.navigator-section');
+      if(nav) nav.scrollIntoView({ block:'start' });
+    });
+  });
+  // Weather card: show / hide the weather dashboard under the cards (iframe loads on first open)
+  var wx = document.getElementById('fc-weather'), wxPanel = document.getElementById('fc-weather-panel');
+  if(wx && wxPanel){
+    wx.addEventListener('click', function(){
+      var opening = wxPanel.hidden;
+      wxPanel.hidden = !opening;
+      wx.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      document.getElementById('fc-weather-go').innerHTML = opening
+        ? 'HIDE WEATHER <span class="arr">&uarr;</span>'
+        : 'SHOW WEATHER <span class="arr">&darr;</span>';
+      if(opening){
+        var f = wxPanel.querySelector('iframe');
+        if(f && !f.getAttribute('src')) f.src = f.dataset.src;
+        wxPanel.scrollIntoView({ block:'start' });
+      }
+    });
+  }
 }
 
 /* ════════════════════════════════════════════════════
@@ -1042,6 +2114,10 @@ function wireCommentaryTriggers(){
 document.addEventListener('DOMContentLoaded', function(){
   renderCommandBar();
   renderCommentary();
+  renderWheatGalleries();
+  renderNavigator();
+  setupFolds();
+  wireStaticTriggers();
   wireCommentaryTriggers();
   loadLiveConfig();
 });
