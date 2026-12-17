@@ -1682,7 +1682,8 @@ function buildCard(file, title, sub){
 ════════════════════════════════════════════════════ */
 function renderCommandBar(){
   var cfg = MB_CONFIG;
-  var st  = cfg.borStatus.toLowerCase();
+  var bor = borReading();   // automatic reading if it's the fresher one, else MB_CONFIG
+  var st  = bor.status;
 
   var light = document.getElementById('bor-light');
   var lightClass = st === 'suspend' ? 'suspend' : (st === 'execute-20d' ? 'execute-fast' : 'execute');
@@ -1698,7 +1699,7 @@ function renderCommandBar(){
   };
   txt.innerHTML = stateLabels[st] || 'Suspend Sales';
 
-  document.getElementById('bor-updated').textContent = 'Updated: ' + cfg.borDate;
+  document.getElementById('bor-updated').textContent = 'Updated: ' + bor.date;
 
   // Badge = button: state class drives the top rail; thumbnail rail matches.
   var stateColor = st === 'suspend' ? '#4da6ff' : 'var(--green)';
@@ -1706,15 +1707,13 @@ function renderCommandBar(){
   document.getElementById('bor-thumb').style.setProperty('--bor-color', stateColor);
 
   // "In EXECUTE since …" + NEW SIGNAL pill (only when borSince is filled in)
-  var since = (cfg.borSince || '').trim();
+  var since = bor.since;
   var stateWord = st === 'suspend' ? 'SUSPEND' : 'EXECUTE';
   document.getElementById('bor-since').textContent = since ? ('In ' + stateWord + ' since ' + since) : '';
   // Signal Chart feature card carries the same state
   var fcState = document.getElementById('fc-bor-state');
   if (fcState) { fcState.className = 'fc-state ' + txtClass; fcState.textContent = '\u25CF ' + stateWord; }
-  if (since && since === (cfg.borDate || '').trim()) {
-    document.getElementById('bor-new').className = 'bor-new on';
-  }
+  document.getElementById('bor-new').className = (since && since === bor.date) ? 'bor-new on' : 'bor-new';
 
   // One pitch line, rotated by day so the badge never reads the same two mornings running
   var pitches = [
@@ -2107,7 +2106,104 @@ document.addEventListener('DOMContentLoaded', function(){
   wireStaticTriggers();
   wireCommentaryTriggers();
   loadLiveConfig();
+  loadBorAuto();
 });
+
+/* ════════════════════════════════════════════════════
+   BOX-O-ROX BADGE READS ITSELF (2026-12-17, GABE_STEPS step 3)
+   Same sources as the /bor page (box_o_rox_codeblock.html,
+   newestBor() and lastChange()), so the two pages always agree:
+   - state + settlement date: newest commentary JSON that has a
+     bor block (commentary/index.json, tries the three newest)
+   - "In … since": last "Status Change" note in
+     data/bor/WHEAT_SRW_BOR_D_annotations.json
+   MB_CONFIG borStatus/borDate/borSince stay as the fallback when
+   GitHub can't be reached. Whichever reading carries the later
+   settlement date wins (a tie goes to the automatic one), so the
+   live-config refresh never puts an older hand-typed date back.
+════════════════════════════════════════════════════ */
+var BOR_BASE  = 'https://raw.githubusercontent.com/marketbulletsllc/WEBSITECHARTS/main/';
+var BOR_AUTO  = null;   // { status, date, since } once read
+var BOR_MON   = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var BOR_STATES = { 'suspend':1, 'execute-60d':1, 'execute-20d':1 };
+
+/* 'Dec 14, 2026' or 'December 14, 2026' or '2026-12-14' -> sortable number (NaN if unreadable) */
+function borDateNum(t){
+  t = String(t || '');
+  var iso = /(\d{4})-(\d{2})-(\d{2})/.exec(t);
+  if (iso) return +iso[1] * 10000 + +iso[2] * 100 + +iso[3];
+  var m = /([A-Za-z]{3})[A-Za-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/.exec(t);
+  if (!m) return NaN;
+  var mo = BOR_MON.map(function(x){ return x.toLowerCase(); }).indexOf(m[1].toLowerCase());
+  return mo < 0 ? NaN : +m[3] * 10000 + (mo + 1) * 100 + +m[2];
+}
+/* any of the above -> 'Dec 14, 2026' (the badge's format) */
+function borDateText(t){
+  var n = borDateNum(t);
+  if (isNaN(n)) return String(t || '').trim();
+  return BOR_MON[Math.floor(n / 100) % 100 - 1] + ' ' + (n % 100) + ', ' + Math.floor(n / 10000);
+}
+
+/* the values the badge shows */
+function borReading(){
+  var cfg = {
+    status: String(MB_CONFIG.borStatus || 'suspend').toLowerCase(),
+    date:   String(MB_CONFIG.borDate || '').trim(),
+    since:  String(MB_CONFIG.borSince || '').trim()
+  };
+  if (!BOR_AUTO) return cfg;
+  var a = borDateNum(BOR_AUTO.date), c = borDateNum(cfg.date);
+  if (!isNaN(c) && !isNaN(a) && c > a) return cfg;   // hand-typed reading is newer
+  return {
+    status: BOR_AUTO.status,
+    date:   BOR_AUTO.date,
+    /* notes file first; the hand-typed date only if it's for the same state */
+    since:  BOR_AUTO.since || (BOR_AUTO.status === cfg.status ? cfg.since : '')
+  };
+}
+
+function borGetJSON(url){
+  return fetch(url + '?t=' + Date.now(), { cache:'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+
+function loadBorAuto(){
+  if(!window.fetch) return;
+  borGetJSON(BOR_BASE + 'commentary/index.json').then(function(ix){
+    var list = (ix && ix.entries || []).slice()
+      .sort(function(x, y){ return x.date < y.date ? 1 : -1; }).slice(0, 3);
+    function tryAt(i){
+      if (i >= list.length) throw new Error('no Box-o-Rox block in the three newest commentaries');
+      var file = String(list[i].file || list[i].date + '.md').replace(/\.md$/i, '.json');
+      return borGetJSON(BOR_BASE + 'commentary/' + file).then(function(c){
+        var b = c && c.bor, st = b && String(b.status || '').toLowerCase();
+        if (!BOR_STATES[st]) return tryAt(i + 1);
+        return { status: st, date: borDateText(b.date || c.date || list[i].date) };
+      }, function(){ return tryAt(i + 1); });
+    }
+    return tryAt(0);
+  }).then(function(r){
+    /* last "Status Change" note; dropped if its wording names the other state */
+    return borGetJSON(BOR_BASE + 'data/bor/WHEAT_SRW_BOR_D_annotations.json').then(function(j){
+      var best = null;
+      (j && j.note || []).forEach(function(n){
+        if (/status change/i.test(n.text || '') && (!best || n.date > best.date)) best = n;
+      });
+      if (best) {
+        var t = String(best.text).toLowerCase();
+        var saysSuspend = /suspend/.test(t), saysExecute = /execute/.test(t);
+        var clash = (r.status === 'suspend') ? (saysExecute && !saysSuspend) : (saysSuspend && !saysExecute);
+        if (!clash) r.since = borDateText(best.date);
+      }
+      return r;
+    }, function(){ return r; });
+  }).then(function(r){
+    BOR_AUTO = { status: r.status, date: r.date, since: r.since || '' };
+    renderCommandBar();
+  }).catch(function(err){
+    if(window.console) console.warn('MarketBullets Box-o-Rox auto-read skipped:', err.message);
+  });
+}
 
 /* ════════════════════════════════════════════════════
    LIVE UPDATE
