@@ -328,6 +328,9 @@ body{background:var(--soil);color:var(--wheat-pal);font-family:var(--body);font-
 .prices-table tr:last-child td{border-bottom:none;}
 .pt-contract{font-size:13px;font-weight:600;color:var(--cream);letter-spacing:.02em;}
 .pt-exchange{font-size:9px;color:rgba(46,36,22,.62);display:block;margin-top:1px;letter-spacing:.06em;}
+/* Close-day tag on the exchange line (2026-12-17): which session each row settled */
+.pt-day{display:inline-block;margin-left:5px;padding:0 5px;border:1px solid var(--border);border-radius:2px;
+  background:var(--soil-lt);color:var(--wheat);font-weight:600;letter-spacing:.10em;line-height:1.5;}
 .pt-close{font-size:14px;font-weight:600;color:var(--wheat-lt);}
 .pt-chg.up{color:var(--up);}
 .pt-chg.dn{color:var(--dn);}
@@ -339,6 +342,9 @@ body{background:var(--soil);color:var(--wheat-pal);font-family:var(--body);font-
   .bor-img{flex:none;min-height:0;aspect-ratio:1876/660;}  /* stacked: whole chart minus the header band */
   .prices-wrap{flex:none;padding:16px 20px;}
   .bor-bar .bor-thumb{border-bottom:none;}  /* last cell: the bar's own bottom border closes it */
+}
+@media(max-width:600px){
+  .prices-table .pt-ohl{display:none;}  /* phones: contract, close, change only (restored 2026-12-17; lost in the Dec 15 redesign) */
 }
 
 /* ════════════════════════════════════════════════════
@@ -804,6 +810,54 @@ body{background:var(--soil);color:var(--wheat-pal);font-family:var(--body);font-
 @media (prefers-reduced-motion:reduce){ .fc-card,.briefing-peek{transition:none;} }
 
 /* ════════════════════════════════════════════════════
+   PHONE CHART LAYOUT (2026-12-17) — 760px and under only;
+   the computer layout is unchanged.
+   1. "Charts in today's report" first (built from MB_CONFIG by renderTodayCharts).
+   2. Exchange blocks and Spreads subgroups fold into tap rows (setupFolds).
+   3. Previews show the newest ~60% of each chart (price scale + latest bars);
+      a tap opens the full chart in the viewer. Same chart files and URLs.
+════════════════════════════════════════════════════ */
+.today-section{display:none;}
+.mb-fold-count{display:none;}
+@media(max-width:760px){
+  .mb-fold-count{display:inline;color:rgba(46,36,22,.55);}
+  .today-section{display:block;max-width:1440px;margin:0 auto;padding:24px 16px 28px;
+    background:var(--soil);border-bottom:1px solid var(--border);}
+  .today-section[hidden]{display:none;}
+  .today-section .section-heading{margin-bottom:6px;}
+  .today-sub{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:rgba(46,36,22,.62);margin-bottom:14px;}
+  .today-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .today-grid .chart-card-title{font-family:var(--serif2);font-size:15px;font-weight:700;color:var(--cream);}
+  /* crop frame: right edge of the chart; the BoR chart also drops its MA label band */
+  .mb-crop{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;}
+  .today-grid .mb-crop img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;
+    object-fit:cover;object-position:right center;}
+  .today-grid .mb-crop.is-bor img{top:-11%;height:111%;object-position:right bottom;}
+  .wheat-gallery-section .chart-card > img,
+  .navigator-section .chart-card > img{aspect-ratio:3/2;object-fit:cover;object-position:right center;}
+
+  /* folds */
+  .wheat-gallery-section .exchange-block{margin-bottom:10px;}
+  .mb-fold > .exchange-head,.mb-fold > .nav-subgroup-label{
+    cursor:pointer;flex-wrap:wrap;gap:6px 10px;margin-bottom:0;padding:12px 40px 12px 14px;position:relative;
+    background:var(--soil-lt);border:1px solid var(--border-lt);border-radius:3px;box-shadow:var(--shadow);
+    -webkit-tap-highlight-color:transparent;}
+  .mb-fold > .exchange-head::after,.mb-fold > .nav-subgroup-label::after{
+    content:"\25B8";position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    font-family:Arial,Helvetica,sans-serif;font-size:14px;color:var(--wheat);transition:transform .18s;}
+  .mb-fold.is-open > .exchange-head::after,.mb-fold.is-open > .nav-subgroup-label::after{transform:translateY(-50%) rotate(90deg);}
+  .mb-fold.is-open > .exchange-head,.mb-fold.is-open > .nav-subgroup-label{margin-bottom:12px;border-color:var(--border);}
+  .mb-fold > .exchange-head:focus-visible,.mb-fold > .nav-subgroup-label:focus-visible{outline:3px solid var(--wheat);outline-offset:2px;}
+  .mb-fold:not(.is-open) > :not(.exchange-head):not(.nav-subgroup-label){display:none;}
+  .mb-fold > .exchange-head .exchange-contract{margin-left:0;}
+  .mb-fold > .nav-subgroup-label{font-size:11px;color:var(--wheat-pal);}
+  .navigator-section .nav-subgroup{margin-bottom:10px;}
+}
+@media(max-width:500px){ .today-grid{grid-template-columns:1fr;} }
+@media (prefers-reduced-motion:reduce){ .mb-fold > .exchange-head::after,.mb-fold > .nav-subgroup-label::after{transition:none;} }
+
+/* ════════════════════════════════════════════════════
    LIGHTBOX
 ════════════════════════════════════════════════════ */
 .lb{
@@ -960,6 +1014,15 @@ footer{
   <span class="bp-count" id="bp-count"></span>
   <span class="bp-go">Read the bullets <span class="arr">&darr;</span></span>
 </a>
+
+<!-- Phones only (760px and under): the charts cited in today's report, first.
+     Filled by renderTodayCharts() from MB_CONFIG ([chart:…] shortcodes and chart links). -->
+<section class="today-section" id="today-charts" aria-labelledby="today-charts-h" hidden>
+  <div class="section-eyebrow">Today&rsquo;s Report</div>
+  <h2 class="section-heading" id="today-charts-h">Charts in Today&rsquo;s Report</h2>
+  <div class="today-sub" id="today-sub"></div>
+  <div class="today-grid" id="today-grid"></div>
+</section>
 
 <!-- ══════════════════════════════════════════════════
      3. WHEAT CHART GALLERY
@@ -1658,18 +1721,34 @@ function renderCommandBar(){
   // Prices table
   var tbl = document.getElementById('prices-table');
   var thead = '<thead><tr>'
-    + '<th>Contract</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Change</th>'
+    + '<th>Contract</th><th class="pt-ohl">Open</th><th class="pt-ohl">High</th><th class="pt-ohl">Low</th><th>Close</th><th>Change</th>'
     + '</tr></thead>';
   var tbody = '<tbody>';
+  /* Close day on every row (2026-12-17). A typed " · Mon" at the end of the
+     contract moves to the exchange line as "MON CLOSE". A row with nothing
+     typed takes the weekday of borDate (the session the prices settle).
+     Any other ending (e.g. " · not confirmed") stays as typed, with no label. */
+  var DAYS = { SUN:'SUN', MON:'MON', TUE:'TUE', TUES:'TUE', WED:'WED', THU:'THU', THUR:'THU', THURS:'THU', FRI:'FRI', SAT:'SAT',
+               SUNDAY:'SUN', MONDAY:'MON', TUESDAY:'TUE', WEDNESDAY:'WED', THURSDAY:'THU', FRIDAY:'FRI', SATURDAY:'SAT' };
+  var MON3 = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+  var bd = /([A-Za-z]{3})[A-Za-z]*\.? (\d{1,2}), (\d{4})/.exec(cfg.borDate || ''), fallbackDay = '';
+  if (bd && MON3.indexOf(bd[1].toUpperCase()) > -1) {
+    fallbackDay = 'SUN MON TUE WED THU FRI SAT'.split(' ')[new Date(+bd[3], MON3.indexOf(bd[1].toUpperCase()), +bd[2]).getDay()];
+  }
   cfg.prices.forEach(function(p){
     var chgClass = p.chgDir === 'up' ? 'pt-chg up' : p.chgDir === 'dn' ? 'pt-chg dn' : 'pt-val';
     var arrow = p.chgDir === 'up' ? ' ▲' : p.chgDir === 'dn' ? ' ▼' : '';
+    var contract = String(p.contract || ''), day = '';
+    var tail = /\s*·\s*([^·]+?)\.?\s*$/.exec(contract);
+    if (tail && DAYS[tail[1].toUpperCase()]) { day = DAYS[tail[1].toUpperCase()]; contract = contract.slice(0, tail.index); }
+    else if (!tail) { day = fallbackDay; }
     tbody += '<tr>'
-      + '<td><span class="pt-contract">'+p.contract+'</span>'
-        + '<span class="pt-exchange">'+p.exchange+' · '+p.ticker+' · '+p.unit+'</span></td>'
-      + '<td class="pt-val">'+p.open+'</td>'
-      + '<td class="pt-val">'+p.high+'</td>'
-      + '<td class="pt-val">'+p.low+'</td>'
+      + '<td><span class="pt-contract">'+contract+'</span>'
+        + '<span class="pt-exchange">'+p.exchange+' · '+p.ticker+' · '+p.unit
+        + (day ? ' <span class="pt-day">'+day+' CLOSE</span>' : '') + '</span></td>'
+      + '<td class="pt-val pt-ohl">'+p.open+'</td>'
+      + '<td class="pt-val pt-ohl">'+p.high+'</td>'
+      + '<td class="pt-val pt-ohl">'+p.low+'</td>'
       + '<td class="pt-close">'+p.close+'</td>'
       + '<td class="'+chgClass+'">'+p.chg+arrow+'</td>'
       + '</tr>';
@@ -1742,6 +1821,113 @@ function renderCommentary(){
       if (key(paras[i].textContent) === want) { paras[i].classList.add('comm-dup'); break; }
     }
   }
+
+  renderTodayCharts();
+}
+
+/* ════════════════════════════════════════════════════
+   TODAY'S CHARTS (phones) — every chart the report cites,
+   in the order it first appears: [chart:FILE] shortcodes and
+   links to …/charts/FILE.png in the body or bullets.
+   Title: the report's own link text, else the gallery's title.
+════════════════════════════════════════════════════ */
+function chartInfo(file){
+  var hit = null;
+  var look = function(c){ if(!hit && c.file === file) hit = c; };
+  WHEAT_EXCHANGES.forEach(function(ex){ ex.charts.forEach(look); });
+  NAV_CATEGORIES.forEach(function(cat){
+    (cat.charts || []).forEach(look);
+    (cat.groups || []).forEach(function(g){ g.charts.forEach(look); });
+  });
+  if (!hit) {
+    var el = document.querySelector('.wheat-gallery-section .chart-card[data-src$="/' + file + '"]');
+    if (el) hit = { title: el.dataset.title, sub: (el.querySelector('.chart-card-sub') || {}).textContent || '' };
+  }
+  if (!hit && /WHEAT_SRW_BOR_D/.test(file)) hit = { title: 'Box-o-Rox Daily', sub: 'SRW SETTLEMENT VS SUSPEND/EXECUTE LINE' };
+  return hit || { title: file.replace(/\.png$/i, '').replace(/_/g, ' '), sub: '' };
+}
+function renderTodayCharts(){
+  var sec = document.getElementById('today-charts'), grid = document.getElementById('today-grid');
+  if (!sec || !grid) return;
+  var cfg = MB_CONFIG;
+  var src = String(cfg.body || '') + ' ' + (cfg.bullets || []).map(function(b){ return b.text || ''; }).join(' ');
+  var re = /\[chart:([^\]]+)\]|\/charts\/([A-Za-z0-9_\-]+\.png)/g, m, seen = {}, files = [];
+  while ((m = re.exec(src))) {
+    var f = (m[1] || m[2]).trim();
+    if (!seen[f]) { seen[f] = 1; files.push(f); }
+  }
+  grid.innerHTML = '';
+  sec.hidden = !files.length;
+  if (!files.length) return;
+  var esc = function(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var items = files.map(function(f){
+    var info = chartInfo(f);
+    var a = new RegExp('<a [^>]*href="[^"]*/charts/' + esc(f) + '"[^>]*>([^<]+)<', 'i').exec(src);
+    var tmp = document.createElement('span'); tmp.innerHTML = a ? a[1] : info.title;   // decode &amp; etc.
+    var text = tmp.textContent.trim();
+    return { file: f, text: text, html: text.replace(/&/g, '&amp;').replace(/</g, '&lt;'), sub: info.sub || '' };
+  });
+  var lbSet = items.map(function(it){ return { src: img(it.file), title: it.text }; });
+  items.forEach(function(it, i){
+    var card = buildCard(it.file, it.html, it.sub);
+    var im = card.querySelector('img');
+    if (im) {
+      im.loading = 'lazy';
+      var crop = document.createElement('span');
+      crop.className = 'mb-crop' + (/WHEAT_SRW_BOR_D/.test(it.file) ? ' is-bor' : '');
+      card.insertBefore(crop, im);
+      crop.appendChild(im);
+    }
+    card.addEventListener('click', function(){ openLightbox(null, null, lbSet, i); });
+    grid.appendChild(card);
+  });
+  document.getElementById('today-sub').textContent =
+    files.length + (files.length === 1 ? ' chart' : ' charts') + ' · newest bars shown · tap for the full chart';
+}
+
+/* ════════════════════════════════════════════════════
+   PHONE FOLDS — exchange blocks (Wheat Futures) and Spreads
+   subgroups become tap rows at 760px and under. Closed at load;
+   on a computer they are plain headings, always open.
+════════════════════════════════════════════════════ */
+function setupFolds(){
+  var mq = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
+  var folds = [];
+  document.querySelectorAll('.wheat-gallery-section .exchange-block, .navigator-section .nav-subgroup').forEach(function(block){
+    var head = block.querySelector(':scope > .exchange-head, :scope > .nav-subgroup-label');
+    if (!head) return;
+    block.classList.add('mb-fold');
+    if (head.classList.contains('nav-subgroup-label')) {   // phones: "SRW CALENDAR · 5 CHARTS"
+      var n = block.querySelectorAll('.chart-card').length, cnt = document.createElement('span');
+      cnt.className = 'mb-fold-count';
+      cnt.textContent = ' · ' + n + (n === 1 ? ' CHART' : ' CHARTS');
+      head.appendChild(cnt);
+    }
+    var toggle = function(){
+      if (!(mq && mq.matches)) return;
+      var open = block.classList.toggle('is-open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    head.addEventListener('click', toggle);
+    head.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+    folds.push(head);
+  });
+  // Button semantics only while the fold is live (phones)
+  var sync = function(){
+    var on = !!(mq && mq.matches);
+    folds.forEach(function(h){
+      if (on) {
+        h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
+        h.setAttribute('aria-expanded', h.parentNode.classList.contains('is-open') ? 'true' : 'false');
+      } else {
+        h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded');
+      }
+    });
+  };
+  sync();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync); }
 }
 
 /* ════════════════════════════════════════════════════
@@ -1909,6 +2095,7 @@ document.addEventListener('DOMContentLoaded', function(){
   renderCommentary();
   renderWheatGalleries();
   renderNavigator();
+  setupFolds();
   wireStaticTriggers();
   wireCommentaryTriggers();
   loadLiveConfig();
