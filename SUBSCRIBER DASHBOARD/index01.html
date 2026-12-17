@@ -757,23 +757,49 @@ body{background:var(--soil);color:var(--wheat-pal);font-family:var(--body);font-
 ════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth;} }
 #commentary-wrap,.navigator-section,#fc-weather-panel{scroll-margin-top:72px;}
+/* Dec 17 2026: the strip is a <div> holding two links (a link can't sit
+   inside a link): .bp-link jumps to the bullets, .bp-pdf opens today's PDF. */
 .briefing-peek{
   max-width:1440px;margin:0 auto;
-  display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;
-  padding:11px 28px;
+  display:flex;align-items:stretch;
   background:#2E2416;color:#F5E6C0;
   border-bottom:1px solid var(--border);
   font-family:var(--mono);font-size:11px;letter-spacing:.10em;text-transform:uppercase;
+}
+.bp-link{
+  flex:1 1 auto;min-width:0;
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;
+  padding:11px 20px 11px 28px;
+  color:inherit!important;text-decoration:none!important;
   transition:background .18s;
 }
-.briefing-peek:hover,.briefing-peek:focus-visible{background:#3A2E1C;}
-.briefing-peek:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;}
+.bp-link:hover,.bp-link:focus-visible{background:#3A2E1C;}
+.bp-link:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;}
+/* PDF button: filled gold, the one solid block on the dark strip */
+.bp-pdf{
+  flex:0 0 auto;align-self:center;margin:6px 28px 6px 0;
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold);color:#1F180F!important;text-decoration:none!important;
+  border:1px solid #F0C878;border-radius:3px;
+  padding:8px 16px;
+  font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 2px 6px rgba(0,0,0,.35);
+  transition:background .15s,color .15s,transform .15s;
+}
+.bp-pdf:hover,.bp-pdf:focus-visible{background:#F5E6C0;color:#1F180F!important;transform:translateY(-1px);}
+.bp-pdf:focus-visible{outline:3px solid #FBF7EE;outline-offset:2px;}
+.bp-pdf svg{width:16px;height:16px;flex:0 0 16px;}
+.bp-pdf[aria-disabled="true"]{opacity:.55;}
 .bp-label{font-weight:600;color:var(--gold);}
 .bp-head{font-family:var(--body);font-style:italic;font-size:14px;text-transform:none;letter-spacing:.01em;color:#FBF7EE;}
 .bp-count{color:rgba(245,230,192,.6);}
 .bp-go{margin-left:auto;font-weight:600;color:var(--gold);white-space:nowrap;}
 .bp-go .arr{font-family:Arial,Helvetica,sans-serif;font-weight:700;}
-@media(max-width:700px){ .briefing-peek{padding:10px 20px;} .bp-go{margin-left:0;} }
+@media(max-width:700px){
+  .bp-link{padding:10px 12px 10px 20px;} .bp-go{margin-left:0;}
+  .bp-pdf{margin-right:20px;padding:9px 12px;font-size:12px;}
+  .bp-pdf-word{display:none;}
+}
 
 /* ════════════════════════════════════════════════════
    DASHBOARD TOOLS  (feature cards)
@@ -821,7 +847,7 @@ body{background:var(--soil);color:var(--wheat-pal);font-family:var(--body);font-
   .fc-grid{grid-template-columns:1fr;}
   .features-section{padding:28px 16px 40px;}
 }
-@media (prefers-reduced-motion:reduce){ .fc-card,.briefing-peek{transition:none;} }
+@media (prefers-reduced-motion:reduce){ .fc-card,.bp-link,.bp-pdf{transition:none;} .bp-pdf:hover{transform:none;} }
 
 /* ════════════════════════════════════════════════════
    PHONE CHART LAYOUT (2026-12-17) — 760px and under only;
@@ -1022,12 +1048,21 @@ footer{
 
 <!-- Briefing peek: charts come first, so one tap jumps to today's bullets.
      Headline + bullet count filled by renderCommentary() from MB_CONFIG. -->
-<a class="briefing-peek" id="briefing-peek" href="#commentary-wrap">
-  <span class="bp-label">Today&rsquo;s Briefing</span>
-  <span class="bp-head" id="bp-head"></span>
-  <span class="bp-count" id="bp-count"></span>
-  <span class="bp-go">Read the bullets <span class="arr">&darr;</span></span>
-</a>
+<div class="briefing-peek" id="briefing-peek">
+  <a class="bp-link" href="#commentary-wrap">
+    <span class="bp-label">Today&rsquo;s Briefing</span>
+    <span class="bp-head" id="bp-head"></span>
+    <span class="bp-count" id="bp-count"></span>
+    <span class="bp-go">Read the bullets <span class="arr">&darr;</span></span>
+  </a>
+  <!-- PDF button: href filled from latest.json (same feed as the download
+       bar above the commentary). Until then it jumps to that bar. -->
+  <a class="bp-pdf" id="bp-pdf" href="#download" rel="noopener"
+     aria-label="Download today's commentary as a PDF">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+    <span class="bp-pdf-word">Download&nbsp;</span>PDF
+  </a>
+</div>
 
 <!-- Phones only (760px and under): the charts cited in today's report, first.
      Filled by renderTodayCharts() from MB_CONFIG ([chart:…] shortcodes and chart links). -->
@@ -2252,14 +2287,19 @@ function loadLiveConfig(){
 ════════════════════════════════════════════════════ */
 (function(){
   var b=document.getElementById('mbd-dlbtn'), n=document.getElementById('mbd-dlnote');
-  if(!b) return;
+  var p=document.getElementById('bp-pdf');   /* PDF button on the Briefing strip */
+  if(!b && !p) return;
   fetch('https://mb-commentary.pages.dev/latest.json?ts='+Date.now())
     .then(function(r){return r.json();})
     .then(function(j){
-      b.href=j.url; b.setAttribute('download', j.file);
+      if(b){ b.href=j.url; b.setAttribute('download', j.file); }
       if(n) n.textContent='Downloadable newsletter · '+j.date;
+      if(p){ p.href=j.url; p.setAttribute('download', j.file); p.target='_blank'; p.title='Commentary PDF · '+j.date; }
     })
-    .catch(function(){ b.style.opacity='.55'; b.setAttribute('aria-disabled','true'); });
+    .catch(function(){
+      if(b){ b.style.opacity='.55'; b.setAttribute('aria-disabled','true'); }
+      if(p) p.setAttribute('aria-disabled','true');  /* still jumps to the download bar */
+    });
 })();
 </script>
 </body>
