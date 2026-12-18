@@ -1,4 +1,4 @@
-<!-- Box-o-Rox page: marketbulletsllc.com/bor (one Squarespace code block) -->
+<!-- Box-o-Rox page: marketbulletsllc.com/bor (one Squarespace code block) -- v4 lab draft 2026-12-15: v3 + set-1 photos (hero field, seesaw, harvest crew, Paul E. Hofer close). Images served from WEBSITECHARTS/images/ -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
 
@@ -32,7 +32,7 @@
 .mb-rox-btn.line:hover{background:var(--brown);color:var(--offwhite);}
 
 /* hero */
-.mb-rox-hero{background:linear-gradient(160deg,var(--brown) 0%,var(--brown-dk) 100%);color:var(--offwhite);padding:80px 0 72px;border-bottom:3px solid var(--gold);}
+.mb-rox-hero{background:linear-gradient(100deg,rgba(42,29,20,.96) 0%,rgba(42,29,20,.86) 48%,rgba(42,29,20,.5) 100%),url('https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/images/IMG_WHEAT_FIELD.jpg') center 64%/cover no-repeat,var(--brown-dk);color:var(--offwhite);padding:80px 0 72px;border-bottom:3px solid var(--gold);}
 .mb-rox-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:58px;line-height:1.04;color:var(--offwhite);max-width:16ch;margin-bottom:22px;}
 .mb-rox-hero .mb-rox-sub{font-size:19px;line-height:1.7;color:rgba(245,245,240,.88);max-width:62ch;margin-top:22px;}
 
@@ -103,6 +103,7 @@
 .mb-rox-foot{padding:36px 0 48px;border-top:1px solid var(--rule);}
 .mb-rox-foot .mb-rox-btns{margin-top:0;}
 
+
 /* expand overlay (tap to enlarge; opens by itself when a phone or tablet turns to landscape) */
 .mb-rox-zoom{display:none;position:fixed;inset:0;z-index:99999;background:rgba(10,7,4,.96);align-items:center;justify-content:center;padding:24px;cursor:zoom-out;}
 .mb-rox-zoom.open{display:flex;}
@@ -134,6 +135,61 @@
   .mb-rox-cards{grid-template-columns:1fr;}
   .mb-rox-panel{padding:16px;}
   .mb-rox-btn{width:100%;text-align:center;}
+}
+
+/* ===== v3 (2026-12-14): chapters, illustrated sections, pull lines ===== */
+.mb-rox-chapters{background:var(--brown-dk);border-bottom:1px solid rgba(212,160,81,.35);position:sticky;top:0;z-index:5;}
+.mb-rox-chapters .mb-rox-wrap{display:flex;gap:4px 22px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;}
+.mb-rox-chapters a{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.04em;color:rgba(245,245,240,.86);white-space:nowrap;transition:color .2s;}
+.mb-rox-chapters a b{font-family:'DM Mono','Courier New',monospace;font-weight:500;font-size:11px;color:var(--gold);margin-right:5px;}
+.mb-rox-chapters a:hover{color:var(--gold-lt);}
+.mb-rox-alt{background:var(--paper);}
+.mb-rox-feat{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:52px;align-items:center;}
+.mb-rox-feat.rev{grid-template-columns:1fr minmax(220px,320px);}
+.mb-rox-feat.rev .mb-rox-art{order:2;}
+.mb-rox-feat + .mb-rox-feat{margin-top:56px;}
+.mb-rox-feat-sm{grid-template-columns:minmax(220px,320px) 1fr;}
+.mb-rox-art .i{white-space:nowrap;display:inline-block;}
+.mb-rox-art{background:#FFFFFF;border:1px solid var(--rule);border-top:3px solid var(--gold);padding:18px 18px 12px;}
+.mb-rox-alt .mb-rox-art{background:var(--cream);}
+.mb-rox-art svg{display:block;width:100%;height:auto;}
+.mb-rox-art figcaption{font-family:'DM Mono','Courier New',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7;}
+.mb-rox-art .k{display:inline-block;width:14px;height:10px;margin:0 5px 0 8px;vertical-align:0;}
+.mb-rox-art .k.gold{height:4px;background:var(--gold);vertical-align:2px;}
+.mb-rox-art .k.dash{height:0;border-top:2px dashed #8B6F47;vertical-align:3px;}
+.mb-rox-art .k.sold{background:var(--gold);border:1.5px solid var(--brown);}
+.mb-rox-art .k.held{background:#FFFFFF;border:1.5px dashed var(--brown);}
+.mb-rox-copy h2{margin-bottom:14px;}
+.mb-rox-copy h3{margin-top:0;}
+.mb-rox-pull{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:24px;line-height:1.3;color:var(--brown);border-left:4px solid var(--gold);padding:2px 0 2px 18px;margin:22px 0 14px !important;}
+.mb-rox-aside{font-family:'DM Mono','Courier New',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);}
+.mb-rox-lead{font-size:19px;font-style:italic;color:var(--muted);}
+.mb-rox-states{margin-top:36px;}
+.mb-rox-state strong{margin-right:4px;}
+.mb-rox-steps{list-style:none;counter-reset:step;display:grid;gap:10px;margin:6px 0 20px;}
+.mb-rox-steps li{counter-increment:step;position:relative;padding:10px 14px 10px 52px;background:#FFFFFF;border:1px solid var(--rule);font-size:17px;line-height:1.5;}
+.mb-rox-steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:14px;top:10px;font-family:'DM Mono','Courier New',monospace;font-size:13px;color:var(--gold);font-weight:500;}
+.mb-rox-steps b{font-family:'DM Mono','Courier New',monospace;font-size:13px;font-weight:500;letter-spacing:.08em;padding:1px 6px;color:#FFFFFF;}
+.mb-rox-steps b.s{background:var(--green-lt);}
+.mb-rox-steps b.e{background:var(--red-lt);}
+.mb-rox-cards.two{grid-template-columns:1fr 1fr;}
+.mb-rox-legal{margin:28px 0 0;font-size:13px;line-height:1.6;color:var(--muted);max-width:none !important;}
+/* ===== v4 (2026-12-15): photos ===== */
+.mb-rox-art.photo{padding:10px 10px 10px;}
+.mb-rox-art.photo img{width:100%;}
+.mb-rox-art.photo figcaption{font-family:'Barlow',sans-serif;font-style:italic;font-size:15px;letter-spacing:0;text-transform:none;color:var(--body);margin-top:10px;}
+.mb-rox-art.photo figcaption small{display:block;font-family:'DM Mono','Courier New',monospace;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:2px;}
+@media (min-width:761px){.mb-rox-close .mb-rox-feat{grid-template-columns:minmax(240px,440px) 1fr;}}
+.mb-rox-close .mb-rox-btns{margin-top:18px;}
+@media (max-width:760px){
+  .mb-rox-hero{background:linear-gradient(rgba(42,29,20,.86),rgba(42,29,20,.86)),url('https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/images/IMG_WHEAT_FIELD.jpg') center/cover no-repeat,var(--brown-dk);}
+  .mb-rox-feat,.mb-rox-feat.rev,.mb-rox-feat-sm{grid-template-columns:1fr;gap:22px;}
+  .mb-rox-feat.rev .mb-rox-art{order:0;}
+  .mb-rox-art{max-width:360px;}
+  .mb-rox-cards.two{grid-template-columns:1fr;}
+  .mb-rox-pull{font-size:21px;}
+  .mb-rox-chapters{position:static;}
+  .mb-rox-chapters .mb-rox-wrap{gap:2px 16px;}
 }
 </style>
 
@@ -190,35 +246,261 @@
     </div>
   </header>
 
-  <!-- ===== STOP WATCHING ===== -->
-  <section class="mb-rox-sec">
+  <!-- ===== ON THIS PAGE (chapter strip) ===== -->
+  <nav class="mb-rox-chapters" aria-label="On this page">
     <div class="mb-rox-wrap">
-      <h2>Read the board once. Work the plan all day.</h2>
-      <p>The market talks all day. It only signs its name once, at settlement. The box reads that signature and nothing else, so the morning starts from where things actually stand.</p>
+      <a href="#rox-sol" data-rox-jump><b>01</b> Sold On Low</a>
+      <a href="#rox-thumb" data-rox-jump><b>02</b> Thumb-Width</a>
+      <a href="#mb-rox-rules" data-rox-jump><b>03</b> The Rules</a>
+      <a href="#rox-work" data-rox-jump><b>04</b> Put It to Work</a>
+      <a href="#rox-mistake" data-rox-jump><b>05</b> The One Big Mistake</a>
+      <a href="#rox-tinker" data-rox-jump><b>06</b> Don't Tinker</a>
+      <a href="#rox-chain" data-rox-jump><b>07</b> Every Link</a>
+    </div>
+  </nav>
+
+  <!-- ===== 01 SOLD ON LOW ===== -->
+  <section class="mb-rox-sec" id="rox-sol">
+    <div class="mb-rox-wrap">
+      <div class="mb-rox-feat">
+        <figure class="mb-rox-art">
+          <!-- ILLUSTRATION: coffee cup at the counter -->
+          <svg viewBox="0 0 240 180" role="img" aria-label="A cup of coffee on a saucer with a speech bubble that says top ten percent">
+            <g fill="none" stroke="#D4A051" stroke-width="3" stroke-linecap="round">
+              <path d="M92 58c-8-10 8-16 0-28"/><path d="M112 58c-8-10 8-16 0-28"/><path d="M132 58c-8-10 8-16 0-28"/>
+            </g>
+            <ellipse cx="114" cy="150" rx="74" ry="11" fill="#FFFFFF" stroke="#4A3425" stroke-width="3"/>
+            <path d="M160 84c22 0 22 34 0 34" fill="none" stroke="#4A3425" stroke-width="3"/>
+            <path d="M66 68h96v38c0 20-16 38-36 38h-24c-20 0-36-18-36-38z" fill="#FFFFFF" stroke="#4A3425" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M66 78h96" stroke="#8B6F47" stroke-width="2"/>
+            <rect x="150" y="14" width="80" height="34" rx="8" fill="#4A3425"/>
+            <path d="M162 48l-6 12 16-12z" fill="#4A3425"/>
+            <text x="190" y="36" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" fill="#F5F5F0" letter-spacing="1">TOP 10%</text>
+          </svg>
+          <figcaption>Heard at coffee</figcaption>
+        </figure>
+        <div class="mb-rox-copy">
+          <div class="mb-rox-eyebrow">01 · The problem</div>
+          <h2>S.O.L.: Sold On Low</h2>
+          <p>Listen at coffee and every one of us sold in the top ten percent of the year. Nobody asks about Grandpa's Secret Wheat Sales Method, either. That one stays in the family.</p>
+          <p>There's an old saying that producers sell two-thirds of the crop in the bottom third of the price range. <a href="https://extension.okstate.edu/fact-sheets/price-risk-management-what-to-expect-proof-that-oklahoma-wheat-producers-do-a-good-job-of-marketing" target="_blank" rel="noopener">Oklahoma State</a> checked it against actual elevator sales, and it doesn't hold up. Most of us do better than the saying and worse than the coffee shop. That gap is where a plan earns its keep.</p>
+          <p class="mb-rox-pull">Box-o-Rox is for the rest of us: the ones who haven't found the Golden Price Discovery System and don't care for that S.O.L. feeling.</p>
+          <p class="mb-rox-aside">Sold On Low. Not the other meaning.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ===== WHAT'S IN THE BOX ===== -->
-  <section class="mb-rox-sec">
+  <!-- ===== 02 THUMB-WIDTH ===== -->
+  <section class="mb-rox-sec mb-rox-alt" id="rox-thumb">
     <div class="mb-rox-wrap">
-      <h2>What's in the box, and what it does for you</h2>
-      <div class="mb-rox-cards">
-        <div class="mb-rox-card">
-          <strong>Two states: Suspend or Execute.</strong>
-          <p>You know your posture before the coffee goes cold. Two states means a clear answer, not a range of maybes.</p>
+      <div class="mb-rox-feat rev">
+        <figure class="mb-rox-art">
+          <!-- ILLUSTRATION: a thumb measuring a board -->
+          <svg viewBox="0 0 240 180" role="img" aria-label="A thumb laid across a measuring board">
+            <rect x="16" y="104" width="208" height="36" rx="3" fill="#E8BE6E" stroke="#4A3425" stroke-width="3"/>
+            <g stroke="#4A3425" stroke-width="2">
+              <path d="M32 104v10M48 104v16M64 104v10M80 104v16M96 104v10M160 104v10M176 104v16M192 104v10M208 104v16"/>
+            </g>
+            <rect x="100" y="26" width="46" height="102" rx="23" fill="#F3EFE4" stroke="#4A3425" stroke-width="3"/>
+            <rect x="109" y="34" width="28" height="30" rx="11" fill="#FFFFFF" stroke="#8B6F47" stroke-width="2"/>
+            <path d="M108 92c10 4 20 4 30 0" fill="none" stroke="#8B6F47" stroke-width="2" stroke-linecap="round"/>
+            <g stroke="#D4A051" stroke-width="3" stroke-linecap="round">
+              <path d="M100 158h46M100 151v14M146 151v14"/>
+            </g>
+          </svg>
+          <figcaption>Fast, honest, good enough to start</figcaption>
+        </figure>
+        <div class="mb-rox-copy">
+          <div class="mb-rox-eyebrow">02 · The idea</div>
+          <h2>Measure by thumb-width</h2>
+          <p>A thumb-width isn't precise. But it's a fast, honest first measure that gets the boards in place, with finer adjustments to follow.</p>
+          <p>A trend line on a price chart works the same way. It mutes the daily back-and-forth and leaves the shape of the trend. It's simple to build, simple to keep up, and you can read it at a glance.</p>
+          <p>The box is a dumb indicator on purpose. It's crude, and you can improve it for your own operation, but it's a decent place to start. The slow line's length was picked to match many seasonal patterns and to respond to the moves that matter.</p>
         </div>
-        <div class="mb-rox-card">
-          <strong>It reads settlement, not the noise.</strong>
-          <p>Midday headlines blow through like a spring squall. The box reads what's still standing at the close.</p>
+      </div>
+      <div class="mb-rox-feat mb-rox-feat-sm">
+        <figure class="mb-rox-art">
+          <!-- ILLUSTRATION: machete and scalpel -->
+          <svg viewBox="10 28 222 142" role="img" aria-label="A machete above a scalpel">
+            <rect x="18" y="48" width="44" height="22" rx="6" fill="#4A3425"/>
+            <circle cx="32" cy="59" r="3" fill="#D4A051"/><circle cx="48" cy="59" r="3" fill="#D4A051"/>
+            <path d="M62 50L196 40c20 0 26 12 18 22-8 10-22 12-40 12H62z" fill="#FFFFFF" stroke="#4A3425" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M70 62h110" stroke="#B8C5D6" stroke-width="2"/>
+            <rect x="40" y="122" width="112" height="12" rx="5" fill="#B8C5D6" stroke="#4A3425" stroke-width="2.5"/>
+            <path d="M152 122h26c10 0 12 6 6 12h-32z" fill="#FFFFFF" stroke="#4A3425" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="120" y="98" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="#6B6355" letter-spacing="2">THE JUNGLE</text>
+            <text x="120" y="160" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="#6B6355" letter-spacing="2">SURGERY</text>
+          </svg>
+          <figcaption>Right tool, right job</figcaption>
+        </figure>
+        <div class="mb-rox-copy">
+          <h3>Machete, not scalpel</h3>
+          <p>Plenty of eager traders have tried to turn a simple trend line into an order machine and found it too blunt for precision work. A scalpel beats a machete in surgery. In the jungle, the scalpel is a waste of time.</p>
+          <p class="mb-rox-pull">Marketing a year's crop is jungle work. The box is a thumb-width measure, not a trading machine.</p>
         </div>
-        <div class="mb-rox-card">
-          <strong>The Tripwire: an early call to attention.</strong>
-          <p>You get time to take the plan out of the drawer before the market forces you to. Nobody ever lost a farm by being ready a day early.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 THE RULES ===== -->
+  <section class="mb-rox-sec mb-rox-rules" id="mb-rox-rules">
+    <div class="mb-rox-wrap">
+      <div class="mb-rox-feat">
+        <figure class="mb-rox-art">
+          <!-- ILLUSTRATION: two lines, two states (a schematic; not drawn to the real lines) -->
+          <svg viewBox="0 0 240 180" role="img" aria-label="Diagram: price above the slow line is Suspend, price below it is Execute">
+            <rect x="14" y="14" width="212" height="152" fill="#FFFFFF" stroke="#DDD6C6"/>
+            <path d="M14 98C70 88 130 80 226 94V14H14z" fill="#00A843" opacity=".09"/>
+            <path d="M14 98C70 88 130 80 226 94V166H14z" fill="#E02020" opacity=".08"/>
+            <path d="M14 98C70 88 130 80 226 94" fill="none" stroke="#D4A051" stroke-width="4"/>
+            <path d="M14 76C56 70 96 72 126 86S196 118 226 126" fill="none" stroke="#8B6F47" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <path d="M14 66l16 10 14-16 18 12 20-14 20 20 18 10 16 22 18-6 20 18 18-6 20 14" fill="none" stroke="#4A3425" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="140" cy="94" r="6" fill="none" stroke="#E02020" stroke-width="2.5"/>
+            <text x="24" y="34" font-family="DM Mono,monospace" font-size="11" fill="#2C5530" letter-spacing="2">SUSPEND</text>
+            <text x="216" y="156" text-anchor="end" font-family="DM Mono,monospace" font-size="11" fill="#8B2500" letter-spacing="2">EXECUTE</text>
+          </svg>
+          <figcaption><span class="i"><span class="k gold"></span>Suspend/Execute line</span> <span class="i"><span class="k dash"></span>Tripwire</span></figcaption>
+        </figure>
+        <div class="mb-rox-copy">
+          <div class="mb-rox-eyebrow">03 · The rules</div>
+          <h2>Two lines. Two states.</h2>
+          <p class="mb-rox-lead">One question every morning: are we waiting, or are we working?</p>
+          <p>The market talks all day. It only signs its name once, at settlement. Box-o-Rox reads where Chicago soft red winter wheat settles against two lines we draw every day, and nothing else.</p>
+          <div class="mb-rox-lines">
+            <p>The <strong>Suspend/Execute line</strong> is the slow one. It moves about as fast as a banker approving a line of credit.</p>
+            <p>The <strong>Tripwire</strong> is the quick line. It moves about as fast as news travels from the cafe to the shop.</p>
+          </div>
+          <p>How either line is built stays in the box. That part is proprietary.</p>
         </div>
-        <div class="mb-rox-card">
-          <strong>The Suspend/Execute line: the one that matters.</strong>
-          <p>Decide in calm what you'll do in the storm. Write the order on a quiet Tuesday, and Thursday's headlines find it already written. Measure twice, sell once.</p>
+      </div>
+
+      <div class="mb-rox-states">
+        <div class="mb-rox-state s">
+          <p><span class="mb-rox-pill">SUSPEND</span><strong>Wait.</strong> Settlement holds above both lines, and the market is accumulating. A tranche whose date comes up is held, not sold. Keep your powder dry and let the market come to you.</p>
         </div>
+        <div class="mb-rox-state e">
+          <p><span class="mb-rox-pill">EXECUTE · TRIPWIRE</span><strong>The early call.</strong> Settlement is still above the Suspend/Execute line but breaks below the Tripwire. Every held tranche sells the next trading day. A close that only just slips under gets one more day to prove it.</p>
+        </div>
+        <div class="mb-rox-state e">
+          <p><span class="mb-rox-pill">EXECUTE · LINE</span><strong>The main call.</strong> Settlement drops below the Suspend/Execute line. Every held tranche sells the next trading day, and dated sales stay on schedule. No near-miss allowance here.</p>
+        </div>
+      </div>
+      <p>When settlement climbs back above both lines, the box returns to SUSPEND.</p>
+    </div>
+  </section>
+
+  <!-- ===== 04 PUT IT TO WORK ===== -->
+  <section class="mb-rox-sec mb-rox-alt" id="rox-work">
+    <div class="mb-rox-wrap">
+      <div class="mb-rox-feat rev">
+        <figure class="mb-rox-art mb-rox-art-wide">
+          <!-- ILLUSTRATION: twelve increments, sold on schedule or held (an example year, not a record) -->
+          <svg viewBox="0 0 240 180" role="img" aria-label="Twelve monthly sacks of wheat: some sold on schedule, some held, then caught up">
+            <g font-family="DM Mono,monospace" font-size="10" fill="#6B6355" text-anchor="middle">
+              <text x="30" y="24">J</text><text x="66" y="24">F</text><text x="102" y="24">M</text><text x="138" y="24">A</text><text x="174" y="24">M</text><text x="210" y="24">J</text>
+              <text x="30" y="98">J</text><text x="66" y="98">A</text><text x="102" y="98">S</text><text x="138" y="98">O</text><text x="174" y="98">N</text><text x="210" y="98">D</text>
+            </g>
+            <g stroke="#4A3425" stroke-width="2.5" stroke-linejoin="round">
+              <path d="M18 40h24l4 34H14z" fill="#D4A051"/><path d="M54 40h24l4 34H50z" fill="#D4A051"/>
+              <path d="M90 40h24l4 34H86z" fill="#FFFFFF" stroke-dasharray="4 3"/><path d="M126 40h24l4 34h-32z" fill="#FFFFFF" stroke-dasharray="4 3"/>
+              <path d="M162 40h24l4 34h-32z" fill="#D4A051"/><path d="M198 40h24l4 34h-32z" fill="#D4A051"/>
+              <path d="M18 114h24l4 34H14z" fill="#D4A051"/><path d="M54 114h24l4 34H50z" fill="#FFFFFF" stroke-dasharray="4 3"/>
+              <path d="M90 114h24l4 34H86z" fill="#D4A051"/><path d="M126 114h24l4 34h-32z" fill="#D4A051"/>
+              <path d="M162 114h24l4 34h-32z" fill="#D4A051"/><path d="M198 114h24l4 34h-32z" fill="#D4A051"/>
+            </g>
+            <g fill="#4A3425"><circle cx="30" cy="38" r="3"/><circle cx="66" cy="38" r="3"/><circle cx="102" cy="38" r="3"/><circle cx="138" cy="38" r="3"/><circle cx="174" cy="38" r="3"/><circle cx="210" cy="38" r="3"/><circle cx="30" cy="112" r="3"/><circle cx="66" cy="112" r="3"/><circle cx="102" cy="112" r="3"/><circle cx="138" cy="112" r="3"/><circle cx="174" cy="112" r="3"/><circle cx="210" cy="112" r="3"/></g>
+            <rect x="152" y="152" width="44" height="16" rx="3" fill="#4A3425"/>
+            <text x="174" y="164" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#F5F5F0" letter-spacing="1">+2</text>
+            <path d="M174 152v-2" stroke="#4A3425"/>
+          </svg>
+          <figcaption><span class="i"><span class="k sold"></span>Sold on schedule</span> <span class="i"><span class="k held"></span>Held, caught up later</span></figcaption>
+        </figure>
+        <div class="mb-rox-copy">
+          <div class="mb-rox-eyebrow">04 · Put it to work</div>
+          <h2>Twelve tranches. One date a month.</h2>
+          <ol class="mb-rox-steps">
+            <li>Divide the year's expected crop into twelve equal tranches.</li>
+            <li>Give each one a sale date, the same day every month. (The Standard Calendar uses the 1st, January through December. A weekend or holiday moves it to the next trading day.)</li>
+            <li>If the box reads <b class="s">SUSPEND</b> on the date, hold that tranche.</li>
+            <li>If it reads <b class="e">EXECUTE</b> on the date, sell it.</li>
+            <li>The first close below either line sells every held tranche the next trading day.</li>
+          </ol>
+          <p>Not very exciting. No guarantee. Pretty reliable. The aim is a year's average sale near the year's average price, and now and then well better. Some judgment is still required, and the longer you watch the box, the more sense it makes. Stay with it.</p>
+          <p class="mb-rox-pull">It's a rational effort, and it quiets that "what was I thinking" talk on the drive home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 THE ONE BIG MISTAKE ===== -->
+  <section class="mb-rox-sec" id="rox-mistake">
+    <div class="mb-rox-wrap">
+      <div class="mb-rox-feat">
+        <figure class="mb-rox-art photo">
+          <!-- PHOTO (AI illustration, set 1 #2) -->
+          <img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/images/IMG_BOR_SEESAW.jpg" alt="Illustration: a sheaf of wheat and a gold coin balanced on a wooden seesaw over a wheat field, surrounded by scribbled noise" width="1024" height="559" loading="lazy">
+          <figcaption>Patience on one end. Promptness on the other.</figcaption>
+        </figure>
+        <div class="mb-rox-copy">
+          <div class="mb-rox-eyebrow">05 · Conservative by temperament</div>
+          <h2>The one big mistake</h2>
+          <p>There's always the temptation to swing for the fence, and now and then that's even the right call. But selling in increments means no single decision can make a very large marketing error.</p>
+          <p>What sinks an otherwise good year is rarely twelve modest sales. It's one big unplanned one, or one big unplanned hold. Over time, a bias toward patience in uptrends and promptness in downtrends is a useful, profitable habit.</p>
+          <p class="mb-rox-pull">We're conservative about two things: spending money we haven't made, and pricing bushels we haven't thought through.</p>
+          <p>Old-fashioned? Guilty. So are fence posts, and they still keep the cattle where they belong.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 DON'T TINKER ===== -->
+  <section class="mb-rox-sec mb-rox-alt" id="rox-tinker">
+    <div class="mb-rox-wrap">
+      <div class="mb-rox-feat rev">
+        <figure class="mb-rox-art">
+          <!-- ILLUSTRATION: the box of rocks -->
+          <svg viewBox="28 54 184 112" role="img" aria-label="A wooden crate full of rocks, stenciled Box-o-Rox">
+            <path d="M40 88l20-16h120l20 16z" fill="#8B6F47" stroke="#4A3425" stroke-width="3" stroke-linejoin="round"/>
+            <g stroke="#4A3425" stroke-width="2.5">
+              <ellipse cx="78" cy="80" rx="20" ry="12" fill="#B8C5D6"/><ellipse cx="114" cy="74" rx="18" ry="13" fill="#9AA6B4"/>
+              <ellipse cx="150" cy="80" rx="22" ry="12" fill="#C9C1B1"/><ellipse cx="174" cy="84" rx="12" ry="8" fill="#B8C5D6"/>
+              <ellipse cx="98" cy="86" rx="14" ry="8" fill="#C9C1B1"/>
+            </g>
+            <rect x="40" y="88" width="160" height="66" fill="#D4A574" stroke="#4A3425" stroke-width="3"/>
+            <g stroke="#8B6F47" stroke-width="2"><path d="M40 110h160M40 132h160"/></g>
+            <g stroke="#4A3425" stroke-width="3"><path d="M52 88v66M188 88v66"/></g>
+            <text x="120" y="126" text-anchor="middle" textLength="130" lengthAdjust="spacingAndGlyphs" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" fill="#4A3425" letter-spacing="3">BOX-O-ROX</text>
+          </svg>
+          <figcaption>Dumber than a box of them. On purpose.</figcaption>
+        </figure>
+        <div class="mb-rox-copy">
+          <div class="mb-rox-eyebrow">06 · Why rocks</div>
+          <h2>Don't tinker</h2>
+          <p>A good signal ought to be dumber than a box of rocks. Rocks don't read headlines, don't take tips, and don't care what the cafe thinks. Everything clever happens before the line gets drawn. After that, it's a rock: above the line or below it.</p>
+          <p>You'll feel the urge to refine it: add a factor here, a filter there. That impulse is normal, and it's a treacherous path. Traders have poured thousands of hours and millions of dollars into hunting the Golden Formula. It makes a fine hobby, and it's easy to forget why you started.</p>
+          <p class="mb-rox-pull">The job is a better average price on your wheat. The simplicity of the box is a great part of its value.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 EVERY LINK IN THE CHAIN ===== -->
+  <section class="mb-rox-sec" id="rox-chain">
+    <div class="mb-rox-wrap">
+      <div class="mb-rox-feat rev">
+        <figure class="mb-rox-art photo">
+          <!-- PHOTO (set 1 #4): shared by a family we know; permission granted 2026-12-15, no credit line requested -->
+          <img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/images/IMG_BOR_HARVEST_CREW.jpg" alt="Vintage photograph of a large harvest crew seated on stacked sacks of grain" width="480" height="360" loading="lazy">
+          <figcaption>The whole crew, sitting on the same crop.</figcaption>
+        </figure>
+        <div class="mb-rox-copy">
+          <div class="mb-rox-eyebrow">07 · Every link in the chain</div>
+          <h2>Not just for the kitchen table</h2>
+          <p>Merchandisers use the box to read what producers are likely to do next. Lenders use it to ask better questions at renewal. Every link in the chain reads the same line at the same hour, before sunrise.</p>
+        </div>
+      </div>
+      <div class="mb-rox-cards two" style="margin-top:40px">
         <div class="mb-rox-card">
           <strong>A public, dated record.</strong>
           <p>You can check our work, right calls and wrong ones. Trust builds the way topsoil does: slowly, one season at a time. It can be lost in one windy afternoon, so we keep the record where you can see it.</p>
@@ -231,77 +513,36 @@
     </div>
   </section>
 
-  <!-- ===== CONSERVATIVE ===== -->
-  <section class="mb-rox-sec">
-    <div class="mb-rox-wrap mb-rox-quote">
-      <h2>Conservative by temperament</h2>
-      <p>We're conservative about two things: spending money we haven't made, and pricing bushels we haven't thought through.</p>
-      <p>A penny saved is a penny earned. A bushel priced without a plan is neither.</p>
-      <p>Old-fashioned? Guilty. So are fence posts, and they still keep the cattle where they belong.</p>
-    </div>
-  </section>
-
-  <!-- ===== KITCHEN TABLE ===== -->
-  <section class="mb-rox-sec">
-    <div class="mb-rox-wrap">
-      <h2>Not just for the kitchen table</h2>
-      <p>Merchandisers use the box to read what producers are likely to do next. Lenders use it to ask better questions at renewal. Every link in the chain reads the same line at the same hour, before sunrise.</p>
-    </div>
-  </section>
-
   <!-- ===== CLOSE ===== -->
   <section class="mb-rox-sec mb-rox-close">
     <div class="mb-rox-wrap">
+      <div class="mb-rox-feat">
+        <figure class="mb-rox-art photo">
+          <!-- PHOTO (set 1 #1): Hofer family photo. Caption is Gary's (2026-12-15) -->
+          <img src="https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/main/images/IMG_BOR_GRAIN_TANK.jpg" alt="Paul E. Hofer, about 1977, leaning over a combine's full grain tank with his hand on the wheat, rolling harvested hills behind him" width="1600" height="1287" loading="lazy">
+          <figcaption>Paul E. Hofer checking his work in front of the crop-arazzi<small>c. 1977</small></figcaption>
+        </figure>
+        <div class="mb-rox-copy">
       <p>The operating loan doesn't care how hard the crop was to grow. It cares what you sold it for. Box-o-Rox won't make that call for you, and it shouldn't. It makes sure that call rests on settlement, not on a rumor. The boots get smaller. The decisions get bigger. Make yours with a plan.</p>
       <div class="mb-rox-btns">
-        <!-- [EDITOR: confirm subscribe URL] /subscribe does not exist yet; this points to /contact-us until it does -->
-        <a class="mb-rox-btn pri" href="/contact-us">Get the Box Every Morning</a>
+        <a class="mb-rox-btn pri" href="/subscribe">Get the Box Every Morning</a>
+      </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== THE RULES ===== -->
-  <section class="mb-rox-sec mb-rox-rules" id="mb-rox-rules">
+  <!-- ===== FINE PRINT ===== -->
+  <section class="mb-rox-sec">
     <div class="mb-rox-wrap">
-      <h2>The Rules of the Rocks</h2>
-      <p class="mb-rox-lead">Two lines. Two states. One question every morning: are we waiting, or are we working?</p>
-
-      <p>Box-o-Rox reads where Chicago soft red winter wheat settles against two lines we draw every day.</p>
-
-      <div class="mb-rox-lines">
-        <p>The <strong>Suspend/Execute line</strong> is the slow one. It moves about as fast as a banker approving a line of credit.</p>
-        <p>The <strong>Tripwire</strong> is the quick line. It moves about as fast as news travels from the cafe to the shop.</p>
-      </div>
-
-      <p>How either line is built stays in the box. That part is proprietary. Like Grandpa's best fishing hole, it isn't on any map.</p>
-
-      <h3>The two states</h3>
-
-      <div class="mb-rox-state s">
-        <p><span class="mb-rox-pill">SUSPEND.</span>Settlement holds above the Suspend/Execute line, and the market is accumulating. The posture is patience. Keep your powder dry, leave the bushels you planned to hold unpriced, and let the market come to you.</p>
-      </div>
-      <div class="mb-rox-state e">
-        <p><span class="mb-rox-pill">EXECUTE (Tripwire):</span><strong>the early call.</strong> Settlement is still above the Suspend/Execute line but breaks below the Tripwire, with no discretionary hold in place. It isn't a fire alarm yet; it's the smell of smoke. Take the marketing plan out of the drawer and check which bushels are next in line.</p>
-      </div>
-      <div class="mb-rox-state e">
-        <p><span class="mb-rox-pill">EXECUTE (Suspend/Execute Line):</span><strong>the main call.</strong> Settlement drops below the Suspend/Execute line, and the market is in its execution phase. This is the time to price, sell, or put protection in place, following the plan you wrote while the market was quiet.</p>
-      </div>
-
-      <!-- [EDITOR: confirm the return-to-SUSPEND condition] -->
-      <p>When settlement climbs back above both lines, the box returns to SUSPEND.</p>
-
-      <h3>The fine print (printed large on purpose)</h3>
+      <h3 style="margin-top:0">The fine print (printed large on purpose)</h3>
       <ul class="mb-rox-fine">
         <li><strong>Settlement, not the midday tape.</strong> The box reads the close. It doesn't flinch at a lunchtime headline, and your plan shouldn't either.</li>
         <li><strong>One state at a time.</strong> The box is always in exactly one state. There's no "leaning," no "sort of," no "we'll see."</li>
-        <!-- [EDITOR: hold rule awaiting final approval] -->
-        <li><strong>The discretionary hold.</strong> Sometimes the wider read argues against an early call: export pace, fund positioning, the seasonal pattern. Then a hold can be placed, and it's marked on the chart where everyone can see it. A hold can delay an early call. It never overrides a confirmed break below the Suspend/Execute line.</li>
+        <li><strong>The near miss.</strong> A close that slips barely under the Tripwire gets one more day. Still below at the next close, by any amount: EXECUTE stands. Back above: SUSPEND. The Suspend/Execute line gets no such allowance. And no judgment calls: the rules are the rules.</li>
         <li><strong>The record stays on the board.</strong> Every change of state is dated and logged, right calls and wrong ones alike. We don't erase the chalkboard.</li>
         <li><strong>The box informs. You decide.</strong> It doesn't know your basis, your bin space or your banker. You do.</li>
       </ul>
-
-      <h3>Why rocks?</h3>
-      <p>A good signal ought to be dumber than a box of them. Rocks don't read headlines, don't take tips, and don't care what the cafe thinks. Everything clever happens before the line gets drawn. After that, it's a rock: above the line or below it.</p>
     </div>
   </section>
 
@@ -310,8 +551,11 @@
     <div class="mb-rox-wrap">
       <div class="mb-rox-btns">
         <a class="mb-rox-btn line" href="#" data-rox-top>&uarr; Back to Nav</a>
-        <a class="mb-rox-btn line" href="/market-bullet_points">Back to Commentary &rarr;</a>
+        <!-- fixed 2026-12-14: was /market-bullet_points (404); the old page's link was right -->
+        <a class="mb-rox-btn line" href="/market-bullet-points">Back to Commentary &rarr;</a>
       </div>
+      <!-- Carried over verbatim from /box-o-rox-1 (2026-12-14): the site disclaimer. -->
+      <p class="mb-rox-legal">The entirety of this website contains opinion, data and other content that is subject to error, potentially deep flaws, correction and change without notice. The content is intended to be educational and informative. It is neither designed nor intended to represent a trading &ldquo;system&rdquo; or order generation program. The responsibility for use of the information and ideas presented herein lies entirely with the reader. There is risk in relying on any such source for decision-making. MarketBullets, LLC strives to produce illustrations of perspective on market behavior that may be useful. It is for the reader alone to judge, and to live with the results of that judgement.</p>
     </div>
   </nav>
 
@@ -329,7 +573,7 @@
      (its Box-o-Rox line). "Since" comes from the last "Status Change" note on
      the BOR chart. Nothing here needs touching on a normal day.
 
-     OPTIONAL OVERRIDE, for a discretionary note such as a hold:
+     OPTIONAL OVERRIDE, for a one-day note such as a near-miss hold:
        note:  badge line 3, e.g. "*HOLD condition(s) satisfied" ("" = none)
        label: replaces the standard state name ("" = standard name)
        asOf:  date of the newest commentary when you typed this (YYYY-MM-DD).
@@ -349,7 +593,7 @@
 
   var STATES = {
     suspend:   { tag:"SUSPEND",             line:"Keep your powder dry, leave the bushels you planned to hold unpriced, and let the market come to you." },
-    tripwire:  { tag:"EXECUTE (Tripwire)",  line:"Take the marketing plan out of the drawer and check which bushels are next in line." },
+    tripwire:  { tag:"EXECUTE (Tripwire)",  line:"The early call: held tranches sell the next trading day." },
     execute:   { tag:"EXECUTE (Suspend/Execute Line)", line:"This is the time to price, sell, or put protection in place, following the plan you wrote while the market was quiet." }
   };
   /* commentary status codes -> page states */
