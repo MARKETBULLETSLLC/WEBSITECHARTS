@@ -14,12 +14,12 @@
     {
       "date": "2026-09-14",
       "anchor": "high",
-      "text": "Status Change Sep 14|on Close Below 731^4|Exit All Deferred Tranches"
+      "text": "Status Change Sep 14|on Close Below 731^4 (Dec '26)|Exit All Deferred Tranches"
     },
     {
       "date": "2026-09-28",
       "anchor": "low",
-      "text": "Status Change|On Close Below 696^2|Execute Sales as Scheduled|Sep 28, 2026",
+      "text": "Status Change|On Close Below 696^2 (Dec '26)|Execute Sales as Scheduled|Sep 28, 2026",
       "align": "right"
     }
   ],
