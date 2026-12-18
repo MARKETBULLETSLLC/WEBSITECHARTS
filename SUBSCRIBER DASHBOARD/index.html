@@ -908,15 +908,22 @@ const MB_CONFIG = {
      FWH: €/tonne (e.g. '211.00')
      chgDir: 'up', 'dn', or 'flat'                   */
   prices: [
-    { contract:'Chicago SRW (Jul) · Wed', exchange:'CBOT', ticker:'ZW', unit:'$/bu',
-      open:'5.76¼',  high:'5.76¼',  low:'5.61¼',  close:'5.61¼',  chg:'—',  chgDir:'flat' },
-    { contract:'Kansas City HRW (Mar) · Mon', exchange:'KCBT', ticker:'KE', unit:'$/bu',
-      open:'—',  high:'—',  low:'—',  close:'6.03',  chg:'-0.04¼',  chgDir:'dn' },
-    { contract:'Minneapolis HRS (Mar) · Mon', exchange:'MGEX', ticker:'MWE', unit:'$/bu',
-      open:'—',  high:'—',  low:'—',  close:'6.14¼',  chg:'-0.10¼',  chgDir:'dn' },
+    { contract:'Chicago SRW (Mar) · Thu', exchange:'CBOT', ticker:'ZW', unit:'$/bu',
+      open:'—',  high:'—',  low:'—',  close:'5.52½',  chg:'+0.06¼',  chgDir:'up' },
+    { contract:'Kansas City HRW (Mar) · Thu', exchange:'KCBT', ticker:'KE', unit:'$/bu',
+      open:'—',  high:'—',  low:'—',  close:'5.96½',  chg:'+0.04¾',  chgDir:'up' },
+    { contract:'Minneapolis HRS (Mar) · Thu', exchange:'MGEX', ticker:'MWE', unit:'$/bu',
+      open:'—',  high:'—',  low:'—',  close:'6.15',  chg:'-0.01½',  chgDir:'dn' },
     { contract:'Paris Milling FWH (Mar) · Mon', exchange:'Euronext', ticker:'EBM', unit:'€/t',
       open:'235.50',  high:'237.75',  low:'235.00',  close:'236.00',  chg:'+0.50',  chgDir:'up' },
   ],
+  /* NOTE 2026-12-18 (Fri): SRW/HRW/HRS rows are Thu 12/17 MARCH '27 closes.
+     - TFM Daily Market Summary 12-17-2026: Chicago 552-1/2 +6-1/4, KC 596-1/2 +4-3/4, MIAX 615 -1-1/2.
+       Brownfield closing futures Dec 17 agrees on Chicago ($5.52 1/2, +6 1/4). ADMIS Ag Market View
+       Dec 17: KC/CGO +$.04-.06 (agrees), MIAX -$.02-.03 (TFM -1-1/2 is ~1/2c off; check vs TN).
+     - O/H/L dashes: no verified source. Chicago back to March (12/17 commit had put Jul '27 in).
+     - Paris row still Mon 12/14: no Thu settle found; needs Gary's TN data line.
+     Older note follows. */
   /* NOTE 2026-12-15 (Tue pre-dawn): rows are Mon 12/14 MARCH '27 settles.
      - SRW/HRW/HRS close + change: ADM Investor Services "Ag Market View for Dec 14.2026";
        Pro Farmer After the Bell (Dec 14) agrees except KC last trade 6.02 vs ADMIS 6.03.
