@@ -8,7 +8,7 @@ Builds charts/COT_SRW_OI_W.png from free, keyless public data:
     market code 001602 = WHEAT-SRW, Chicago Board of Trade:
       - total open interest (all contract months)
       - managed money long / short  -> net
-  * Price on each COT "as of" Tuesday:
+  * Price on each COT "as of" date (normally a Tuesday; the CFTC sometimes shifts it):
       - Gary's Trade Navigator daily export (Comb Cont Liq) wherever it covers the week,
         so the line matches every other gallery chart;
       - otherwise the live lead contract from Yahoo Finance (e.g. ZWZ26.CBT).
@@ -207,7 +207,7 @@ def yahoo_history(ticker: str, start: pd.Timestamp, cache: dict) -> pd.Series:
 
 
 def price_on(s: pd.Series, d: pd.Timestamp) -> float:
-    """Close on the COT Tuesday; if that day didn't trade, the last session before it (≤4 days back)."""
+    """Close on the COT as-of date; if that day didn't trade, the last session before it (≤4 days back)."""
     if s.empty:
         return float("nan")
     prior = s[(s.index <= d) & (s.index > d - pd.Timedelta(days=5))]
@@ -287,7 +287,7 @@ def draw(df: pd.DataFrame, out: Path) -> None:
     ax_p.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"${v / 100:.2f}"))
     ax_p.plot([last.date], [last.price], "o", ms=8, color=PRICE_COLOR, mec=SURFACE, mew=2, zorder=5)
     end_label(ax_p, last.date, last.price, dollars(last.price))
-    panel_title(ax_p, "PRICE  ·  Chicago SRW settlement each COT Tuesday")
+    panel_title(ax_p, "PRICE  ·  Chicago SRW settlement on each COT as-of date")
 
     recent = df.tail(26)
     hi = recent.loc[recent["price"].idxmax()]
@@ -342,7 +342,8 @@ def draw(df: pd.DataFrame, out: Path) -> None:
     # ── Header: title + as-of (left); this week's read + since-the-high (right)
     fig.text(0.035, 0.955, "Chicago SRW Wheat — Price vs. Open Interest", fontsize=24,
              fontweight="bold", color=INK, va="top")
-    fig.text(0.035, 0.885, f"Weekly  ·  CFTC Commitments of Traders as of Tuesday, {last.date:%B} {last.date.day}, "
+    # Weekday comes from the date: the CFTC sometimes reports off-Tuesday (Dec 14 & 16, 2026).
+    fig.text(0.035, 0.885, f"Weekly  ·  CFTC Commitments of Traders as of {last.date:%A}, {last.date:%B} {last.date.day}, "
              f"{last.date:%Y}", fontsize=13, color=INK_MUTED, va="top")
     hx = 0.50
     if last.regime:
