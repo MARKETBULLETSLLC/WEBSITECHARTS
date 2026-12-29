@@ -1,5 +1,5 @@
 <!-- MarketBullets · Input Cost Watch · one Squarespace Code Block. Paste this whole file into a single Code Block (HTML mode).
-     VERSION: 2026-12-29 · fix #1 from the 12/28 evaluation (figures reconciled, every calculator default dated)
+     VERSION: 2026-12-29b · SPR chart promoted to Fuel's main charts ("The crude cushion"); includes fix #1 from the 12/28 evaluation
      Page address: /icw
      HOW IT WORKS
      - Hub and spoke: the hub shows one tile per input. Each tile opens that input's own view in place, with its own link
@@ -441,13 +441,15 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
         ] },
         { title: "At the pump, West Coast", note: "U.S. EIA · weekly", cards: [
           ["ICW_FUEL_WCDSL", "West Coast diesel, retail", "Weekly", "Thirty years of the regional diesel price, seasons and spikes included.", "U.S. EIA via FRED", "Since 1994"]
+        ] },
+        { title: "The crude cushion", note: "U.S. DOE · emergency crude oil stocks", cards: [
+          ["ICW_FUEL_SPR", "U.S. Strategic Petroleum Reserve", "As of Dec 25, 2026", "The nation’s emergency crude, at its lowest since 1982. A thinner cushion the next time oil supplies get pinched.", "MarketBullets chart · U.S. DOE and EIA", "1981 to 2026"]
         ] }
       ],
       drill: { label: "Dig deeper", hint: "The futures markets that lead the farm diesel price", subs: [
         { title: "Diesel and crude oil futures", note: "Futures lead the delivered price by weeks", cards: [
           ["NRG_HO_M", "ULSD diesel futures, monthly", "Monthly", "The traded diesel contract; dealer prices tend to follow it.", "MarketBullets chart · NYMEX ULSD", "Live chart"],
-          ["NRG_CL_W", "Crude oil futures, weekly", "Weekly", "Crude sets the floor under every refined fuel.", "MarketBullets chart · NYMEX WTI with Brent", "Live chart"],
-          ["ICW_FUEL_SPR", "U.S. Strategic Petroleum Reserve", "As of Dec 25, 2026", "The nation’s emergency crude, at its lowest since 1982. A thinner cushion the next time oil supplies get pinched.", "MarketBullets chart · U.S. DOE and EIA", "1981 to 2026"]
+          ["NRG_CL_W", "Crude oil futures, weekly", "Weekly", "Crude sets the floor under every refined fuel.", "MarketBullets chart · NYMEX WTI with Brent", "Live chart"]
         ] }
       ] } },
 
