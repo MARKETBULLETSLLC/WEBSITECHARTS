@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Commentary Archive — MarketBullets®</title>
+<!-- ══════════════════════════════════════════════════
+     MarketBullets® Commentary Archive
+     Nothing here is edited by hand. The page reads commentary/archive.json
+     (built by tools/build_archive.py on every publish) and the report .md
+     files, so a new commentary files itself.
+     Link straight to a report:  commentary-archive.html#2026-12-21
+══════════════════════════════════════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Tokens match the Members Dashboard */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --page:#F7F3EA; --band:#EFE8D8; --card:#FFFFFF;
+  --ink:#1F180F; --text:#3F3424; --muted:#6B5A3E;
+  --wheat:#8A6400; --link:#7A5800; --gold:#D4A051;
+  --rule:rgba(138,100,0,.28); --rule-lt:rgba(138,100,0,.15);
+  --serif:'DM Serif Display',Georgia,serif;
+  --body:'Lora',Georgia,serif;
+  --mono:'IBM Plex Mono','Courier New',monospace;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--page);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;}
+a{color:var(--link);}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+[hidden]{display:none!important;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+.small{font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--muted);}
+
+/* ── Index: title and price line ── */
+.top{padding:48px 0 32px;}
+.top h1{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1.05;color:var(--ink);text-wrap:balance;}
+.top p{max-width:62ch;margin-top:14px;font-size:17px;}
+.line-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding-top:20px;border-top:2px solid var(--gold);}
+.line-head h2{font-family:var(--body);font-size:17px;font-weight:700;color:var(--ink);}
+.tabs{display:flex;gap:4px;}
+.tabs button{font-family:var(--mono);font-size:13px;padding:6px 12px;border:1px solid var(--rule);border-radius:3px;}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink);}
+.plot{position:relative;margin-top:12px;touch-action:pan-y;}
+.plot svg{display:block;width:100%;overflow:visible;}
+.plot text{font-family:var(--mono);font-size:12px;fill:var(--muted);}
+.plot .end{font-family:var(--body);font-weight:700;font-size:16px;fill:var(--ink);}
+.grid{stroke:var(--rule-lt);} .price{fill:none;stroke:var(--wheat);stroke-width:2;stroke-linejoin:round;}
+.cross{stroke:var(--rule);}
+.pin circle.dot{fill:var(--ink);stroke:var(--page);stroke-width:2;transition:r .12s;}
+.pin .hit{fill:transparent;}
+.pin:hover .dot,.pin:focus .dot,.pin.on .dot{r:8;fill:var(--wheat);}
+.pin:focus{outline:none;} .pin:focus-visible .dot{stroke:var(--gold);stroke-width:3;}
+.tip{position:absolute;top:0;left:0;max-width:260px;padding:9px 12px;background:var(--ink);color:#F5E6C0;border-radius:3px;pointer-events:none;font-size:14px;line-height:1.35;z-index:2;}
+.tip b{display:block;font-weight:700;}
+
+/* ── Index: search and list ── */
+.find{position:sticky;top:0;z-index:3;background:var(--page);padding:16px 0 12px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;}
+.find input{flex:1 1 280px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:10px 14px;}
+.find input::placeholder{color:var(--muted);}
+.month{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--wheat);padding:32px 0 6px;}
+.row{display:grid;grid-template-columns:92px 1fr 230px;gap:4px 28px;padding:20px 0;border-top:1px solid var(--rule-lt);color:inherit;text-decoration:none;}
+.month + .row{border-top:0;}
+.row .day{font-family:var(--mono);font-size:13px;color:var(--muted);line-height:1.45;}
+.row .day b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;color:var(--ink);}
+.row h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.18;color:var(--ink);text-wrap:balance;}
+.row:hover h3{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;}
+.row .said{margin-top:6px;}
+.row .snip{margin-top:8px;font-size:15px;color:var(--muted);}
+mark{background:#F5DFA8;color:inherit;padding:0 1px;}
+.row .then{font-size:15px;line-height:1.5;color:var(--muted);text-align:right;}
+.row .then strong{display:block;font-size:20px;font-weight:700;color:var(--ink);}
+.none{padding:40px 0;}
+
+/* ── One report ── */
+.bar{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--rule);}
+.bar a{font-family:var(--mono);font-size:14px;}
+.report header{padding:36px 0 26px;}
+.report header p{font-family:var(--mono);font-size:14px;color:var(--wheat);}
+.report h1{font-family:var(--serif);font-weight:400;font-size:50px;line-height:1.07;color:var(--ink);margin-top:10px;text-wrap:balance;max-width:20em;outline:none;}
+.after{background:var(--band);padding:24px 28px;border-radius:4px;}
+.after h2{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ink);line-height:1.2;}
+.after .quote{margin-top:4px;font-size:17px;}
+.after .scroll{overflow-x:auto;margin:16px 0 12px;}
+.after table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:lining-nums tabular-nums;}
+.after th,.after td{text-align:right;padding:8px 0 8px 18px;border-top:1px solid var(--rule);font-weight:400;white-space:nowrap;vertical-align:top;}
+.after th:first-child{text-align:left;padding-left:0;}
+.after thead th{border-top:0;color:var(--muted);font-size:14px;}
+.after td b{font-weight:700;color:var(--ink);}
+.after td span{display:block;font-size:14px;color:var(--muted);}
+.prose{max-width:720px;margin:36px auto 0;font-size:17.5px;line-height:1.75;}
+.prose p,.prose ul,.prose ol{margin-bottom:20px;}
+.prose ul,.prose ol{padding-left:22px;} .prose li{margin-bottom:9px;} .prose li::marker{color:var(--wheat);}
+.prose strong{color:var(--ink);}
+.prose a{text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere;}
+.brief{padding-bottom:12px;margin-bottom:32px;border-bottom:2px solid var(--gold);font-size:16.5px;line-height:1.6;}
+figure{margin:28px -60px 32px;}
+figure button{display:block;width:100%;border:1px solid var(--rule);cursor:zoom-in;overflow:hidden;background:var(--card);}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1876/732;object-fit:contain;}
+/* Same crop the dashboard applies: hides the moving-average label on the BoR chart */
+img.bor{aspect-ratio:1876/660!important;object-fit:cover!important;object-position:center bottom;}
+figcaption{margin-top:8px;}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:48px 0 0;padding-top:24px;border-top:1px solid var(--rule);}
+.nav a{text-decoration:none;font-family:var(--serif);font-size:20px;line-height:1.25;color:var(--ink);}
+.nav a:hover{color:var(--link);}
+.nav a span{display:block;font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:4px;}
+.nav a:last-child{text-align:right;grid-column:2;}
+dialog{margin:auto;border:0;background:none;width:96vw;max-width:1876px;}
+dialog::backdrop{background:rgba(15,11,7,.93);}
+dialog img{display:block;width:100%;height:auto;max-height:86vh;object-fit:contain;}
+dialog div{display:flex;justify-content:space-between;gap:20px;padding:10px 2px;font-family:var(--mono);font-size:13px;color:#F5E6C0;}
+dialog button{text-decoration:underline;}
+footer{margin-top:64px;padding:26px 0 48px;border-top:1px solid var(--rule);}
+footer p{max-width:85ch;} footer p + p{margin-top:8px;}
+
+@media(max-width:860px){ figure{margin-left:0;margin-right:0;} }
+@media(max-width:700px){
+  .wrap{padding:0 20px;} .top{padding:32px 0 24px;} .top h1{font-size:38px;} .top p{font-size:16px;}
+  .row{grid-template-columns:54px 1fr;gap:4px 14px;} .row h3{font-size:21px;} .row .day b{font-size:28px;}
+  .row .then{grid-column:2;text-align:left;margin-top:8px;} .row .then strong{font-size:16px;}
+  .report h1{font-size:33px;} .report header{padding:26px 0 20px;}
+  .after{margin:0 -20px;padding:20px;border-radius:0;} .prose{font-size:16.5px;}
+  /* phones: a zoomed chart is wider than the screen, swipe sideways to read it */
+  dialog{overflow-x:auto;} dialog img{width:940px;max-width:none;max-height:none;} dialog div{position:sticky;left:0;width:94vw;}
+  /* phones: the outcome table turns into one line per date */
+  .after thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;}
+  .after table,.after tbody{display:block;}
+  .after tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);padding:8px 0;}
+  .after tbody th,.after td{border:0;padding:2px 0;text-align:left;white-space:normal;}
+  .after tbody th{grid-column:1/-1;color:var(--ink);font-weight:600;}
+  .after td::before{content:attr(data-m);display:block;font-size:12.5px;color:var(--muted);}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;} *{transition:none!important;}}
+@media print{.bar,.nav,.find,dialog{display:none;} figure{margin:16px 0;break-inside:avoid;} body{background:#fff;}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"><p class="none">Opening the archive…</p></main>
+<div class="wrap"><footer class="small">
+  <p id="older">Looking for something earlier? <a href="https://www.marketbulletsllc.com/pdf#archive" target="_top">Older reports, back to February 2023</a></p>
+  <p>Prices are end-of-day futures settlements for one contract month, so contract rolls don’t distort the comparison. They leave out basis, carry and storage. This is a record of what was written and where the market went, not a trading result. Futures trading involves risk, and past prices don’t predict future ones.</p>
+  <p>© MarketBullets LLC · More Sense Per Bushel™</p>
+</footer></div>
+<dialog id="zoom" aria-label="Chart"><img alt=""><div><span></span><button type="button">Close</button></div></dialog>
+
+<script>
+(function(){
+'use strict';
+var REPO = 'https://raw.githubusercontent.com/MARKETBULLETSLLC/WEBSITECHARTS/';
+/* On your own machine (python -m http.server in the repo root) read the local files */
+var BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '/commentary/' : REPO + 'main/commentary/';
+var app = document.getElementById('app'), zoom = document.getElementById('zoom');
+var DATA, TEXT = {}, listScroll = 0, lastQuery = '', tab = null;
+var MON = 'January February March April May June July August September October November December'.split(' ');
+var DAY = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+var CHARTS = {
+  WHEAT_SRW_BOR_D:'Box-o-Rox, daily', WHEAT_SRW_D:'Chicago SRW, daily', WHEAT_SRW_W:'Chicago SRW, weekly',
+  WHEAT_SRW_30Min:'Chicago SRW, 30-minute', WHEAT_HRW_D:'Kansas City HRW, daily', WHEAT_HRS_D:'Minneapolis HRS, daily',
+  WHEAT_FWH_D:'Paris milling wheat, daily', COT_SRW_W:'Funds in Chicago wheat, weekly', COT_HRW_W:'Funds in Kansas City wheat, weekly',
+  IDX_DXY_W:'U.S. dollar index, weekly', IDX_BDI_W:'Baltic Dry Index, weekly', NRG_CL_D:'Crude oil, daily', NRG_CL_W:'Crude oil, weekly',
+  GRAIN_S_D:'Soybeans, daily', SPDINTER_SRW_HRW_M:'Kansas City–Chicago spread, monthly', SPDINTER_HRW_FWH_W:'Kansas City–Paris spread, weekly'
+};
+
+/* ── formatting ── */
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function D(iso){ var p = iso.split('-'); return new Date(+p[0], p[1]-1, +p[2]); }
+function short(iso){ var d = D(iso); return MON[d.getMonth()].slice(0,3) + ' ' + d.getDate(); }
+function long(iso){ var d = D(iso); return DAY[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
+function quarter(c){ var q = Math.round(c * 4); return [Math.floor(q / 4), ['','¼','½','¾'][q % 4]]; }
+function usd(c){ var q = quarter(c); return '$' + Math.floor(q[0]/100) + '.' + ('0' + q[0] % 100).slice(-2) + q[1]; }
+function move(from, to){
+  var d = to - from, a = Math.abs(d), q = quarter(a);
+  if (!a) return 'unchanged';
+  return (d > 0 ? 'up ' : 'down ') + (a >= 100 ? usd(a) : (q[0] || '') + q[1] + '¢');
+}
+function contract(c){ return MON.filter(function(m){ return m.slice(0,3).toUpperCase() === c.slice(0,3); })[0] + ' ’' + c.slice(3); }
+function find(date){ return DATA.entries.filter(function(e){ return e.date === date; })[0]; }
+function pinned(e, name){
+  var k = Object.keys(e.charts).filter(function(x){ return x.toLowerCase() === name.toLowerCase(); })[0];
+  return k && { src: REPO + e.charts[k], name: k };
+}
+
+/* ── report text (.md) to HTML ── */
+function inline(s, e){
+  var keep = [];
+  function hold(h){ keep.push(h); return '\u0000' + (keep.length - 1) + '\u0000'; }
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function(_, label, url){
+    var m = /\/main\/charts\/([\w-]+)\.png/i.exec(url), p = m && pinned(e, m[1]);
+    /* chart links open the version from that morning, not today's file */
+    var open = p ? '<a href="' + esc(p.src) + '" data-zoom="' + esc(p.name) + '">'
+                 : '<a href="' + esc(url) + '" target="_blank" rel="noopener">';
+    return hold(open) + label + hold('</a>');
+  });
+  s = esc(s).replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+            .replace(/\*\*(.+?)\*\*(?!\*)/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  return s.replace(/\u0000(\d+)\u0000/g, function(_, i){ return keep[i]; });
+}
+function figure(name, caption, e){
+  var p = pinned(e, name);
+  if (!p) return '';
+  var title = caption || CHARTS[p.name] || p.name.replace(/_/g, ' ');
+  return '<figure><button type="button" data-zoom="' + esc(p.name) + '" data-src="' + esc(p.src) + '" data-title="' + esc(title) + '">' +
+    '<img loading="lazy" src="' + esc(p.src) + '" alt="' + esc(title) + '"' + (/_BOR_/.test(p.name) ? ' class="bor"' : '') + '></button>' +
+    '<figcaption class="small">' + esc(title) + '. As it looked for this report.</figcaption></figure>';
+}
+var TAG = /\[chart:\s*([^\]|]+?)\s*(?:\|\s*([^\]]*?)\s*)?\]/gi;
+function render(md, e){
+  var seen = {}, lines = md.replace(/\r/g, '').split('\n'), out = [], para = [], list = null, n = 0;
+  while (n < lines.length && !lines[n].trim()) n++;
+  lines = lines.slice(n + 1);                                   /* headline is shown above */
+  function charts(line){                                        /* each chart once, where the report first places it */
+    var h = '';
+    line.replace(TAG, function(_, name, cap){
+      if (!seen[name]) { seen[name] = 1; h += figure(name, cap, e); }
+    });
+    return h;
+  }
+  function flush(){
+    if (para.length) out.push('<p>' + para.join(' ') + '</p>');
+    if (list) out.push('<' + list.tag + '>' + list.items.map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</' + list.tag + '>' + list.after);
+    para = []; list = null;
+  }
+  var cut = lines.findIndex(function(l){ return l.trim() === '---'; });
+  var bodyTags = cut < 0 ? '' : lines.slice(cut).join('\n').toLowerCase();
+  lines.forEach(function(raw, i){
+    var l = raw.trim(), m;
+    if (l === '---') { flush(); if (i === cut) out = ['<div class="brief">' + out.join('') + '</div>']; return; }
+    if (!l) { flush(); return; }
+    if ((m = /^(?:([-*])|\d+\.)\s+(.*)$/.exec(l))) {
+      var tag = m[1] ? 'ul' : 'ol';
+      if (!list || list.tag !== tag) { flush(); list = { tag: tag, items: [], after: '' }; }
+      list.items.push(inline(m[2].replace(TAG, '').trim(), e));
+      /* a bullet's chart waits for the body if the body shows it too */
+      m[2].replace(TAG, function(t, name){ if (bodyTags.indexOf('[chart: ' + name.toLowerCase()) < 0 || i > cut) list.after += charts(t); });
+      return;
+    }
+    if (list) flush();
+    var text = l.replace(TAG, '').trim(), figs = charts(l);
+    if (text) para.push(inline(text, e) + (/ {2}$/.test(raw) ? '<br>' : ''));
+    if (figs) { flush(); out.push(figs); }
+  });
+  flush();
+  return out.join('');
+}
+
+function getText(e){
+  if (!TEXT[e.date]) {
+    TEXT[e.date] = fetch(BASE + e.file, { cache:'no-cache' }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); });
+    TEXT[e.date].catch(function(){ delete TEXT[e.date]; });
+  }
+  return TEXT[e.date];
+}
+
+/* ── price line ── */
+function drawLine(box){
+  var tape = DATA.tapes[tab], W = box.clientWidth, H = W < 600 ? 250 : 330;
+  if (!tape || !W) return;
+  var L = 48, R = W < 600 ? 58 : 74, T = 22, B = 28;
+  var t0 = +D(tape[0][0]), t1 = +D(tape[tape.length-1][0]);
+  var v = tape.map(function(p){ return p[1]; }), step = 50;
+  var lo = Math.floor(Math.min.apply(0, v) / step) * step, hi = Math.ceil(Math.max.apply(0, v) / step) * step;
+  function x(iso){ return L + (+D(iso) - t0) / ((t1 - t0) || 1) * (W - L - R); }
+  function y(c){ return T + (hi - c) / ((hi - lo) || 1) * (H - T - B); }
+  var s = '<svg height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="' + contract(tab) + ' Chicago wheat settlements with a marker for each report">';
+  for (var g = lo; g <= hi; g += step) s += '<line class="grid" x1="' + L + '" x2="' + (W-R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="0" y="' + (y(g)+4) + '">' + usd(g) + '</text>';
+  var m = new Date(t0); m = new Date(m.getFullYear(), m.getMonth() + (m.getDate() > 1 ? 1 : 0), 1);
+  for (; +m <= t1; m = new Date(m.getFullYear(), m.getMonth()+1, 1)) {
+    var mx = L + (+m - t0) / (t1 - t0) * (W - L - R);
+    s += '<text x="' + mx + '" y="' + (H-6) + '">' + MON[m.getMonth()].slice(0,3) + '</text>';
+  }
+  var last = tape[tape.length-1];
+  s += '<path class="price" d="M' + tape.map(function(p){ return x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1); }).join('L') + '"/>' +
+       '<line class="cross" y1="' + T + '" y2="' + (H-B) + '" visibility="hidden"/>' +
+       '<text class="end" x="' + (x(last[0])+9) + '" y="' + (y(last[1])+14) + '">' + usd(last[1]) + '</text>' +
+       '<text x="' + (x(last[0])+9) + '" y="' + (y(last[1])+30) + '">' + short(last[0]) + '</text>';
+  var stack = {}, pins = DATA.entries.filter(function(e){ return e.market && e.market.contract === tab; }).reverse();
+  pins.forEach(function(e){
+    var f = e.market.filed, k = stack[f.date] = (stack[f.date] || 0) + 1;     /* two reports off one close: stack them */
+    var cx = x(f.date).toFixed(1), cy = (y(f.zw) - (k-1) * 15).toFixed(1);
+    s += '<a class="pin" href="#' + e.date + '" data-date="' + e.date + '" aria-label="' + esc(short(e.date) + ': ' + e.headline) + '">' +
+         '<circle class="hit" cx="' + cx + '" cy="' + cy + '" r="13"/><circle class="dot" cx="' + cx + '" cy="' + cy + '" r="6"/></a>';
+  });
+  box.innerHTML = s + '</svg><div class="tip" hidden></div>';
+  var tip = box.querySelector('.tip'), cross = box.querySelector('.cross');
+  function show(px, py, html){
+    tip.innerHTML = html; tip.hidden = false;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(0, Math.min(W - w, px + (px > W * .6 ? -w - 14 : 14))) + 'px';
+    tip.style.top = Math.max(0, py - h - 12) + 'px';
+    cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.setAttribute('visibility', 'visible');
+  }
+  function hide(){ tip.hidden = true; cross.setAttribute('visibility', 'hidden'); }
+  function pinTip(a){
+    var e = find(a.dataset.date), c = a.querySelector('.dot');
+    show(+c.getAttribute('cx'), +c.getAttribute('cy'), '<b>' + short(e.date) + ' report · ' + usd(e.market.filed.zw) + '</b>' + esc(e.headline));
+  }
+  box.onpointermove = function(ev){
+    var a = ev.target.closest('.pin');
+    if (a) return pinTip(a);
+    var px = ev.clientX - box.getBoundingClientRect().left;
+    var p = tape.reduce(function(b, q){ return Math.abs(x(q[0]) - px) < Math.abs(x(b[0]) - px) ? q : b; });
+    show(x(p[0]), y(p[1]), '<b>' + short(p[0]) + ' · ' + usd(p[1]) + '</b>');
+  };
+  box.onpointerleave = hide;
+  box.querySelectorAll('.pin').forEach(function(a){ a.onfocus = function(){ pinTip(a); }; a.onblur = hide; });
+}
+
+/* ── index ── */
+function rowHTML(e, snip){
+  var k = e.market, d = D(e.date), then = '';
+  if (k) then = k.latest
+    ? '<strong>' + move(k.filed.zw, k.latest.zw) + '</strong>' + usd(k.filed.zw) + ' then<br>' + usd(k.latest.zw) + ' on ' + short(k.latest.date)
+    : '<strong>' + usd(k.filed.zw) + '</strong>no later close yet';
+  return '<a class="row" href="#' + e.date + '" data-date="' + e.date + '"><div class="day"><b>' + d.getDate() + '</b>' + DAY[d.getDay()].slice(0,3) + '</div>' +
+    '<div><h3>' + esc(e.headline) + '</h3>' + (snip ? '<p class="snip">' + snip + '</p>' : e.call ? '<p class="said">“' + esc(e.call) + '”</p>' : '') + '</div>' +
+    '<div class="then">' + then + '</div></a>';
+}
+function listHTML(rows){
+  var month = '';
+  return rows.map(function(r){
+    var d = D(r.e.date), m = MON[d.getMonth()] + ' ' + d.getFullYear(), h = m !== month ? '<h2 class="month">' + m + '</h2>' : '';
+    month = m; return h + rowHTML(r.e, r.snip);
+  }).join('');
+}
+function plain(md){
+  return md.replace(TAG, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^#+\s*|^[-]\s+|^---$/gm, '').replace(/\*/g, '').replace(/\s+/g, ' ');
+}
+/* straight and curly quotes match each other */
+function fold(s){ return s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"'); }
+function search(q){
+  lastQuery = q;
+  var list = document.getElementById('list'), count = document.getElementById('count'), all = DATA.entries;
+  var words = fold(q).split(/\s+/).filter(Boolean);
+  if (!words.length) {
+    list.innerHTML = listHTML(all.map(function(e){ return { e:e }; }));
+    count.textContent = all.length + ' reports';
+    return Promise.resolve();
+  }
+  var failed = 0;
+  return Promise.all(all.map(function(e){
+    return getText(e).then(plain, function(){ failed++; return e.headline + ' ' + e.call; }).then(function(t){ return { e:e, t:t }; });
+  })).then(function(docs){
+    if (q !== lastQuery || !document.getElementById('list')) return;
+    var hits = docs.filter(function(d){ var f = fold(d.t); return words.every(function(w){ return f.indexOf(w) >= 0; }); });
+    hits.forEach(function(d){
+      /* prefer the whole phrase, and a spot past the headline */
+      var f = fold(d.t), skip = d.e.headline.length, at = f.indexOf(words.join(' '), skip);
+      if (at < 0) at = f.indexOf(words[0], skip);
+      if (at < 0) return;
+      var a = Math.max(0, at - 80), b = Math.min(d.t.length, at + 130);
+      if (a) a = d.t.indexOf(' ', a) + 1;
+      var part = d.t.slice(a, b), pf = fold(part), out = '', i = 0;
+      while (i < part.length) {
+        var w = words.filter(function(w){ return pf.startsWith(w, i); }).sort(function(x, y){ return y.length - x.length; })[0];
+        if (w) { out += '<mark>' + esc(part.substr(i, w.length)) + '</mark>'; i += w.length; } else out += esc(part[i++]);
+      }
+      d.snip = (a ? '…' : '') + out + '…';
+    });
+    list.innerHTML = hits.length ? listHTML(hits) : '<p class="none">No report mentions “' + esc(q) + '.” Try a single word, like <em>dollar</em> or <em>Russia</em>.</p>';
+    count.textContent = hits.length + ' of ' + all.length + ' reports' + (failed ? ' (' + failed + ' couldn’t be searched, try again)' : '');
+  });
+}
+function showIndex(){
+  document.title = 'Commentary Archive — MarketBullets®';
+  var tabs = Object.keys(DATA.tapes); tab = tab || tabs[tabs.length-1];
+  app.innerHTML = '<div class="top"><h1>What we said, and what happened next</h1>' +
+    '<p>Every report, with the charts as they looked that morning and the wheat price since. Pick a dot on the line, or read down the list.</p></div>' +
+    (tab ? '<section aria-label="Price line"><div class="line-head"><h2 id="line-title"></h2>' +
+      (tabs.length > 1 ? '<div class="tabs">' + tabs.map(function(c){ return '<button type="button" data-tab="' + c + '">' + contract(c) + '</button>'; }).join('') + '</div>' : '') +
+      '</div><div class="plot" id="plot"></div></section>' : '') +
+    '<div class="find"><input id="q" type="search" placeholder="Search every report" aria-label="Search every report" value="' + esc(lastQuery) + '"><span class="small" id="count" role="status"></span></div><div id="list"></div>';
+  function line(){
+    document.getElementById('line-title').textContent = contract(tab) + ' Chicago wheat, daily settlement. Each dot is a report.';
+    app.querySelectorAll('[data-tab]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.tab === tab); });
+    drawLine(document.getElementById('plot'));
+  }
+  if (tab) line();
+  app.querySelectorAll('[data-tab]').forEach(function(b){ b.onclick = function(){ tab = b.dataset.tab; line(); }; });
+  var timer; document.getElementById('q').oninput = function(){ var q = this.value.trim(); clearTimeout(timer); timer = setTimeout(function(){ search(q); }, 180); };
+  var list = document.getElementById('list');
+  function light(ev, on){
+    var r = ev.target.closest('.row'), p = r && app.querySelector('.pin[data-date="' + r.dataset.date + '"]');
+    if (p) p.classList.toggle('on', on);
+  }
+  list.onpointerover = function(ev){ light(ev, true); }; list.onpointerout = function(ev){ light(ev, false); };
+  search(lastQuery).then(function(){ window.scrollTo({ top:listScroll, behavior:'instant' }); });
+}
+
+/* ── one report ── */
+function afterHTML(e){
+  var k = e.market, h = '<section class="after"><h2>What we said</h2><p class="quote">' + (e.call ? '“' + esc(e.call) + '”' : 'See the report below.') +
+    (e.signal ? ' <span class="small">Box-o-Rox: ' + esc(e.signal) + '</span>' : '') + '</p>';
+  if (!k) return h + '</section>';
+  function cell(p, key, name){
+    if (!p || p[key] == null) return '<td data-m="' + name + '">not yet</td>';
+    var was = k.filed[key];
+    return '<td data-m="' + name + '"><b>' + usd(p[key]) + '</b>' + (p === k.filed || was == null ? '' : '<span>' + move(was, p[key]) + '</span>') + '</td>';
+  }
+  function row(label, p){ return '<tr><th scope="row">' + label + (p ? ', ' + short(p.date) : '') + '</th>' + cell(p, 'zw', 'Chicago') + cell(p, 'ke', 'Kansas City') + '</tr>'; }
+  h += '<div class="scroll"><table><thead><tr><th scope="col">What happened next</th><th scope="col">Chicago</th><th scope="col">Kansas City</th></tr></thead><tbody>' +
+    row('When written', k.filed) + row('One week later', k.week) + row('One month later', k.month) + row('Latest', k.latest) + '</tbody></table></div>';
+  if (k.high) h += '<p class="small">Since then Chicago has closed as high as ' + usd(k.high.zw) + ' (' + short(k.high.date) + ') and as low as ' + usd(k.low.zw) + ' (' + short(k.low.date) + '). ';
+  else h += '<p class="small">';
+  return h + contract(k.contract) + ' futures throughout, so these can differ from the contract quoted in the report.</p></section>';
+}
+function showReport(e){
+  var all = DATA.entries, i = all.indexOf(e), older = all[i+1], newer = all[i-1];
+  document.title = e.headline + ' — MarketBullets®';
+  app.innerHTML = '<nav class="bar" aria-label="Archive"><a href="#">← All reports</a><a href="#' + e.date + '" id="copy">Copy link</a></nav>' +
+    '<article class="report"><header><p>' + long(e.date) + ' · ' + esc(e.edition) + ' · ' + Math.max(1, Math.round(e.words / 230)) + ' min read</p><h1 tabindex="-1">' + esc(e.headline) + '</h1></header>' +
+    afterHTML(e) + '<div class="prose" id="prose"><p>Loading the report…</p></div></article>' +
+    '<nav class="nav" aria-label="More reports">' + (older ? '<a href="#' + older.date + '"><span>← ' + short(older.date) + '</span>' + esc(older.headline) + '</a>' : '') +
+    (newer ? '<a href="#' + newer.date + '"><span>' + short(newer.date) + ' →</span>' + esc(newer.headline) + '</a>' : '') + '</nav>';
+  window.scrollTo({ top:0, behavior:'instant' });
+  app.querySelector('h1').focus({ preventScroll:true });
+  document.getElementById('copy').onclick = function(ev){
+    var a = this; ev.preventDefault();
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ a.textContent = 'Link copied'; }, function(){ a.textContent = 'Copy the address bar instead'; });
+  };
+  getText(e).then(function(md){ if (current() === e) document.getElementById('prose').innerHTML = render(md, e); },
+    function(){ if (current() === e) document.getElementById('prose').innerHTML = '<p>The report text didn’t load. Check your connection and reload the page.</p>'; });
+}
+
+/* ── wiring ── */
+document.addEventListener('click', function(ev){
+  var z = ev.target.closest('[data-zoom]');
+  if (!z || ev.ctrlKey || ev.metaKey) return;
+  ev.preventDefault();
+  var img = zoom.querySelector('img'), title = z.dataset.title || CHARTS[z.dataset.zoom] || z.textContent;
+  img.src = z.dataset.src || z.href; img.alt = title;
+  img.className = /_BOR_/.test(z.dataset.zoom) ? 'bor' : '';
+  zoom.querySelector('span').textContent = title + ' · as of the ' + short(current().date) + ' report';
+  zoom.showModal();
+});
+zoom.onclick = function(ev){ if (ev.target.tagName !== 'IMG') zoom.close(); };
+function current(){ return find(location.hash.slice(1)); }
+var onIndex = false;
+function route(){
+  if (zoom.open) zoom.close();
+  var e = current();
+  if (e) { onIndex = false; showReport(e); } else { onIndex = true; showIndex(); }
+}
+addEventListener('scroll', function(){ if (onIndex && !current()) listScroll = scrollY; }, { passive:true });
+addEventListener('hashchange', route);
+var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ var p = document.getElementById('plot'); if (p) drawLine(p); }, 120); });
+history.scrollRestoration = 'manual';
+
+fetch(BASE + 'archive.json', { cache:'no-cache' }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(j){ DATA = j; route(); })
+  .catch(function(err){ console.error(err); app.innerHTML = '<p class="none">The archive didn’t load. Check your connection and reload the page.</p>'; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,915 @@
+{
+ "entries": [
+  {
+   "date": "2026-12-21",
+   "file": "2026-12-21.md",
+   "headline": "TRACKS IN THE SNOW, NO DEER YET",
+   "edition": "Pre-dawn",
+   "signal": "EXECUTE",
+   "call": "Stay on schedule.",
+   "words": 939,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-12-18",
+     "zw": 551.75,
+     "ke": 599.25
+    },
+    "week": null,
+    "month": null,
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-12-21",
+     "zw": 557.25,
+     "ke": 604.75
+    },
+    "low": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    }
+   },
+   "charts": {
+    "COT_SRW_W": "b852e5d6176dc8622039d71818bf50004ad1739b/charts/COT_SRW_W.png",
+    "IDX_BDI_W": "f7a43522e5e748dbbbf1511a500abec3d80ef745/charts/IDX_BDI_W.png",
+    "IDX_DXY_W": "4224ddd04360d06bc388cf78e445ec5e443683d8/charts/IDX_DXY_W.png",
+    "NRG_CL_D": "7adae117ca5d3c5cea9244655d581cb63940c5cd/charts/NRG_CL_D.png",
+    "WHEAT_HRS_D": "c87b9c8cc9a9a996e116bf6dbfb490e17f37c65d/charts/WHEAT_HRS_D.png",
+    "WHEAT_HRW_D": "adec535fe69725422f7f411e9a9055b9ccd63661/charts/WHEAT_HRW_D.png",
+    "WHEAT_SRW_BOR_D": "8c716ddb63b1129f235dc0eed09853acd97b0889/charts/WHEAT_SRW_BOR_D.png",
+    "WHEAT_SRW_D": "c14afb59688ceb45a06d326100bcaa17c104bb8e/charts/WHEAT_SRW_D.png"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "file": "2026-12-17.md",
+   "headline": "BUYERS GATHER IN THE GLOOM.",
+   "edition": "Pre-dawn",
+   "signal": "EXECUTE",
+   "call": "Reduce exposure, methodically.",
+   "words": 470,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-12-16",
+     "zw": 546.25,
+     "ke": 591.5
+    },
+    "week": null,
+    "month": null,
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-12-21",
+     "zw": 557.25,
+     "ke": 604.75
+    },
+    "low": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    }
+   },
+   "charts": {
+    "WHEAT_SRW_BOR_D": "b502b400a4162081cd69231dd79559e750364269/charts/WHEAT_SRW_BOR_D.png"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "file": "2026-12-15.md",
+   "headline": "THE HUNTER WHO WOULDN'T SHOOT.",
+   "edition": "Pre-dawn",
+   "signal": "EXECUTE",
+   "call": "Contract lows are rarely a happy place to sell futures.",
+   "words": 946,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-12-14",
+     "zw": 557.0,
+     "ke": 602.25
+    },
+    "week": {
+     "date": "2026-12-21",
+     "zw": 557.25,
+     "ke": 604.75
+    },
+    "month": null,
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-12-15",
+     "zw": 562.75,
+     "ke": 608.25
+    },
+    "low": {
+     "date": "2026-12-16",
+     "zw": 546.25,
+     "ke": 591.5
+    }
+   },
+   "charts": {
+    "COT_SRW_W": "b852e5d6176dc8622039d71818bf50004ad1739b/charts/COT_SRW_W.png",
+    "IDX_DXY_W": "395d7316a2f98b46d52a16045e0d32d096716542/charts/IDX_DXY_W.png",
+    "WHEAT_HRS_D": "fbbe9a8ef80e4de1799fef36ebacb5c7e82ccee2/charts/WHEAT_HRS_D.png",
+    "WHEAT_HRW_D": "d36cc7bea29a59c2122957ed842fb9e86e0a9c04/charts/WHEAT_HRW_D.png",
+    "WHEAT_SRW_BOR_D": "1dc2cfee0e03f0894335fbbad7f4b4786100d200/charts/WHEAT_SRW_BOR_D.png",
+    "WHEAT_SRW_D": "e9892ac13049483f51527615cbea1aeda96ede85/charts/WHEAT_SRW_D.png"
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "file": "2026-12-04.md",
+   "headline": "FOUR DAYS, HALF A PENNY.",
+   "edition": "Pre-dawn",
+   "signal": "EXECUTE",
+   "call": "Nothing in a sideways pen demands action on a Friday.",
+   "words": 1584,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-12-03",
+     "zw": 589.5,
+     "ke": 633.75
+    },
+    "week": {
+     "date": "2026-12-10",
+     "zw": 566.25,
+     "ke": 618.75
+    },
+    "month": null,
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-12-04",
+     "zw": 583.0,
+     "ke": 625.25
+    },
+    "low": {
+     "date": "2026-12-16",
+     "zw": 546.25,
+     "ke": 591.5
+    }
+   },
+   "charts": {
+    "IDX_DXY_W": "0f79386aeda0ebc93589cc944c755f3c011e1075/charts/IDX_DXY_W.png",
+    "NRG_CL_W": "441e41a1e19519761dd53b38a9924baf09da7358/charts/NRG_CL_W.png",
+    "SPD_SRW_H_K": "a8e4f385a282214ae602ca7e1f18405acc01f06d/charts/SPD_SRW_H_K.png",
+    "WHEAT_FWH_D": "e4d934b529d963c02fbd4022ab9bfdc0e4bb08a7/charts/WHEAT_FWH_D.png",
+    "WHEAT_HRS_D": "b16cbbca13493c231242632983e93023163b45b7/charts/WHEAT_HRS_D.png",
+    "WHEAT_HRW_D": "de4c225e783e10f056755b78af4c0d3ff3acda7c/charts/WHEAT_HRW_D.png",
+    "WHEAT_SRW_BOR_D": "e086e968f740e3c1e536d89736f8094a3e18c3d8/charts/WHEAT_SRW_BOR_D.png",
+    "WHEAT_SRW_D": "e8cdfe4a1becc4c58270c74211de90203ca424b0/charts/WHEAT_SRW_D.png"
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "file": "2026-12-01.md",
+   "headline": "THE MARKET IS PAYING YOU TO WAIT.",
+   "edition": "Pre-dawn",
+   "signal": "EXECUTE",
+   "call": "If you have storage and the cash flow allows it, ask for the deferred bid alongside the spot bid before you commit anything.",
+   "words": 855,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-11-30",
+     "zw": 588.0,
+     "ke": 626.25
+    },
+    "week": {
+     "date": "2026-12-07",
+     "zw": 579.5,
+     "ke": 626.5
+    },
+    "month": null,
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-12-02",
+     "zw": 594.75,
+     "ke": 633.5
+    },
+    "low": {
+     "date": "2026-12-16",
+     "zw": 546.25,
+     "ke": 591.5
+    }
+   },
+   "charts": {
+    "SPD_HRS_Z_H2": "bad18279fd2aa3b12db7a9ef5f67083335c01826/charts/SPD_HRS_Z_H2.png",
+    "SPD_HRW_Z_H2": "97833b6b976262ddaa7ddc2d851fb3ae699a27fa/charts/SPD_HRW_Z_H2.png",
+    "SPD_SRW_Z_H2": "8d888b5798ef4d8fbb9367845dac9108cf436de9/charts/SPD_SRW_Z_H2.png",
+    "WHEAT_SRW_BOR_D": "b3f42d84e43d4a79b650cb960da0ed13fdc5289e/charts/WHEAT_SRW_BOR_D.png",
+    "WHEAT_SRW_D": "9d343f47a0b33b012ef22929d3cfb074d94766bd/charts/WHEAT_SRW_D.png"
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "file": "2026-11-13.md",
+   "headline": "THE STREAK ENDS ON A WEAK REPORT.",
+   "edition": "Post-close",
+   "signal": "EXECUTE",
+   "call": "EXECUTE, on plan.",
+   "words": 2134,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-11-13",
+     "zw": 607.0,
+     "ke": 637.25
+    },
+    "week": {
+     "date": "2026-11-20",
+     "zw": 593.0,
+     "ke": 641.0
+    },
+    "month": {
+     "date": "2026-12-11",
+     "zw": 560.0,
+     "ke": 605.75
+    },
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-11-17",
+     "zw": 610.25,
+     "ke": 644.5
+    },
+    "low": {
+     "date": "2026-12-16",
+     "zw": 546.25,
+     "ke": 591.5
+    }
+   },
+   "charts": {
+    "IDX_DXY_W": "232d38efaa8f9ef3badae81661454161e9cd9e81/charts/IDX_DXY_W.png",
+    "SPDINTER_HRW_FWH_W": "d0f3f2436989c6b1048e1e4d4d4b8c72698a614f/charts/SPDINTER_HRW_FWH_W.png",
+    "WHEAT_FWH_D": "1e475e096acd445171d18543ec01315d08405f81/charts/WHEAT_FWH_D.png",
+    "WHEAT_HRW_D": "8983df5472d0ba18596d219ec623368f4e12ebd7/charts/WHEAT_HRW_D.png",
+    "WHEAT_SRW_30Min": "f9500b24ec1c570ec8e5d72d0a3ed3f4f8c37a3e/charts/WHEAT_SRW_30Min.png",
+    "WHEAT_SRW_BOR_D": "383294e5ef0345a08e17ac6ecb843c626d722466/charts/WHEAT_SRW_BOR_D.png",
+    "WHEAT_SRW_D": "ee6e4630da411ced38d5fba8dd54d5fd9a3ee1fc/charts/WHEAT_SRW_D.png",
+    "WHEAT_SRW_W": "76299880b11cd6105d2fdaf7337e1a54f5f4ef32/charts/WHEAT_SRW_W.png"
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "file": "2026-11-09.md",
+   "headline": "CHICAGO SOLD THE HANDSHAKE. THE WEEKEND SOUNDED LIKE WAR.",
+   "edition": "Pre-dawn",
+   "signal": "EXECUTE",
+   "call": "EXECUTE, on plan.",
+   "words": 3194,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-11-06",
+     "zw": 602.25,
+     "ke": 639.25
+    },
+    "week": {
+     "date": "2026-11-13",
+     "zw": 607.0,
+     "ke": 637.25
+    },
+    "month": {
+     "date": "2026-12-04",
+     "zw": 583.0,
+     "ke": 625.25
+    },
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-11-11",
+     "zw": 615.5,
+     "ke": 649.5
+    },
+    "low": {
+     "date": "2026-12-16",
+     "zw": 546.25,
+     "ke": 591.5
+    }
+   },
+   "charts": {
+    "GRAIN_S_D": "6722ecb05fd7fac2b9a3d7ae3180e6522a11ff44/charts/GRAIN_S_D.png",
+    "IDX_DXY_W": "73643b6ef6bc4b08125830c5d58d9de3785c1371/charts/IDX_DXY_W.png",
+    "NRG_CL_W": "fddd7be4962b7ed555cde077136fb9cb2e2dc680/charts/NRG_CL_W.png",
+    "SPDINTER_HRW_FWH_W": "2b0b494fb78b3477cf25a7d52fc9608b67d407bf/charts/SPDINTER_HRW_FWH_W.png",
+    "SPDINTER_SRW_HRW_M": "df10fc9add4461d31e4fa7effa97dd0887062a22/charts/SPDINTER_SRW_HRW_M.png",
+    "WHEAT_FWH_D": "51c9974728fc9c4bde1b17ca224320d4ab22e300/charts/WHEAT_FWH_D.png",
+    "WHEAT_HRS_D": "c17fdb03abf034d736ca70b4c114c8ad73bcd9ef/charts/WHEAT_HRS_D.png",
+    "WHEAT_HRW_D": "6d433db6914aef703734f22cc50f5a6f9ddfe916/charts/WHEAT_HRW_D.png",
+    "WHEAT_SRW_30Min": "b49ddd2613528513be28ebceb785e6ec4f973fc2/charts/WHEAT_SRW_30Min.png",
+    "WHEAT_SRW_BOR_D": "ab0c4360d9c4ea51df3d8c7b972138f8c07cecde/charts/WHEAT_SRW_BOR_D.png"
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "file": "2026-11-06.md",
+   "headline": "CHICAGO BROKE. PARIS BOUNCED. RUSSIA'S FARMERS SAID NO.",
+   "edition": "Post-close",
+   "signal": "EXECUTE",
+   "call": "EXECUTE, on plan.",
+   "words": 2644,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-11-06",
+     "zw": 602.25,
+     "ke": 639.25
+    },
+    "week": {
+     "date": "2026-11-13",
+     "zw": 607.0,
+     "ke": 637.25
+    },
+    "month": {
+     "date": "2026-12-04",
+     "zw": 583.0,
+     "ke": 625.25
+    },
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-11-11",
+     "zw": 615.5,
+     "ke": 649.5
+    },
+    "low": {
+     "date": "2026-12-16",
+     "zw": 546.25,
+     "ke": 591.5
+    }
+   },
+   "charts": {
+    "GRAIN_S_D": "6292bf1ad5ec8efeec6e9a111c4166e5e8470a1c/charts/GRAIN_S_D.png",
+    "IDX_DXY_W": "011e77add3ae4b77d0a96801d6e4a973bd4b6c3f/charts/IDX_DXY_W.png",
+    "NRG_CL_W": "884bdb8577ff5208e498db256031c45047b7bf6c/charts/NRG_CL_W.png",
+    "SPDINTER_HRW_FWH_W": "2b0b494fb78b3477cf25a7d52fc9608b67d407bf/charts/SPDINTER_HRW_FWH_W.png",
+    "SPDINTER_SRW_HRW_M": "df10fc9add4461d31e4fa7effa97dd0887062a22/charts/SPDINTER_SRW_HRW_M.png",
+    "WHEAT_FWH_D": "d91f56bf7c45b9976ed2364f5d7cc55f05dbee1d/charts/WHEAT_FWH_D.png",
+    "WHEAT_HRS_D": "ce4b12cc2788c5e9fd6f55354dd0f3b2ebc63ba8/charts/WHEAT_HRS_D.png",
+    "WHEAT_HRW_D": "929e2cfadccded94483d7b1dfb7809234f46f008/charts/WHEAT_HRW_D.png",
+    "WHEAT_SRW_30Min": "07e14b0015460140752326cbcc0f12c0cbd85d0f/charts/WHEAT_SRW_30Min.png",
+    "WHEAT_SRW_BOR_D": "75ab885d3a5845c4caa3ddaeb199ea055382b1dc/charts/WHEAT_SRW_BOR_D.png"
+   }
+  },
+  {
+   "date": "2026-10-27",
+   "file": "2026-10-27.md",
+   "headline": "HALF A SENTENCE FROM MOSCOW, A JOLT FROM BRASÍLIA, AND THE FED ON DECK",
+   "edition": "Pre-dawn",
+   "signal": "EXECUTE",
+   "call": "EXECUTE, on plan. This week, let the cash market do the work.",
+   "words": 2392,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-10-26",
+     "zw": 629.0,
+     "ke": 668.25
+    },
+    "week": {
+     "date": "2026-11-02",
+     "zw": 619.25,
+     "ke": 655.25
+    },
+    "month": {
+     "date": "2026-11-25",
+     "zw": 586.5,
+     "ke": 629.5
+    },
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-10-27",
+     "zw": 623.5,
+     "ke": 659.75
+    },
+    "low": {
+     "date": "2026-12-16",
+     "zw": 546.25,
+     "ke": 591.5
+    }
+   },
+   "charts": {
+    "GRAIN_S_D": "0544bec3aebd42b38336d173cac02a3e8e211e2a/charts/GRAIN_S_D.png",
+    "IDX_DXY_W": "ce0937869c65a15bc9b5dcb70115951f4041f5e8/charts/IDX_DXY_W.png",
+    "SPDINTER_SRW_HRW_M": "9d45b702b1bbd639906b43defe7f78485702e34c/charts/SPDINTER_SRW_HRW_M.png",
+    "WHEAT_SRW_30Min": "c8c68793316842ac1ee2196ef4eade2283afc323/charts/WHEAT_SRW_30Min.png",
+    "WHEAT_SRW_BOR_D": "b270f1984d346f423ddb6b60d4d4eefd1854c587/charts/WHEAT_SRW_BOR_D.png",
+    "WHEAT_SRW_D": "278c7c11de3c1418096f169b9aca3285e9faa817/charts/WHEAT_SRW_D.png"
+   }
+  },
+  {
+   "date": "2026-10-24",
+   "file": "2026-10-24.md",
+   "headline": "Eight Weeks Down, Two Days of Quiet, and One Date Circled: Nov. 10",
+   "edition": "Weekend",
+   "signal": "EXECUTE",
+   "call": "EXECUTE, on plan. Use the weekend to set Monday's orders.",
+   "words": 2191,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-10-23",
+     "zw": 637.5,
+     "ke": 673.75
+    },
+    "week": {
+     "date": "2026-10-30",
+     "zw": 617.25,
+     "ke": 653.25
+    },
+    "month": {
+     "date": "2026-11-20",
+     "zw": 593.0,
+     "ke": 641.0
+    },
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-10-26",
+     "zw": 629.0,
+     "ke": 668.25
+    },
+    "low": {
+     "date": "2026-12-16",
+     "zw": 546.25,
+     "ke": 591.5
+    }
+   },
+   "charts": {
+    "COT_HRW_W": "5f7c2b69b38ba85ac922b57b2349258048d6c5b2/charts/COT_HRW_W.png",
+    "COT_SRW_W": "66b2120fbda9b04f97258c4595a5d05e9df95caf/charts/COT_SRW_W.png",
+    "NRG_CL_D": "3b38475001d9c4a5ee36ccc6e63bbc8c1be553a4/charts/NRG_CL_D.png",
+    "SPDINTER_SRW_HRW_M": "7993584e5a8bd5fe7f0118cd02d05fa7c88d564a/charts/SPDINTER_SRW_HRW_M.png",
+    "WHEAT_SRW_BOR_D": "a10dcbb57f40e4d4844010f36680523217bbd663/charts/WHEAT_SRW_BOR_D.png",
+    "WHEAT_SRW_D": "53c8547b19b3bed1d238b6107a02a7dace6b0bde/charts/WHEAT_SRW_D.png",
+    "WHEAT_SRW_W": "7169ec097834a0d95fe42b39baa95061e72c522b/charts/WHEAT_SRW_W.png"
+   }
+  },
+  {
+   "date": "2026-10-19",
+   "file": "2026-10-19.md",
+   "headline": "ROUND TRIP: CHICAGO HANDS BACK THE WHOLE BLACK SEA RALLY",
+   "edition": "Pre-dawn",
+   "signal": "EXECUTE",
+   "call": "EXECUTE, on plan, not on panic.",
+   "words": 2111,
+   "market": {
+    "contract": "MAR27",
+    "filed": {
+     "date": "2026-10-16",
+     "zw": 674.5,
+     "ke": 715.25
+    },
+    "week": {
+     "date": "2026-10-23",
+     "zw": 637.5,
+     "ke": 673.75
+    },
+    "month": {
+     "date": "2026-11-13",
+     "zw": 607.0,
+     "ke": 637.25
+    },
+    "latest": {
+     "date": "2026-12-22",
+     "zw": 548.75,
+     "ke": 594.5
+    },
+    "high": {
+     "date": "2026-10-19",
+     "zw": 670.25,
+     "ke": 711.5
+    },
+    "low": {
+     "date": "2026-12-16",
+     "zw": 546.25,
+     "ke": 591.5
+    }
+   },
+   "charts": {
+    "COT_SRW_W": "3540c47db3ff60c64c3dd61a3d1be0905cd8ef09/charts/COT_SRW_W.png",
+    "NRG_CL_D": "1b9089b10663c1f019c77e99d3a77041774c276e/charts/NRG_CL_D.png",
+    "SPDINTER_SRW_HRW_M": "9e271f314e80b9acc3636c5be700ea99036bd0a4/charts/SPDINTER_SRW_HRW_M.png",
+    "WHEAT_FWH_D": "92190abc7ea453dcac1d50ca2a937f8090e343f7/charts/WHEAT_FWH_D.png",
+    "WHEAT_SRW_BOR_D": "fbb58137a8cf3bf89d76be9b1249dca1f00c3eec/charts/WHEAT_SRW_BOR_D.png",
+    "WHEAT_SRW_D": "efe70d504e2da42e29c85dd5be55ce7ce4c61975/charts/WHEAT_SRW_D.png",
+    "WHEAT_SRW_W": "0080ab03f6ee1db1fbde43a2c7317d2f01e91139/charts/WHEAT_SRW_W.png"
+   }
+  }
+ ],
+ "tapes": {
+  "MAR27": [
+   [
+    "2026-08-31",
+    789.75,
+    851.75
+   ],
+   [
+    "2026-09-01",
+    796.25,
+    856.5
+   ],
+   [
+    "2026-09-02",
+    791.25,
+    849.0
+   ],
+   [
+    "2026-09-03",
+    768.25,
+    826.25
+   ],
+   [
+    "2026-09-04",
+    748.0,
+    814.25
+   ],
+   [
+    "2026-09-09",
+    744.5,
+    819.5
+   ],
+   [
+    "2026-09-10",
+    756.75,
+    831.0
+   ],
+   [
+    "2026-09-11",
+    742.25,
+    812.75
+   ],
+   [
+    "2026-09-14",
+    739.5,
+    806.25
+   ],
+   [
+    "2026-09-15",
+    743.75,
+    809.75
+   ],
+   [
+    "2026-09-16",
+    748.75,
+    813.75
+   ],
+   [
+    "2026-09-17",
+    742.25,
+    806.5
+   ],
+   [
+    "2026-09-18",
+    729.5,
+    797.0
+   ],
+   [
+    "2026-09-21",
+    741.75,
+    807.0
+   ],
+   [
+    "2026-09-22",
+    732.5,
+    793.75
+   ],
+   [
+    "2026-09-23",
+    722.75,
+    783.5
+   ],
+   [
+    "2026-09-25",
+    718.75,
+    774.25
+   ],
+   [
+    "2026-09-28",
+    701.75,
+    756.75
+   ],
+   [
+    "2026-09-29",
+    707.0,
+    756.5
+   ],
+   [
+    "2026-09-30",
+    690.25,
+    745.75
+   ],
+   [
+    "2026-10-01",
+    695.5,
+    750.5
+   ],
+   [
+    "2026-10-02",
+    696.75,
+    747.75
+   ],
+   [
+    "2026-10-05",
+    706.0,
+    755.0
+   ],
+   [
+    "2026-10-06",
+    717.5,
+    769.25
+   ],
+   [
+    "2026-10-07",
+    700.25,
+    752.5
+   ],
+   [
+    "2026-10-08",
+    697.5,
+    749.25
+   ],
+   [
+    "2026-10-09",
+    684.75,
+    732.0
+   ],
+   [
+    "2026-10-12",
+    686.25,
+    728.75
+   ],
+   [
+    "2026-10-13",
+    682.0,
+    724.25
+   ],
+   [
+    "2026-10-15",
+    683.75,
+    724.0
+   ],
+   [
+    "2026-10-16",
+    674.5,
+    715.25
+   ],
+   [
+    "2026-10-19",
+    670.25,
+    711.5
+   ],
+   [
+    "2026-10-21",
+    643.0,
+    685.0
+   ],
+   [
+    "2026-10-22",
+    637.75,
+    676.75
+   ],
+   [
+    "2026-10-23",
+    637.5,
+    673.75
+   ],
+   [
+    "2026-10-26",
+    629.0,
+    668.25
+   ],
+   [
+    "2026-10-27",
+    623.5,
+    659.75
+   ],
+   [
+    "2026-10-28",
+    613.75,
+    653.75
+   ],
+   [
+    "2026-10-29",
+    616.75,
+    653.5
+   ],
+   [
+    "2026-10-30",
+    617.25,
+    653.25
+   ],
+   [
+    "2026-11-02",
+    619.25,
+    655.25
+   ],
+   [
+    "2026-11-03",
+    609.75,
+    642.25
+   ],
+   [
+    "2026-11-04",
+    610.5,
+    641.0
+   ],
+   [
+    "2026-11-05",
+    609.5,
+    642.0
+   ],
+   [
+    "2026-11-06",
+    602.25,
+    639.25
+   ],
+   [
+    "2026-11-09",
+    600.25,
+    638.5
+   ],
+   [
+    "2026-11-10",
+    604.0,
+    641.25
+   ],
+   [
+    "2026-11-11",
+    615.5,
+    649.5
+   ],
+   [
+    "2026-11-12",
+    597.5,
+    629.5
+   ],
+   [
+    "2026-11-13",
+    607.0,
+    637.25
+   ],
+   [
+    "2026-11-17",
+    610.25,
+    644.5
+   ],
+   [
+    "2026-11-18",
+    586.75,
+    625.0
+   ],
+   [
+    "2026-11-19",
+    595.25,
+    641.25
+   ],
+   [
+    "2026-11-20",
+    593.0,
+    641.0
+   ],
+   [
+    "2026-11-23",
+    594.5,
+    636.5
+   ],
+   [
+    "2026-11-24",
+    588.75,
+    631.75
+   ],
+   [
+    "2026-11-25",
+    586.5,
+    629.5
+   ],
+   [
+    "2026-11-27",
+    591.0,
+    636.0
+   ],
+   [
+    "2026-11-30",
+    588.0,
+    626.25
+   ],
+   [
+    "2026-12-01",
+    591.25,
+    632.25
+   ],
+   [
+    "2026-12-02",
+    594.75,
+    633.5
+   ],
+   [
+    "2026-12-03",
+    589.5,
+    633.75
+   ],
+   [
+    "2026-12-04",
+    583.0,
+    625.25
+   ],
+   [
+    "2026-12-07",
+    579.5,
+    626.5
+   ],
+   [
+    "2026-12-08",
+    580.75,
+    627.0
+   ],
+   [
+    "2026-12-09",
+    566.5,
+    614.25
+   ],
+   [
+    "2026-12-10",
+    566.25,
+    618.75
+   ],
+   [
+    "2026-12-11",
+    560.0,
+    605.75
+   ],
+   [
+    "2026-12-14",
+    557.0,
+    602.25
+   ],
+   [
+    "2026-12-15",
+    562.75,
+    608.25
+   ],
+   [
+    "2026-12-16",
+    546.25,
+    591.5
+   ],
+   [
+    "2026-12-17",
+    551.25,
+    595.5
+   ],
+   [
+    "2026-12-18",
+    551.75,
+    599.25
+   ],
+   [
+    "2026-12-21",
+    557.25,
+    604.75
+   ],
+   [
+    "2026-12-22",
+    548.75,
+    594.5
+   ]
+  ]
+ }
+}

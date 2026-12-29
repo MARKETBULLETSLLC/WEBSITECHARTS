@@ -55,6 +55,8 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
+from build_archive import write_archive
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # Every dashboard copy that carries its own MB_CONFIG. index01.html is the one
@@ -971,6 +973,10 @@ def publish(src: Path, root: Path, use_git=True, force_dashboard=False) -> bool:
     touched.append(md_path)
     write_index(commentary_dir)
     touched.append(commentary_dir / "index.json")
+    try:
+        touched.append(write_archive(root))
+    except Exception as e:      # the archive page must never hold up a commentary
+        log.warning(f"archive.json not rebuilt: {e}")
 
     newest = newest_source(commentary_dir)
     if force_dashboard or (newest and newest.name == src.name):
