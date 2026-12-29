@@ -1,4 +1,5 @@
 <!-- MarketBullets · Input Cost Watch · one Squarespace Code Block. Paste this whole file into a single Code Block (HTML mode).
+     VERSION: 2026-12-29 · fix #1 from the 12/28 evaluation (figures reconciled, every calculator default dated)
      Page address: /icw
      HOW IT WORKS
      - Hub and spoke: the hub shows one tile per input. Each tile opens that input's own view in place, with its own link
