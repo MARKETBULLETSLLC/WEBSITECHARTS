@@ -10,7 +10,8 @@
        AS_OF, INTRO, LATEST, NEWS, OUTLOOK and the INPUTS descriptions. To keep a news item another month, add
        carried: "December 2026" to it; to replace it, overwrite its fields.
      - TRUE COST PER BUSHEL: the calculator below the hub takes its starting numbers from CALC in the same section
-       (value, note, source, link, estimate tag). Update them when the PNW fertilizer report, rents or USDA budgets change. -->
+       (value, note, source, link, estimate tag). Update them when the PNW fertilizer report, rents or USDA budgets change.
+     - YOUR-NUMBER BLANKS: the entry blank at the foot of some input cards feeds that calculator. See BLANKS in the same section. -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:wght@400;500&display=swap');
 .icw{--bg:#F7F3EA;--card:#FFFFFF;--ink:#1F180F;--ink2:#3F3424;--mute:#7A6A50;--wheat:#8A6400;--wheat2:#C8960A;--line:rgba(138,100,0,.22);--line2:rgba(138,100,0,.12);--pale:#F0E8D0;--green:#2F7A45;--red:#B4321E;--shadow:0 1px 3px rgba(60,40,10,.08);--shadow2:0 8px 22px rgba(60,40,10,.16);--serif:'DM Serif Display',Georgia,serif;--body:'Lora',Georgia,serif;--mono:'IBM Plex Mono','Courier New',monospace;--pad:clamp(12px,3vw,36px);
@@ -247,6 +248,13 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
 .icw-k-tbl td.c{font-weight:700;background:var(--pale);color:var(--ink)}
 .icw .icw-k-fine{font-size:12.5px;color:var(--mute);margin-top:6px}
 .icw-k-strip{display:none}
+.icw-b{margin-top:auto;padding:10px 12px 12px;border-top:1px solid var(--line2);background:#FBF8F0}
+.icw-b-row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 10px;align-items:center}
+.icw-b label{font-size:13.5px;color:var(--ink);line-height:1.3}
+.icw-b-n{font-size:12.5px;color:var(--mute);line-height:1.4;margin-top:6px}
+.icw-b-n.on{color:var(--ink2)}
+.icw .icw-b-go{border:0;background:none;padding:6px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--wheat);text-decoration:underline;cursor:pointer;display:block}
+.icw .icw-b input::placeholder{color:#A6977C;opacity:1}
 @media (max-width:960px){.icw-k-strip{display:flex;position:sticky;bottom:0;z-index:5;margin:12px calc(-1 * var(--pad)) 0;background:var(--ink);color:#EFE6CF;font-family:var(--mono);font-size:12.5px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));gap:6px 16px;flex-wrap:wrap;justify-content:space-between;box-shadow:0 -4px 14px rgba(0,0,0,.18)}
   .icw-k-strip b{color:#FBF7EE}.icw-k-strip b.neg{color:#F08A70}.icw-k-strip b.pos{color:#8FD3A0}}
 </style>
@@ -350,7 +358,7 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
         why: "Farm work had long been exempt from overtime rules. For growers who hire help at seeding and harvest, the long weeks of the busy season got more expensive. Labor costs can be set in Olympia as well as by the job market.",
         src: "Washington State Department of Labor & Industries", url: "https://lni.wa.gov/news-events/article/21-020" },
       { date: "August 2026", head: "U.S. cropland tops $6,000 an acre for the first time",
-        sum: "USDA’s annual survey put U.S. cropland at $6,020 an acre, up 3.3 percent, a slower climb than 2025’s 4.7 percent. Cash rent averaged $160 an acre, a dollar lower, while Washington’s $234 ranked fifth among the states.",
+        sum: "USDA’s annual survey put U.S. cropland at $6,020 an acre, up 3.3 percent, a slower climb than 2025’s 4.7 percent. Cash rent averaged $160 an acre, a dollar lower, while Washington’s $234 ranked fifth among the states. That $234 is for all cropland, irrigated included; dryland rents run far lower, as the county figures in the calculator show.",
         why: "A new round number always makes the news, but the quieter story is underneath it. Values are still climbing while rents have stopped, so land is earning a little less on what it costs. That gap is worth watching in a year when interest rates turned back up.",
         src: "Farm Policy News, University of Illinois", url: "https://farmpolicynews.illinois.edu/2026/08/us-cropland-tops-6000-per-acre-for-first-time-in-2026/" }
     ]
@@ -381,7 +389,7 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
     ],
     land: [
       "Land values are still climbing, <b>up 3.3 percent</b> in 2026, but the pace slowed and cash rents went flat. When price keeps rising while income stands still, land is earning less on what it costs, and the 1980s showed what happens when interest rates join that party.",
-      "With Treasury yields up since March, the case for a further run in land values looks weaker than it has in a while. That doesn’t mean a fall; it means the trail is leveling out. For rent talks, flat national rents and Washington’s fifth-place $234 are the numbers both sides will be holding."
+      "With Treasury yields up since March, the case for a further run in land values looks weaker than it has in a while. That doesn’t mean a fall; it means the trail is leveling out. For rent talks, flat national rents and Washington’s fifth-place $234 are the numbers both sides will be holding. That $234 is for all cropland, irrigated included; dryland rents run far lower, as the county figures in the calculator show."
     ]
   };
 
@@ -437,7 +445,8 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
       drill: { label: "Dig deeper", hint: "The futures markets that lead the farm diesel price", subs: [
         { title: "Diesel and crude oil futures", note: "Futures lead the delivered price by weeks", cards: [
           ["NRG_HO_M", "ULSD diesel futures, monthly", "Monthly", "The traded diesel contract; dealer prices tend to follow it.", "MarketBullets chart · NYMEX ULSD", "Live chart"],
-          ["NRG_CL_W", "Crude oil futures, weekly", "Weekly", "Crude sets the floor under every refined fuel.", "MarketBullets chart · NYMEX WTI with Brent", "Live chart"]
+          ["NRG_CL_W", "Crude oil futures, weekly", "Weekly", "Crude sets the floor under every refined fuel.", "MarketBullets chart · NYMEX WTI with Brent", "Live chart"],
+          ["ICW_FUEL_SPR", "U.S. Strategic Petroleum Reserve", "As of Dec 25, 2026", "The nation’s emergency crude, at its lowest since 1982. A thinner cushion the next time oil supplies get pinched.", "MarketBullets chart · U.S. DOE and EIA", "1981 to 2026"]
         ] }
       ] } },
 
@@ -511,51 +520,72 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
 
 
   // ---------- TRUE COST PER BUSHEL CALCULATOR (sits below the hub) ----------
-  // Each default: [value, "note shown under the line", "source name", "source link", "estimate label or empty"].
+  // Each default: [value, "note shown under the line", "source name", "source link", "estimate label or empty", "date of the number"].
   // Update the value, note and source together. An estimate label shows as a small tag (leave "" for a published number).
+  // The date shows as a small "Dated:" tag. "Your number" and "MarketBullets estimate, ..." show as written.
   var CALC_AS_OF = "December 11, 2026";
-  var CALC_INTRO = "Every bushel carries a bill long before it reaches the scale house. Seed, fertilizer, fuel, rent, iron and interest all ride along, and the market pays the same bid whatever we spent to get there. This sheet adds up the whole bill and sets it against the bid. The numbers filled in are a starting point for dryland soft white wheat in southeast Washington, drawn from the same public sources as the charts above. Swap in your own wherever you have them; a farm's own records beat any average.";
-  var CALC_FINE = "A planning estimate built from public averages, not advice. Numbers you type stay on this device only.";
+  var CALC_INTRO = "Every bushel carries a bill long before it reaches the scale house. Seed, fertilizer, fuel, rent, iron and interest all ride along, and the market pays the same bid whatever we spent to get there. This sheet adds up the whole bill and sets it against the bid. The numbers filled in are a starting point for dryland soft white wheat in southeast Washington, drawn from the same public sources as the charts above. Swap in your own wherever you have them; a farm's own records beat any average. Prices typed into the input cards above flow in here.";
+  var CALC_FINE = "A planning estimate built from public averages, not advice. Figures span 2024 to 2026; each line shows its own date. Numbers you type stay on this device only.";
   var ERS = "https://www.ers.usda.gov/data-products/commodity-costs-and-returns";
   var WILKE = "https://pubs.extension.wsu.edu/?p=16437";
   var AMS_PNW = "https://mymarketnews.ams.usda.gov/viewReport/3657";
   var PDX = "https://www.indexbox.io/blog/portland-grain-bids-report-mixed-futures-and-lower-hard-wheat-prices-for-december-11-2026/";
   var CALC = {
-    acres:     [1000, "An example farm size. Enter your own wheat acres.", "", "", "Example"],
-    yield:     [68, "Washington winter wheat averaged 68 bushels an acre in 2025. A farm's own five-year average is better still.", "USDA NASS via Washington Grain Commission", "https://wagrains.org/articles/washingtons-2025-small-grains-summary/", ""],
-    futures:   [5.35, "CBOT December wheat on Dec 11, 2026. Soft white trades off Chicago; use the month you plan to price against.", "USDA AMS Portland bids", PDX, ""],
-    basis:     [0.82, "Portland soft white bid of $6.17 minus that futures price. A country elevator bids less by the cost of getting grain to Portland, so enter your local basis.", "USDA AMS Portland bids", PDX, "Portland, not local"],
-    target:    [0, "The profit per bushel wanted on top of breakeven. That one is yours to set.", "", "", ""],
-    seed:      [29.25, "Seed on the WSU Wilke Farm's 2024 soft white winter wheat, about 75 pounds an acre.", "WSU Wilke Farm report", WILKE, ""],
-    seedTreat: [0, "Usually counted in the seed price when seed comes treated. Enter it only if billed separately.", "", "", "Estimate"],
-    fertN:     [95.15, "80 lb of nitrogen as urea at the PNW dealer average of $1,094 a ton, or $1.19 a pound of N (Oct 16, 2026). Wilke Farm wheat took 73 to 114 lb in 2024.", "USDA AMS PNW Production Cost Report", AMS_PNW, "Rate estimated"],
-    fertP:     [12.35, "10 lb of phosphate as MAP 11-52-0 at $1,284 a ton (Oct 16, 2026). Plenty of fields here need little or none.", "USDA AMS PNW Production Cost Report", AMS_PNW, "Rate estimated"],
-    fertK:     [0, "Most southeast Washington soils carry ample potassium. Red potash was $690 a ton (Oct 16, 2026).", "USDA AMS PNW Production Cost Report", AMS_PNW, "Estimate"],
-    fertS:     [16.93, "10 lb of sulfur as ammonium sulfate at $813 a ton (Oct 16, 2026), which also brings about 9 lb of nitrogen.", "USDA AMS PNW Production Cost Report", AMS_PNW, "Rate estimated"],
-    herb:      [46.67, "The middle of the four Wilke Farm winter wheat fields in 2024, which ran $34 to $60. Fallow-year sprays go here too.", "WSU Wilke Farm report", WILKE, ""],
-    fung:      [15, "One stripe rust spray, product and application. Zero in a year with no spray.", "", "", "Estimate"],
-    insect:    [0, "Seldom needed on dryland wheat here.", "", "", "Estimate"],
-    fuel:      [20.93, "About 3.5 gallons an acre at the PNW farm diesel average of $5.98 a gallon delivered (Oct 16, 2026).", "USDA AMS PNW Production Cost Report", AMS_PNW, "Gallons estimated"],
-    custom:    [17.53, "Custom services per acre for the region's wheat farms, 2025.", "USDA ERS, Basin and Range", ERS, ""],
-    hired:     [5.37, "Hired labor per acre for the region, 2025.", "USDA ERS, Basin and Range", ERS, ""],
-    cropIns:   [28.51, "Crop insurance premium on the Wilke Farm's winter wheat, 2024.", "WSU Wilke Farm report", WILKE, ""],
-    dry:       [0, "Dryland wheat here rarely needs drying.", "", "", ""],
-    truck:     [6.80, "About 10 cents a bushel from field to elevator on a 68-bushel crop.", "", "", "Estimate"],
-    miscVar:   [4.76, "Other variable costs ($0.85) plus interest on operating money ($3.91), 2025.", "USDA ERS, Basin and Range", ERS, ""],
-    rent:      [73.50, "Walla Walla County dryland cash rent, 2025. Columbia County ran $110 in 2026, Whitman $79, Garfield $70.50, the state $74.50. Crop-share ground: enter the landlord's share as dollars an acre.", "USDA NASS county cash rents, compiled by AGSIST", "https://agsist.com/rent/washington", ""],
-    propTax:   [0, "For ground owned. Renters leave it at zero.", "", "", ""],
-    deprec:    [136.21, "USDA's machinery capital recovery for the region: wear on the iron plus a return on the money tied up in it. The biggest single line, so worth checking against a farm's own books.", "USDA ERS, Basin and Range, 2025", ERS, ""],
-    repairs:   [35.27, "Machinery repairs per acre for the region, 2025.", "USDA ERS, Basin and Range", ERS, ""],
-    opLabor:   [23.63, "The value of the operator's own time, 2025.", "USDA ERS, Basin and Range", ERS, ""],
-    farmIns:   [5, "Liability, buildings and equipment policies.", "", "", "Estimate"],
-    util:      [15.81, "General farm overhead for the region, 2025.", "USDA ERS, Basin and Range", ERS, ""],
-    admin:     [0, "USDA counts this inside the overhead line above.", "", "", ""],
-    storeMo:   [0, "Months the grain sits before it is sold.", "", "", ""],
-    storeRate: [3, "Ask the elevator for its monthly rate.", "", "", "Estimate"],
-    handling:  [0, "Often built into the bid. Enter it if charged separately.", "", "", ""],
-    shrink:    [0, "Weight lost in storage, in dollars a bushel.", "", "", ""],
-    carry:     [7, "Prime rate, November 2026. Operating lines often run above prime.", "Federal Reserve via FRED", "https://fred.stlouisfed.org/series/MPRIME", ""],
-    loanRate:  [7, "Starting rate for a new loan row: prime, November 2026.", "Federal Reserve via FRED", "https://fred.stlouisfed.org/series/MPRIME", ""]
+    acres:     [1000, "An example farm size. Enter your own wheat acres.", "", "", "Example", "Your number"],
+    yield:     [68, "Washington winter wheat averaged 68 bushels an acre in 2025. A farm's own five-year average is better still.", "USDA NASS via Washington Grain Commission", "https://wagrains.org/articles/washingtons-2025-small-grains-summary/", "", "2025"],
+    futures:   [5.35, "CBOT December wheat on Dec 11, 2026. Soft white trades off Chicago; use the month you plan to price against.", "USDA AMS Portland bids", PDX, "", "Dec 11, 2026"],
+    basis:     [0.82, "Portland soft white bid of $6.17 minus that futures price. A country elevator bids less by the cost of getting grain to Portland, so enter your local basis.", "USDA AMS Portland bids", PDX, "Portland, not local", "Dec 11, 2026"],
+    target:    [0, "The profit per bushel wanted on top of breakeven. That one is yours to set.", "", "", "", "Your number"],
+    seed:      [29.25, "Seed on the WSU Wilke Farm's 2024 soft white winter wheat, about 75 pounds an acre.", "WSU Wilke Farm report", WILKE, "", "2024 crop"],
+    seedTreat: [0, "Usually counted in the seed price when seed comes treated. Enter it only if billed separately.", "", "", "Estimate", "MarketBullets estimate, Dec 2026"],
+    fertN:     [94.61, "80 lb of nitrogen as urea at the PNW dealer average of $1,088 a ton, or $1.18 a pound of N (Dec 11, 2026 report). Wilke Farm wheat took 73 to 114 lb in 2024.", "USDA AMS PNW Production Cost Report", AMS_PNW, "Rate estimated", "Dec 11, 2026 report"],
+    fertP:     [12.45, "10 lb of phosphate as MAP 11-52-0 at $1,294 a ton (Dec 11, 2026 report). Plenty of fields here need little or none.", "USDA AMS PNW Production Cost Report", AMS_PNW, "Rate estimated", "Dec 11, 2026 report"],
+    fertK:     [0, "Most southeast Washington soils carry ample potassium. Red potash was $695 a ton (Dec 11, 2026 report).", "USDA AMS PNW Production Cost Report", AMS_PNW, "Estimate", "Dec 11, 2026 report"],
+    fertS:     [16.83, "10 lb of sulfur as ammonium sulfate at $808 a ton (Dec 11, 2026 report), which also brings about 9 lb of nitrogen.", "USDA AMS PNW Production Cost Report", AMS_PNW, "Rate estimated", "Dec 11, 2026 report"],
+    herb:      [46.67, "The middle of the four Wilke Farm winter wheat fields in 2024, which ran $34 to $60. Fallow-year sprays go here too.", "WSU Wilke Farm report", WILKE, "", "2024 crop"],
+    fung:      [15, "One stripe rust spray, product and application. Zero in a year with no spray.", "", "", "Estimate", "MarketBullets estimate, Dec 2026"],
+    insect:    [0, "Seldom needed on dryland wheat here.", "", "", "Estimate", "MarketBullets estimate, Dec 2026"],
+    fuel:      [18.27, "About 3.5 gallons an acre at the PNW farm diesel average of $5.22 a gallon delivered (Dec 11, 2026 report). That runs above the diesel futures price on the Fuel tile because futures are a wholesale benchmark, before transport, the dealer's margin and any taxes.", "USDA AMS PNW Production Cost Report", AMS_PNW, "Gallons estimated", "Dec 11, 2026 report"],
+    custom:    [17.53, "Custom services per acre for the region's wheat farms, 2025.", "USDA ERS, Basin and Range", ERS, "", "2025"],
+    hired:     [5.37, "Hired labor per acre for the region, 2025.", "USDA ERS, Basin and Range", ERS, "", "2025"],
+    cropIns:   [28.51, "Crop insurance premium on the Wilke Farm's winter wheat, 2024.", "WSU Wilke Farm report", WILKE, "", "2024 crop"],
+    dry:       [0, "Dryland wheat here rarely needs drying.", "", "", "", "MarketBullets estimate, Dec 2026"],
+    truck:     [6.80, "About 10 cents a bushel from field to elevator on a 68-bushel crop.", "", "", "Estimate", "MarketBullets estimate, Dec 2026"],
+    miscVar:   [4.76, "Other variable costs ($0.85) plus interest on operating money ($3.91), 2025.", "USDA ERS, Basin and Range", ERS, "", "2025"],
+    rent:      [73.50, "Walla Walla County dryland cash rent, 2025. Columbia County ran $110 in 2026, Whitman $79, Garfield $70.50, the state $74.50. Crop-share ground: enter the landlord's share as dollars an acre.", "USDA NASS county cash rents, compiled by AGSIST", "https://agsist.com/rent/washington", "", "2025"],
+    propTax:   [0, "For ground owned. Renters leave it at zero.", "", "", "", "Your number"],
+    deprec:    [136.21, "USDA's machinery capital recovery for the region: wear on the iron plus a return on the money tied up in it. The biggest single line, so worth checking against a farm's own books.", "USDA ERS, Basin and Range, 2025", ERS, "", "2025"],
+    repairs:   [35.27, "Machinery repairs per acre for the region, 2025.", "USDA ERS, Basin and Range", ERS, "", "2025"],
+    opLabor:   [23.63, "The value of the operator's own time, 2025.", "USDA ERS, Basin and Range", ERS, "", "2025"],
+    farmIns:   [5, "Liability, buildings and equipment policies.", "", "", "Estimate", "MarketBullets estimate, Dec 2026"],
+    util:      [15.81, "General farm overhead for the region, 2025.", "USDA ERS, Basin and Range", ERS, "", "2025"],
+    admin:     [0, "USDA counts this inside the overhead line above.", "", "", "", "2025"],
+    storeMo:   [0, "Months the grain sits before it is sold.", "", "", "", "Your number"],
+    storeRate: [3, "Ask the elevator for its monthly rate.", "", "", "Estimate", "MarketBullets estimate, Dec 2026"],
+    handling:  [0, "Often built into the bid. Enter it if charged separately.", "", "", "", "Your number"],
+    shrink:    [0, "Weight lost in storage, in dollars a bushel.", "", "", "", "Your number"],
+    carry:     [7, "Prime rate, November 2026. Operating lines often run above prime.", "Federal Reserve via FRED", "https://fred.stlouisfed.org/series/MPRIME", "", "Nov 2026"],
+    loanRate:  [7, "Starting rate for a new loan row: prime, November 2026.", "Federal Reserve via FRED", "https://fred.stlouisfed.org/series/MPRIME", "", "Nov 2026"]
+  };
+
+  // YOUR-NUMBER BLANKS at the foot of the input cards. What a visitor types replaces the calculator default.
+  // chart id: { k: calculator line, label, pre, suf (units), per: multiply the price by this to get the calculator's number,
+  //   how: the rate behind that, ours: the MarketBullets starting price, blank: what happens when left empty }
+  // When a CALC price changes, change "ours" and "blank" here too, so that ours x per equals the CALC value.
+  var BLANKS = {
+    ICW_FERT_UREA:   { k: "fertN", label: "Your urea price", pre: "$", suf: "/ton", per: 80 / 920, how: "at 80 lb of nitrogen", ours: 1088, blank: "Left blank, the calculator uses $1,088 a ton (Dec 11, 2026 report)." },
+    ICW_FERT_UAN32:  { k: "fertN", label: "Your UAN32 price", pre: "$", suf: "/ton", per: 80 / 640, how: "at 80 lb of nitrogen", ours: 822.05, blank: "Left blank, the calculator prices nitrogen as urea. Fill in one or the other; the last one typed counts." },
+    ICW_FERT_AMSUL:  { k: "fertS", label: "Your ammonium sulfate price", pre: "$", suf: "/ton", per: 10 / 480, how: "at 10 lb of sulfur", ours: 807.75, blank: "Left blank, the calculator uses $807.75 a ton (Dec 11, 2026 report)." },
+    ICW_FERT_MAP:    { k: "fertP", label: "Your MAP price", pre: "$", suf: "/ton", per: 10 / 1040, how: "at 10 lb of phosphate", ours: 1294.34, blank: "Left blank, the calculator uses $1,294.34 a ton (Dec 11, 2026 report)." },
+    ICW_FERT_POTASH: { k: "fertK", label: "Your potash cost", pre: "$", suf: "/ac", per: 1, how: "", ours: 0, blank: "Left blank, the calculator counts none; most fields here need little." },
+    ICW_FUEL_FARMDSL:{ k: "fuel", label: "Your farm diesel price", pre: "$", suf: "/gal", per: 3.5, how: "at 3.5 gallons", ours: 5.22, blank: "Left blank, the calculator uses $5.22 a gallon delivered (Dec 11, 2026 report)." },
+    ICW_FUEL_PROPANE:{ k: "dry", label: "Your grain drying cost", pre: "$", suf: "/ac", per: 1, how: "", ours: 0, blank: "Left blank, the calculator counts none; dryland wheat rarely needs drying." },
+    ICW_INT_PRIME:   { k: "carry", label: "Your operating loan rate", pre: "", suf: "%", per: 1, how: "", ours: 7, blank: "Left blank, the calculator uses prime, 7% (Nov 2026). It applies to stored grain and to any loan rows added after it is filled in." },
+    ICW_EQP_MACH:    { k: "deprec", label: "Your machinery cost", pre: "$", suf: "/ac", per: 1, how: "", ours: 136.21, blank: "Depreciation and capital cost. Left blank, the calculator uses USDA’s $136.21 an acre (2025)." },
+    ICW_CHEM_QUOTE:  { k: "herb", label: "Your herbicide cost", pre: "$", suf: "/ac", per: 1, how: "", ours: 46.67, blank: "Left blank, the calculator uses $46.67 an acre (2024 crop)." },
+    ICW_SEED_QUOTE:  { k: "seed", label: "Your seed price", pre: "$", suf: "/lb", per: 75, how: "at 75 lb of seed", ours: 0.39, blank: "Left blank, the calculator uses 39 cents a pound (2024 crop)." },
+    ICW_ANN_RENT:    { k: "rent", label: "Your cash rent", pre: "$", suf: "/ac", per: 1, how: "", ours: 73.5, blank: "Left blank, the calculator uses Walla Walla County’s $73.50 an acre (2025)." },
+    ICW_ANN_WAGE:    { k: "hired", label: "Your hired labor cost", pre: "$", suf: "/ac", per: 1, how: "", ours: 5.37, blank: "Left blank, the calculator uses $5.37 an acre (2025)." }
   };
 
   // #####################################################################################################
@@ -622,7 +652,13 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
     return '<article class="icw-card" data-card="' + esc(inp.id + ":" + it.id) + '">' +
       '<div class="icw-th" data-th><div class="icw-ph">' + PH + "<b>Chart in preparation</b><em>" + esc(it.hist) + " · " + esc(it.tf.toLowerCase()) + "</em><code>charts/" + esc(it.id) + ".png</code></div></div>" +
       '<div class="icw-cap"><div class="icw-ct"><span class="icw-name">' + esc(it.name) + '</span><span class="icw-tf">' + esc(it.tf) + "</span></div>" +
-      '<span class="icw-why">' + esc(it.why) + '</span><span class="icw-src">' + esc(it.src) + "<span data-upd></span></span></div></article>";
+      '<span class="icw-why">' + esc(it.why) + '</span><span class="icw-src">' + esc(it.src) + "<span data-upd></span></span></div>" + blankHtml(it.id) + "</article>";
+  }
+  function blankHtml(id) { // the "your number" entry at the foot of a card
+    var b = BLANKS[id]; if (!b) return "";
+    return '<div class="icw-b"><div class="icw-b-row"><label for="icwb-' + id + '">' + esc(b.label) + '</label><div class="icw-k-in">' + (b.pre ? "<span>" + esc(b.pre) + "</span>" : "") +
+      '<input type="number" inputmode="decimal" min="0" step="any" id="icwb-' + id + '" data-b="' + id + '" placeholder="' + esc(b.ours) + '" aria-describedby="icwbn-' + id + '"><span>' + esc(b.suf) + "</span></div></div>" +
+      '<div class="icw-b-n" id="icwbn-' + id + '" data-bn="' + id + '" aria-live="polite">' + esc(b.blank) + '</div><button type="button" class="icw-b-go" data-tocalc>See the calculator &darr;</button></div>';
   }
   function subcat(s, inp) {
     return '<div class="icw-subcat"><h5 class="icw-sub-t">' + esc(s.title) + (s.note ? "<small>" + esc(s.note) + "</small>" : "") + "</h5>" +
@@ -773,6 +809,9 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
     Object.keys(liveIds).forEach(stamp);
   }).catch(function () {});
 
+  // USDA ERS totals, shared: the cost panel fills this in, the calculator explains the difference
+  var ersCost = null, showErsGap = null;
+
   // ---------- what an acre costs (USDA ERS, data/cost-history.json in the same repo) ----------
   fetch(RAW + "data/cost-history.json?v=" + BUCKET).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (arr) {
     var e = arr && arr[arr.length - 1]; if (!e) return;
@@ -786,9 +825,10 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
       (yr ? " " + esc(yr[1]) + (/forecast/.test(e.source_notes || "") ? " forecast" : "") : "") + ", Basin and Range region</small></div>" +
       '<div class="icw-costbar" role="img" aria-label="' + esc(parts.map(function (p) { return p[1] + " " + usd(p[2]); }).join(", ")) + '">' +
       parts.map(function (p) { return '<span class="' + p[0] + '" style="flex:' + p[2].toFixed(2) + '"></span>'; }).join("") + "</div>" +
-      '<div class="icw-costleg">' + parts.map(function (p) { return '<span><i class="' + p[0] + '"></i>' + esc(p[1]) + "<b>" + usd(p[2]) + "</b></span>"; }).join("") + "</div>" +
-      '<p class="icw-cost-note">USDA’s estimate for the region that takes in eastern Washington’s dryland wheat. No two farms are the same; the inputs below track the prices behind each slice.</p>';
+      '<div class="icw-costleg">' + parts.map(function (p) { return '<span><i class="' + p[0] + '"></i>' + esc(p[1]) + "<b>" + usd(p[2]) + "</b></span>"; }).join("") + "<span>(parts rounded)</span></div>" +
+      '<p class="icw-cost-note">USDA’s estimate for the region that takes in eastern Washington’s dryland wheat. No two farms are the same; the inputs below track the prices behind each slice. The True cost per bushel sheet further down starts higher: it builds the bill from Northwest dealer fertilizer prices, WSU Wilke Farm costs and Walla Walla County rent, and it counts the operator’s own time, which this USDA figure leaves out.</p>';
     el.hidden = false;
+    ersCost = { tot: tot, seedChem: +e.seed_chem }; if (showErsGap) showErsGap();
   }).catch(function () {});
 
   // ---------- true cost per bushel calculator ----------
@@ -825,7 +865,9 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
     function note(k) {
       var d = CALC[k]; if (!d) return "";
       var u = safeUrl(d[3]);
-      return '<div class="icw-k-n">' + (d[4] ? '<span class="icw-k-est">' + esc(d[4]) + "</span>" : "") + esc(d[1]) +
+      return '<div class="icw-k-n">' + (d[4] ? '<span class="icw-k-est">' + esc(d[4]) + "</span>" : "") +
+        (d[5] ? '<span class="icw-k-est">' + (/^(Your|MarketBullets)/.test(d[5]) ? "" : "Dated: ") + esc(d[5]) + "</span>" : "") +
+        '<span class="icw-k-est" data-y="' + k + '" hidden></span>' + esc(d[1]) +
         (d[2] ? ' <span class="icw-s">Source: ' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(d[2]) + "</a>" : esc(d[2])) + "</span>" : "") + "</div>";
     }
     function field(r) {
@@ -867,7 +909,7 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
           '<div class="icw-k-kv"><span>Margin per bushel</span><b data-o="margin"></b></div>' +
           '<div class="icw-k-kv"><span>Whole farm, net</span><b data-o="pnl"></b></div></div>' +
         '<div class="icw-k-ver" data-o="ver"><div class="icw-k-vt" data-o="vt"></div><p class="icw-k-vb" data-o="vb"></p></div>' +
-        '<div class="icw-k-card"><div class="icw-lbl">Cost per acre</div><div data-o="bars"></div><div class="icw-k-tot" style="margin-top:10px"><span>Total per acre</span><span data-o="totac"></span></div></div>' +
+        '<div class="icw-k-card"><div class="icw-lbl">Cost per acre</div><div data-o="bars"></div><div class="icw-k-tot" style="margin-top:10px"><span>Total per acre</span><span data-o="totac"></span></div><p class="icw-k-fine" data-o="ersgap" hidden></p></div>' +
         '<div class="icw-k-card"><div class="icw-lbl">Net per bushel at other yields and prices</div><div style="overflow-x:auto"><table class="icw-k-tbl" data-o="sens"></table></div><p class="icw-k-fine">Dollars a bushel, after every cost. Columns are cash prices with futures 50 cents and a dollar either side; rows are yields 10% and 20% either side. The shaded cell is the sheet as entered.</p></div>' +
         '<p class="icw-k-fine">' + esc(CALC_FINE) + "</p>" +
       "</div></div>" +
@@ -897,18 +939,54 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
     }
     function setAll(src) { // src: "defaults" or "clear"
       Object.keys(IN).forEach(function (k) { IN[k].value = src === "clear" ? "" : (CALC[k] ? CALC[k][0] : 0); });
-      SEL.cls.value = "SWW"; SEL.rot.value = "1"; loans = []; drawLoans();
+      SEL.cls.value = "SWW"; SEL.rot.value = "1"; loans = []; drawLoans(); clearBlanks();
     }
+    // "your number" blanks on the input cards
+    var BI = {}; [].forEach.call(R("views").querySelectorAll("[data-b]"), function (el) { BI[el.getAttribute("data-b")] = el; });
+    function bnum(id) { var n = parseFloat(BI[id] && BI[id].value); return isFinite(n) && n >= 0 ? n : null; }
+    function clearBlanks(k) { Object.keys(BI).forEach(function (id) { if (!k || BLANKS[id].k === k) BI[id].value = ""; }); }
+    function applyBlank(id) { // price typed on a card -> the calculator line it feeds
+      var b = BLANKS[id], n = bnum(id);
+      if (n !== null) Object.keys(BI).forEach(function (o) { if (o !== id && BLANKS[o].k === b.k) BI[o].value = ""; });
+      IN[b.k].value = n === null ? CALC[b.k][0] : +(n * b.per + 1e-9).toFixed(2);
+    }
+    function drawBlanks() {
+      var used = {};
+      Object.keys(BI).forEach(function (id) {
+        var b = BLANKS[id], n = bnum(id), el = R("views").querySelector('[data-bn="' + id + '"]');
+        el.className = "icw-b-n" + (n === null ? "" : " on");
+        if (n === null) { el.textContent = b.blank; return; }
+        used[b.k] = b.label + ": " + b.pre + n.toLocaleString("en-US", { maximumFractionDigits: 4 }) + b.suf;
+        el.textContent = (b.how ? "Yours comes to " + money(val(b.k)) + " an acre " + b.how + ". " : "In the calculator now. ") + "True cost: " + money(last.cost || 0) + " a bushel.";
+      });
+      [].forEach.call(host.querySelectorAll("[data-y]"), function (el) { var t = used[el.getAttribute("data-y")]; el.hidden = !t; el.textContent = t || ""; });
+    }
+    R("views").addEventListener("input", function (e) {
+      var id = e.target.getAttribute("data-b"); if (!id) return;
+      applyBlank(id); calc(); save();
+    });
+    R("views").addEventListener("click", function (e) {
+      if (e.target.closest("[data-tocalc]")) host.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    // Defaults saved by visitors before December 28, 2026, when saves did not record which numbers were ours.
+    var OLD_DEFAULTS = { fertN: 95.15, fertP: 12.35, fertS: 16.93, fuel: 20.93 };
     function save() {
       try {
-        var v = {}; Object.keys(IN).forEach(function (k) { v[k] = IN[k].value; });
-        localStorage.setItem(KEY, JSON.stringify({ v: v, cls: SEL.cls.value, rot: SEL.rot.value, loans: loans, asof: CALC_AS_OF }));
+        var v = {}, d = {}, b = {}; Object.keys(IN).forEach(function (k) { v[k] = IN[k].value; if (CALC[k]) d[k] = CALC[k][0]; });
+        Object.keys(BI).forEach(function (id) { if (BI[id].value !== "") b[id] = BI[id].value; });
+        localStorage.setItem(KEY, JSON.stringify({ v: v, d: d, b: b, cls: SEL.cls.value, rot: SEL.rot.value, loans: loans, asof: CALC_AS_OF }));
       } catch (e) {}
     }
     function load() {
       try {
         var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (!s || !s.v) return false;
-        Object.keys(IN).forEach(function (k) { if (s.v[k] != null) IN[k].value = s.v[k]; });
+        var was = s.d || OLD_DEFAULTS; // a saved number that was only our old default moves to the current default
+        Object.keys(IN).forEach(function (k) {
+          if (s.v[k] == null) return;
+          if (s.v[k] !== "" && was[k] != null && +s.v[k] === +was[k]) return;
+          IN[k].value = s.v[k];
+        });
+        Object.keys(s.b || {}).forEach(function (id) { if (BI[id]) { BI[id].value = s.b[id]; applyBlank(id); } });
         if (s.cls) SEL.cls.value = s.cls; if (s.rot) SEL.rot.value = s.rot;
         loans = Array.isArray(s.loans) ? s.loans.slice(0, 20) : []; drawLoans();
         return true;
@@ -968,13 +1046,14 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
         t.innerHTML = "<thead><tr><th>Yield</th>" + fs.map(function (d) { return "<th>" + money(fut + d + basis) + "</th>"; }).join("") + "</tr></thead><tbody>" +
           ys.map(function (dy) {
             var y = yld * (1 + dy), c = (v + f + debt) / y + mkt;
-            return "<tr><td>" + Math.round(y) + " bu" + (dy ? " (" + (dy > 0 ? "+" : "") + Math.round(dy * 100) + "%)" : "") + "</td>" + fs.map(function (d) {
-              var n = fut + d + basis - c, cl = (!dy && !d) ? "c" : n < 0 ? "l" : n < 0.25 ? "t" : "p";
-              return '<td class="' + cl + '">' + (n >= 0 ? "+" : "") + n.toFixed(2) + "</td>";
+            return "<tr><td>" + (+y.toFixed(1)) + " bu" + (dy ? " (" + (dy > 0 ? "+" : "") + Math.round(dy * 100) + "%)" : "") + "</td>" + fs.map(function (d) {
+              var n = Math.round((fut + d + basis - c) * 100) / 100 || 0, cl = (!dy && !d) ? "c" : n < 0 ? "l" : n < 0.25 ? "t" : "p";
+              return '<td class="' + cl + '">' + (n > 0 ? "+" : "") + n.toFixed(2) + "</td>";
             }).join("") + "</tr>";
           }).join("") + "</tbody>";
       }
       last = { acres: acres, yld: yld, fut: fut, basis: basis, cash: cash, v: v, f: f, debt: debt, mkt: mkt, perAc: perAc, cost: cost, cashCost: cashCost, margin: margin, pnl: pnl, cls: cls, rot: rot };
+      drawBlanks();
     }
     function csv() {
       var rows = [["MarketBullets true cost per bushel", "", ""], ["Made", new Date().toLocaleDateString("en-US"), ""], ["Starting numbers as of", CALC_AS_OF, ""], [],
@@ -998,6 +1077,7 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
     host.addEventListener("input", function (e) {
       var l = e.target.getAttribute("data-l");
       if (l) { var i = +e.target.closest("[data-i]").getAttribute("data-i"); if (loans[i]) loans[i][l] = l === "name" ? e.target.value : e.target.value; }
+      var kk = e.target.getAttribute("data-k"); if (kk) clearBlanks(kk); // a per-acre figure typed here outranks the card
       calc(); save();
     });
     host.addEventListener("change", function (e) { if (e.target.getAttribute("data-s")) { calc(); save(); } });
@@ -1007,9 +1087,19 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
       if (act === "defaults") { setAll("defaults"); calc(); try { localStorage.removeItem(KEY); } catch (x) {} say("Back to the MarketBullets starting numbers."); }
       else if (act === "clear") { setAll("clear"); calc(); save(); say("Cleared. Enter your own numbers."); }
       else if (act === "csv") { csv(); }
-      else if (act === "addloan") { loans.push({ name: "Loan " + (loans.length + 1), bal: 0, rate: CALC.loanRate[0], term: 5 }); drawLoans(); calc(); save(); var ins = O("loans").querySelectorAll('[data-l="name"]'); if (ins.length) ins[ins.length - 1].focus(); }
+      else if (act === "addloan") { loans.push({ name: "Loan " + (loans.length + 1), bal: 0, rate: bnum("ICW_INT_PRIME") === null ? CALC.loanRate[0] : bnum("ICW_INT_PRIME"), term: 5 }); drawLoans(); calc(); save(); var ins = O("loans").querySelectorAll('[data-l="name"]'); if (ins.length) ins[ins.length - 1].focus(); }
       else if (act === "delloan") { var i = +b.closest("[data-i]").getAttribute("data-i"); loans.splice(i, 1); drawLoans(); calc(); save(); }
     });
+    showErsGap = function () {
+      if (!ersCost) return;
+      var d0 = function (k) { return +(CALC[k] || [0])[0] || 0; }, sum = function (ks) { return ks.reduce(function (a, k) { return a + d0(k); }, 0); };
+      var usd = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+      O("ersgap").textContent = "The USDA figure near the top of the page is " + usd(ersCost.tot) + " an acre; this sheet's starting numbers come to " + usd(sum(VAR) + sum(FIX)) +
+        ". Seed, fertilizer and chemical account for much of the gap: " + usd(sum(["seed", "seedTreat", "fertN", "fertP", "fertK", "fertS", "herb", "fung", "insect"])) + " here at Northwest prices, " + usd(ersCost.seedChem) +
+        " in USDA's regional estimate. This sheet also counts " + usd(d0("opLabor")) + " for the operator's own time, which the USDA figure leaves out.";
+      O("ersgap").hidden = false;
+    };
+    showErsGap();
     setAll("defaults");
     if (load()) say("Your numbers from last visit are back.");
     calc();
