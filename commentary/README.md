@@ -129,6 +129,23 @@ https://raw.githubusercontent.com/marketbulletsllc/WEBSITECHARTS/main/commentary
 
 ---
 
+## The archive page
+
+`docs/commentary-archive.html` shows every report with the wheat price since and
+the charts **as they looked that morning**. Nothing to maintain: both watchers
+run `tools/build_archive.py` on each publish, which rewrites `archive.json`.
+
+- **The call** shown for a report is quoted from its first `**Stance: …**` or
+  `**Marketing posture: …**`, else the first sentence after
+  `**For your call to the elevator…**`. Include one and it appears by itself.
+- **Prices** come from `tools/eod_reports/`, refreshed on each publish. To
+  refresh between reports: `python tools/build_archive.py`, commit, push.
+- **Chart versions** come from git history. Don't rewrite history on `main`, or
+  old reports lose their charts.
+- Link to one report: `commentary-archive.html#2026-12-21`
+
+---
+
 ## Running the watcher
 
 Same pattern as the chart watcher:

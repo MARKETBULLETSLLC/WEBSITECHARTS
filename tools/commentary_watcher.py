@@ -21,6 +21,8 @@ import logging
 from datetime import datetime
 from pathlib import Path
 
+from build_archive import write_archive
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WATCH_DIR = REPO_ROOT / "commentary"
 INDEX_FILE = WATCH_DIR / "index.json"
@@ -96,6 +98,11 @@ def write_index() -> bool:
 
 def commit_and_push() -> None:
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    try:
+        write_archive(REPO_ROOT)
+    except Exception as e:      # the archive page must never hold up a commentary
+        logging.warning(f"archive.json not rebuilt: {e}")
 
     rc, _, err = git(["git", "add", "commentary/"])
     if rc != 0:
