@@ -1,5 +1,5 @@
 <!-- MarketBullets · Input Cost Watch · one Squarespace Code Block. Paste this whole file into a single Code Block (HTML mode).
-     VERSION: 2026-12-30 · Land cards reworded for the new annual charts (cost per acre, rent, wheat farm pay); 2026-12-29b · SPR chart promoted to Fuel's main charts ("The crude cushion"); includes fix #1 from the 12/28 evaluation
+     VERSION: 2026-12-30b · PNW dealer price cards say "Since April 2024"; 2026-12-30 · Land cards reworded for the new annual charts (cost per acre, rent, wheat farm pay); 2026-12-29b · SPR chart promoted to Fuel's main charts ("The crude cushion"); includes fix #1 from the 12/28 evaluation
      Page address: /icw
      HOW IT WORKS
      - Hub and spoke: the hub shows one tile per input. Each tile opens that input's own view in place, with its own link
@@ -409,11 +409,11 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
       srcs: [["St. Louis Fed", "https://www.stlouisfed.org/publications/regional-economist/2022/oct/russia-ukraine-war-record-fertilizer-prices"], ["FRED", FRED + "PCU325311325311"]],
       subs: [
         { title: "PNW dealer prices", note: "USDA AMS · every two weeks · $ per ton", g3: true, cards: [
-          ["ICW_FERT_UREA", "Urea 46-0-0", "Bi-weekly", "The workhorse nitrogen for fall application and top-dress.", AMS, "Since 2022"],
-          ["ICW_FERT_UAN32", "UAN32 solution", "Bi-weekly", "Liquid nitrogen for split and in-crop applications.", AMS, "Since 2022"],
-          ["ICW_FERT_AMSUL", "Ammonium sulfate", "Bi-weekly", "Nitrogen plus the sulfur many Palouse and Blue Mountain soils lack.", AMS, "Since 2022"],
-          ["ICW_FERT_MAP", "MAP 11-52-0", "Bi-weekly", "Phosphorus placed with the seed for early root growth.", AMS, "Since 2022"],
-          ["ICW_FERT_POTASH", "Potash", "Bi-weekly", "Potassium, priced off the same world market as the rest.", AMS, "Since 2022"]
+          ["ICW_FERT_UREA", "Urea 46-0-0", "Bi-weekly", "The workhorse nitrogen for fall application and top-dress.", AMS, "Since April 2024"],
+          ["ICW_FERT_UAN32", "UAN32 solution", "Bi-weekly", "Liquid nitrogen for split and in-crop applications.", AMS, "Since April 2024"],
+          ["ICW_FERT_AMSUL", "Ammonium sulfate", "Bi-weekly", "Nitrogen plus the sulfur many Palouse and Blue Mountain soils lack.", AMS, "Since April 2024"],
+          ["ICW_FERT_MAP", "MAP 11-52-0", "Bi-weekly", "Phosphorus placed with the seed for early root growth.", AMS, "Since April 2024"],
+          ["ICW_FERT_POTASH", "Potash", "Bi-weekly", "Potassium, priced off the same world market as the rest.", AMS, "Since April 2024"]
         ] }
       ],
       drill: { label: "Dig deeper", hint: "What moves fertilizer, and fifty years of history", subs: [
@@ -436,8 +436,8 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
       srcs: [["S&P Global", "https://www.spglobal.com/platts/en/market-insights/latest-news/oil/042020-oil-futures-nymex-wti-falls-below-5b-to-all-time-record-low"]],
       subs: [
         { title: "Delivered to the farm, PNW", note: "USDA AMS · every two weeks · $ per gallon", cards: [
-          ["ICW_FUEL_FARMDSL", "Farm diesel, delivered", "Bi-weekly", "What a PNW farm pays for bulk off-road diesel.", AMS, "Since 2022"],
-          ["ICW_FUEL_PROPANE", "Propane", "Bi-weekly", "Shop heat and grain drying; often booked ahead for winter.", AMS, "Since 2022"]
+          ["ICW_FUEL_FARMDSL", "Farm diesel, delivered", "Bi-weekly", "What a PNW farm pays for bulk off-road diesel.", AMS, "Since April 2024"],
+          ["ICW_FUEL_PROPANE", "Propane", "Bi-weekly", "Shop heat and grain drying; often booked ahead for winter.", AMS, "Since April 2024"]
         ] },
         { title: "At the pump, West Coast", note: "U.S. EIA · weekly", cards: [
           ["ICW_FUEL_WCDSL", "West Coast diesel, retail", "Weekly", "Thirty years of the regional diesel price, seasons and spikes included.", "U.S. EIA via FRED", "Since 1994"]
