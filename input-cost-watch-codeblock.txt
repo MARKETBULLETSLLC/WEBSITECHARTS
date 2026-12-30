@@ -1,5 +1,5 @@
 <!-- MarketBullets · Input Cost Watch · one Squarespace Code Block. Paste this whole file into a single Code Block (HTML mode).
-     VERSION: 2026-12-29b · SPR chart promoted to Fuel's main charts ("The crude cushion"); includes fix #1 from the 12/28 evaluation
+     VERSION: 2026-12-30 · Land cards reworded for the new annual charts (cost per acre, rent, wheat farm pay); 2026-12-29b · SPR chart promoted to Fuel's main charts ("The crude cushion"); includes fix #1 from the 12/28 evaluation
      Page address: /icw
      HOW IT WORKS
      - Hub and spoke: the hub shows one tile per input. Each tile opens that input's own view in place, with its own link
@@ -507,16 +507,16 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
     { id: "land", title: "Land, Rent and Labor", short: "Land", pill: "Annual context", annual: true,
       note: "Yearly figures: cash rent, land value, farm wages and the full cost to grow an acre.",
       thumbs: ["ICW_ANN_PERACRE", "ICW_ANN_RENT"],
-      what: "Cash rent and land value for Washington dryland cropland, the hired farm wage, and the full cost of growing an acre of wheat. USDA publishes these once a year, so they are the backdrop rather than the day’s news.",
+      what: "Cash rent and land value for Washington dryland cropland, average pay on Washington wheat farms, and the cost of growing an acre of wheat. These come out once a year, so they are the backdrop rather than the day’s news.",
       who: "Landowners and tenants settling rent, lenders valuing collateral, and any operation with hired help at seeding and harvest.",
       past: "U.S. farmland averaged $715 an acre at its 1982 peak and $471 by 1987, a 34 percent drop; in Iowa the fall was 62 percent {1}. High interest rates, a strong dollar and shrinking exports cut what land could earn, and its price followed. Land answers to rates and crop income, even when it seems not to.",
       srcs: [["FDIC", "https://www.fdic.gov/resources/publications/history-eighties/volume-1/history-80s-volume-1-part2-08.pdf"]],
       subs: [
-        { title: "Updated once a year", note: "USDA ERS and NASS", cards: [
-          ["ICW_ANN_PERACRE", "Cost to grow an acre of wheat", "Annual", "Total cost per acre for this region, operating and overhead.", "USDA ERS Commodity Costs and Returns", "Since 1996"],
-          ["ICW_ANN_RENT", "Cash rent, Washington dryland cropland", "Annual", "The going rent per acre for non-irrigated ground.", "USDA NASS Cash Rents survey", "State series"],
+        { title: "Updated once a year", note: "USDA ERS and NASS, U.S. BLS", cards: [
+          ["ICW_ANN_PERACRE", "Cost to grow an acre of wheat", "Annual", "Operating and overhead cost per acre for this region, before the operator’s own unpaid labor.", "USDA ERS Commodity Costs and Returns", "Since 1998"],
+          ["ICW_ANN_RENT", "Cash rent, Washington dryland cropland", "Annual", "The going rent per acre for non-irrigated ground.", "USDA NASS Cash Rents survey", "1994–95, then since 2008"],
           ["ICW_ANN_LANDVAL", "Land value, Washington dryland cropland", "Annual", "What non-irrigated cropland is worth per acre.", "USDA NASS Land Values survey", "State series"],
-          ["ICW_ANN_WAGE", "Farm wage rate, Pacific region", "Twice a year", "Average hourly pay for hired farm workers in WA, OR and CA.", "USDA NASS Farm Labor survey", "Regional series"]
+          ["ICW_ANN_WAGE", "Wheat farm pay, Washington", "Annual", "Average weekly pay on Washington wheat farms, from employer payroll records.", "U.S. BLS Quarterly Census of Employment and Wages", "Since 1990"]
         ] }
       ] }
   ];
@@ -644,7 +644,7 @@ button.icw-th:focus-visible{outline:3px solid rgba(200,150,10,.6);outline-offset
     '<div class="icw-cost" data-r="cost" hidden></div>' +
     '<div class="icw-hubh"><h3>Pick an input</h3><span class="icw-lbl">Prices that move week to week</span></div>' +
     '<div class="icw-tiles">' + core.map(tile).join("") + "</div>" +
-    '<div class="icw-hubann"><span class="icw-lbl">Annual context</span><p>Figures USDA publishes once a year, kept apart so a yearly number reads as background rather than news.</p>' +
+    '<div class="icw-hubann"><span class="icw-lbl">Annual context</span><p>Figures published once a year, kept apart so a yearly number reads as background rather than news.</p>' +
     '<div class="icw-tiles">' + annual.map(tile).join("") + "</div></div>";
 
   // ---------- category views ----------
