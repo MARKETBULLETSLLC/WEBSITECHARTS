@@ -268,7 +268,7 @@ html,body{overflow-x:clip}
       <div>
         <div class="mbl-kicker"><span class="mbl-list" style="justify-content:flex-start"><span>Wheat market intelligence</span><span>Waitsburg, Washington</span></span></div>
         <h2 class="mbl-h1">Every unpriced bushel is a market position.</h2>
-        <p class="mbl-lede">Whether you grow it, store it, lend against it or buy it, the price is moving while you work. Marketing decisions pay best when they rest on research done before the market opens. MarketBullets® does that research every morning, so the decision is yours and the homework is done.</p>
+        <p class="mbl-lede">Whether you grow it, store it, lend against it or buy it, the price is moving while you work. Marketing decisions pay best when they rest on research done before the market opens. MarketBullets® does that research every weekday morning, so the decision is yours and the homework is done.</p>
         <div class="mbl-cta">
           <a class="mbl-gifbtn mbl-join" data-mbl="join" href="#"><span class="mbl-sr">Join MarketBullets</span></a>
           <a class="mbl-gifbtn mbl-login" data-mbl="login" href="#"><span class="mbl-sr">Member login</span></a>
@@ -278,7 +278,7 @@ html,body{overflow-x:clip}
 
       <aside class="mbl-panel" aria-label="What a member’s morning looks like">
         <div class="mbl-panel-hd"><span>A member’s morning</span><span data-mbl="today"></span></div>
-        <div class="mbl-panel-row"><b>Commentary posted</b><span class="mbl-mono">Before the open</span></div>
+        <div class="mbl-panel-row"><b>Commentary posted</b><span class="mbl-mono">Each trading morning</span></div>
         <div class="mbl-panel-row"><b>Wheats &amp; spreads</b><span class="mbl-mono mbl-list"><span>SRW</span><span>HRW</span><span>HRS</span><span>SWW</span><span>Paris</span></span></div>
         <div class="mbl-panel-row"><b>Outside markets</b><span class="mbl-mono mbl-list"><span>Energy</span><span>$</span><span>rates</span><span>freight</span><span>inputs</span></span></div>
         <div class="mbl-panel-row"><b>Annotated charts</b><span class="mbl-mono mbl-list"><span>70+</span><span>updated 2–3× daily</span></span></div>
@@ -331,7 +331,7 @@ html,body{overflow-x:clip}
           <p>Crude, the dollar index, rates, ocean freight and fertilizer, and which of them pushed wheat around yesterday.</p>
         </div>
         <div class="mbl-lock">
-          <div class="mbl-h3">Members read this before sunrise.</div>
+          <div class="mbl-h3">Members read this first thing.</div>
           <p>The full commentary, every morning, with the charts behind it.</p>
           <a class="mbl-gifbtn mbl-join" data-mbl="join" href="#"><span class="mbl-sr">Join MarketBullets</span></a>
         </div>
@@ -431,7 +431,7 @@ html,body{overflow-x:clip}
     <div class="mbl-wrap">
       <div class="mbl-kicker">Membership</div>
       <div class="mbl-price" data-mbl="price-big"></div>
-      <p class="mbl-lede">Daily pre-dawn commentary, the full annotated chart index, and Box-o-Rox™ status with the reasoning behind every call.</p>
+      <p class="mbl-lede">Fresh weekday commentary, the full annotated chart index, and Box-o-Rox™ status with the reasoning behind every call.</p>
       <div class="mbl-cta">
         <a class="mbl-gifbtn mbl-join" data-mbl="join" href="#"><span class="mbl-sr">Join MarketBullets</span></a>
         <a class="mbl-gifbtn mbl-login" data-mbl="login" href="#"><span class="mbl-sr">Member login</span></a>
