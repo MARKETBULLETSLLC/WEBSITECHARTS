@@ -256,8 +256,8 @@ html,body{overflow-x:clip}
       <nav class="mbl-nav" id="mbl-nav" aria-label="Main menu" data-mbl="nav"></nav>
     </div>
     <div class="mbl-photo-text">
-      <h1>Wheat Market Price Trends</h1>
-      <p>The Engines That Drive Them and the Intelligence to Ride Them</p>
+      <h1>More Bread. Less Chaff.</h1>
+      <p>Straightforward wheat market intelligence for making more sense of every bushel.</p>
     </div>
     <a class="mbl-alerts" data-mbl="alerts" href="/contact-us">Click here to receive Text or Email Update Alerts</a>
   </section>
@@ -306,7 +306,7 @@ html,body{overflow-x:clip}
     <div class="mbl-wrap mbl-teaser">
       <div>
         <div class="mbl-kicker"><span class="mbl-list" style="justify-content:flex-start"><span>Inside the members dashboard</span><span>01</span></span></div>
-        <h2 class="mbl-h2">Pre-dawn commentary, five mornings a week.</h2>
+        <h2 class="mbl-h2">Fresh, frequent commentary from authentic, experienced human beings.</h2>
         <p class="mbl-lede">About 800 words, written for people who have a day to get to. Every issue weighs the charts against the fundamentals: weather, policy, freight, the dollar, and what the rest of the world’s crop is doing.</p>
         <ul class="mbl-checks">
           <li>An opening line that says where the trend stands</li>
